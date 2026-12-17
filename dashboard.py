@@ -238,6 +238,61 @@ def api_ops():
 
 # ── 2. Collect & Verify ───────────────────────────────────────────────────────
 
+SOURCE_ORDER = ["mobile_app", "pos", "campaign_platform", "loyalty_platform"]
+SOURCE_LABELS = {"mobile_app": "Mobile app", "pos": "POS", "campaign_platform": "Campaign", "loyalty_platform": "Loyalty"}
+
+
+def _source_card(g, quarantined: int = 0) -> dict:
+    """Reconciliation scorecard for one source's events (a slice of rec['events'])."""
+    import pandas as pd
+    n = len(g)
+    card = {"expected": n, "landed": 0, "missing": 0, "delayed": 0, "pending": 0, "duplicated": 0,
+            "landing_rate": None, "lost_at_gateway": 0, "lost_at_kafka": 0, "lost_at_sink": 0,
+            "causes": {}, "by_type": [], "latency_avg_s": None, "latency_p95_s": None,
+            "last_event": "", "last_landed": "", "quarantined": int(quarantined), "value_at_risk": None, "status": "NO_DATA"}
+    if not n:
+        return card
+    st = g["state"]
+    card.update(missing=int((st == "missing").sum()), delayed=int((st == "delayed").sum()), pending=int((st == "pending").sum()),
+                duplicated=int((g["wh_rows"] > 1).sum()) if "wh_rows" in g.columns else 0)
+    card["landed"] = n - card["missing"]
+    card["landing_rate"] = round(100 * card["landed"] / n, 1)
+    sl = g["stage_lost"].fillna("none")
+    card["lost_at_gateway"] = int((sl == "gateway").sum())
+    card["lost_at_kafka"] = int(sl.isin(["kafka", "broker"]).sum())
+    card["lost_at_sink"] = int(sl.isin(["sink", "warehouse", "loader"]).sum())
+    un = card["missing"] - card["lost_at_gateway"] - card["lost_at_kafka"] - card["lost_at_sink"]
+    if un > 0:
+        card["lost_at_gateway"] += un
+    miss = g[st == "missing"]
+    if len(miss) and "cause" in miss.columns:
+        card["causes"] = {str(k): int(v) for k, v in miss["cause"].fillna("UNKNOWN").value_counts().items()}
+    by = g.groupby("event_type").agg(expected=("event_id", "count"), missing=("state", lambda s: int((s == "missing").sum())),
+                                      delayed=("state", lambda s: int((s == "delayed").sum()))).reset_index()
+    by["landed"] = by["expected"] - by["missing"]
+    by["landing_rate"] = (100 * by["landed"] / by["expected"]).round(1)
+    card["by_type"] = by.sort_values("missing", ascending=False).to_dict("records")
+    lat = pd.to_numeric(g.loc[st.isin(["landed", "delayed"]), "lateness_s"], errors="coerce").dropna() if "lateness_s" in g.columns else []
+    if len(lat):
+        lat = lat.clip(lower=0)
+        card["latency_avg_s"] = round(float(lat.mean()), 1)
+        card["latency_p95_s"] = round(float(lat.quantile(0.95)), 1)
+    ts = pd.to_datetime(g["ts"], errors="coerce").dropna()
+    if len(ts):
+        card["last_event"] = str(ts.max())[:19]
+    if "landed_at" in g.columns:
+        la = pd.to_datetime(g["landed_at"], errors="coerce").dropna()
+        if len(la):
+            card["last_landed"] = str(la.max())[:19]
+    if "amount" in miss.columns and len(miss):
+        amt = pd.to_numeric(miss.loc[miss["event_type"] == "order_completed", "amount"], errors="coerce").dropna()
+        if len(amt):
+            card["value_at_risk"] = round(float(amt.sum()), 2)
+    rate = card["landing_rate"]
+    card["status"] = "HEALTHY" if card["missing"] == 0 else ("WATCH" if rate >= 95 else "CRITICAL")
+    return card
+
+
 @app.get("/api/collect")
 def api_collect():
     """Reconciliation ledger, incidents, missing events.
@@ -287,6 +342,29 @@ def api_collect():
                 mask &= ts_parsed < pd.Timestamp(date_to) + pd.Timedelta(days=1)
             ev_filtered = ev[mask.fillna(False)]
 
+        # ── per-source scorecards (always the four platforms, even with no data) ──
+        q_df = snap.ls.quarantine
+        q_by_src = q_df.groupby("source").size().to_dict() if (len(q_df) and "source" in q_df.columns) else {}
+        present = list(ev_filtered["source"].dropna().unique()) if len(ev_filtered) else []
+        src_keys = SOURCE_ORDER + sorted(s for s in present if s not in SOURCE_ORDER)
+        source_cards = []
+        for sk in src_keys:
+            gsrc = ev_filtered[ev_filtered["source"] == sk] if len(ev_filtered) else ev_filtered
+            c = _source_card(gsrc, q_by_src.get(sk, 0))
+            c.pop("by_type"), c.pop("causes")
+            c.update(source=sk, label=SOURCE_LABELS.get(sk, sk.replace("_", " ").title()))
+            source_cards.append(c)
+
+        # ── optional single-source view: every figure below is then scoped to it ──
+        sel_source = request.args.get("source", "").strip()
+        if sel_source and sel_source != "all":
+            ev_filtered = ev_filtered[ev_filtered["source"] == sel_source] if len(ev_filtered) else ev_filtered
+            source_detail = _source_card(ev_filtered, q_by_src.get(sel_source, 0))
+        else:
+            sel_source = ""
+            source_detail = _source_card(ev_filtered, int(sum(q_by_src.values())))
+        source_detail["source"] = sel_source or "all"
+
         # ── stage loss + funnel per source, from the ACTIVE window ─────────────
         stage_loss, funnel_rows = [], []
         if len(ev_filtered):
@@ -323,7 +401,7 @@ def api_collect():
                            delayed=n_delayed, pending=n_pending,
                            duplicated=s_all.get("duplicated", 0), duplicated_scope="all_time" if (date_from or date_to or default_applied) else "window")
         else:
-            summary = {k: int(s_all[k]) for k in ("expected", "landed", "missing", "delayed", "pending", "duplicated")}
+            summary = {k: int(s_all[k]) for k in ("expected", "landed", "missing", "delayed", "pending", "duplicated")} if not sel_source else dict(expected=0, landed=0, missing=0, delayed=0, pending=0, duplicated=0)
             summary["duplicated_scope"] = "window"
 
         # ── incidents inside the active window ─────────────────────────────────
@@ -345,6 +423,8 @@ def api_collect():
                 except Exception:
                     return True
             incidents = [i for i in incidents if _hit(i)]
+        if sel_source:
+            incidents = [i for i in incidents if i.get("source") in (sel_source, "all")]
 
         # ── missing-event breakdowns from the ACTIVE window ────────────────────
         miss_all = ev_filtered[ev_filtered["state"] == "missing"] if ("state" in ev_filtered.columns and len(ev_filtered)) else ev_filtered.iloc[0:0]
@@ -364,6 +444,9 @@ def api_collect():
 
         return _ok({
             "summary": summary,
+            "sources": source_cards,
+            "source_filter": sel_source,
+            "source_detail": _safe(source_detail),
             "funnel_by_source": _df_records(by_src),
             "stage_loss": stage_loss,
             "incidents": incidents,
