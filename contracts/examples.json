@@ -1,0 +1,302 @@
+[
+ {
+  "event_type": "campaign_message_sent",
+  "payload": {
+   "channel": "email",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-E-1",
+   "email_type": "promotional",
+   "template_id": "T-WINBACK-01",
+   "subject_template_id": "S-12"
+  }
+ },
+ {
+  "event_type": "campaign_message_failed",
+  "payload": {
+   "channel": "email",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-E-2",
+   "bounce_type": "hard",
+   "bounce_reason": "invalid_address"
+  }
+ },
+ {
+  "event_type": "campaign_message_opened",
+  "payload": {
+   "channel": "email",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-E-1",
+   "is_machine_open": false
+  }
+ },
+ {
+  "event_type": "campaign_message_clicked",
+  "payload": {
+   "channel": "email",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-E-1",
+   "link_id": "L-OFFER-1",
+   "destination_type": "offer_detail"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "push",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-P-1",
+   "push_platform": "ios",
+   "push_provider": "apns",
+   "push_type": "promotional",
+   "push_priority": "high",
+   "delivery_latency_ms": 820
+  }
+ },
+ {
+  "event_type": "campaign_message_failed",
+  "payload": {
+   "channel": "push",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-P-2",
+   "push_platform": "android",
+   "push_provider": "fcm",
+   "failure_reason": "token_expired"
+  }
+ },
+ {
+  "event_type": "campaign_message_dismissed",
+  "payload": {
+   "channel": "push",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-P-1",
+   "push_platform": "ios",
+   "dismiss_method": "swipe"
+  }
+ },
+ {
+  "event_type": "campaign_message_sent",
+  "payload": {
+   "channel": "sms",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-S-1",
+   "sms_type": "promotional",
+   "sender_type": "short_code",
+   "segments_count": 1,
+   "message_encoding": "gsm7"
+  }
+ },
+ {
+  "event_type": "campaign_message_replied",
+  "payload": {
+   "channel": "sms",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-S-1",
+   "reply_keyword": "STOP"
+  }
+ },
+ {
+  "event_type": "campaign_message_unsubscribed",
+  "payload": {
+   "channel": "sms",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-S-1",
+   "unsubscribe_method": "reply_stop",
+   "unsubscribe_scope": "all_marketing"
+  }
+ },
+ {
+  "event_type": "campaign_message_suppressed",
+  "payload": {
+   "channel": "sms",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "suppression_reason": "no_consent"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "in_app",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-A-1",
+   "placement": "home_banner",
+   "message_format": "banner",
+   "display_trigger": "app_open",
+   "app_version": "5.1.0",
+   "device_id": "dev-c001"
+  }
+ },
+ {
+  "event_type": "campaign_message_dismissed",
+  "payload": {
+   "channel": "in_app",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-A-1",
+   "dismiss_method": "close_button",
+   "dwell_ms": 2300
+  }
+ },
+ {
+  "event_type": "campaign_message_clicked",
+  "payload": {
+   "channel": "web",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-W-1",
+   "placement": "popup",
+   "cta_id": "CTA-ACTIVATE"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "kiosk",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-K-1",
+   "store_id": "S077",
+   "kiosk_id": "K-3",
+   "screen_zone": "checkout_upsell",
+   "display_trigger": "item_added"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "drive_thru",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-D-1",
+   "store_id": "S077",
+   "lane": 1,
+   "display_surface": "order_point_screen",
+   "display_trigger": "loyalty_identified"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "menu_board",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-M-1",
+   "store_id": "S077",
+   "screen_id": "MB-2",
+   "daypart": "breakfast"
+  }
+ },
+ {
+  "event_type": "campaign_message_clicked",
+  "payload": {
+   "channel": "social",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-SO-1",
+   "platform": "instagram",
+   "ad_format": "story",
+   "ad_id": "AD-77",
+   "creative_id": "CR-5"
+  }
+ },
+ {
+  "event_type": "campaign_message_delivered",
+  "payload": {
+   "channel": "paid_media",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-PM-1",
+   "media_type": "connected_tv",
+   "creative_id": "CR-9",
+   "placement_id": "PL-3"
+  }
+ },
+ {
+  "event_type": "campaign_message_failed",
+  "payload": {
+   "channel": "direct_mail",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-DM-1",
+   "mail_type": "postcard",
+   "postal_status": "returned_to_sender",
+   "failure_reason": "returned_to_sender"
+  }
+ },
+ {
+  "event_type": "campaign_message_opened",
+  "payload": {
+   "channel": "messaging_app",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "message_id": "M-MA-1",
+   "messaging_provider": "whatsapp",
+   "template_category": "marketing",
+   "read_status": "read"
+  }
+ },
+ {
+  "event_type": "campaign_audience_assigned",
+  "payload": {
+   "channel": "email",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "variant_id": "A",
+   "locale": "en-US",
+   "audience_id": "AUD-LAPSED",
+   "assignment_reason": "rule",
+   "is_control": false
+  }
+ },
+ {
+  "event_type": "offer_redeemed",
+  "payload": {
+   "offer_id": "OFF-BUNDLE",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "channel": "kiosk",
+   "order_id": "O-1001",
+   "discount_type": "percent",
+   "discount_amount": 2.5
+  }
+ },
+ {
+  "event_type": "offer_expired",
+  "payload": {
+   "offer_id": "OFF-BUNDLE",
+   "campaign_id": "CMP-HOLIDAY-26",
+   "channel": "email",
+   "expiry_reason": "time_elapsed"
+  }
+ }
+]

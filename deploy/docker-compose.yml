@@ -1,0 +1,17 @@
+# docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build
+services:
+  gateway:
+    build: {context: .., dockerfile: deploy/Dockerfile.gateway}
+    ports: ["8080:8080"]
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in deploy/.env}
+      MOBILE_QUOTA: ${MOBILE_QUOTA:-58}
+    volumes: ["sentinel-data:/data"]
+  ui:
+    build: {context: .., dockerfile: deploy/Dockerfile.ui}
+    ports: ["8501:8501"]
+    depends_on: [gateway]
+    environment:
+      SENTINEL_GATEWAY_URL: http://gateway:8080
+      SENTINEL_ADMIN_TOKEN: ${ADMIN_TOKEN}
+volumes: {sentinel-data: {}}

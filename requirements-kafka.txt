@@ -1,0 +1,4 @@
+# Only needed to talk to Confluent Cloud and DuckDB (the tested file mode does not need these)
+confluent-kafka>=2.3
+duckdb>=1.0
+# Needed by tools/run_sink.py (the Kafka -> DuckDB loader): both packages

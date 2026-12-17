@@ -1,0 +1,141 @@
+{
+  "as_of": "2026-12-16 14:24:35",
+  "grace_s": 60,
+  "roles": {
+    "m001": "1302033759748897",
+    "m002": "1302033954102434",
+    "m003": "1302034659018338",
+    "m004": "1302034755003395",
+    "m005": "1302034855682824",
+    "m006": "1302034958029805",
+    "p001": "1302035056853434",
+    "p002": "1302035156858791",
+    "l001": "1302035253134186",
+    "l002": "1302035350199184",
+    "k001": "1302030753071221",
+    "k002": "1302031353545350",
+    "k003": "1302031400753047",
+    "k004": "1302033157996285",
+    "k005": "1302033451270311",
+    "k006": "1302031455052166",
+    "k007": "1302031753277013",
+    "k008": "1302031766099857",
+    "k009": "1302031854374503",
+    "k010": "1302031956052511",
+    "k011": "1302032053600475",
+    "k012": "1302032159994323"
+  },
+  "note": "Answer key produced by the Python reconciler; tests/test_sql.py checks the SQL views reproduce it.",
+  "states": {
+    "1302033759748897": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302033954102434": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302034659018338": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302034755003395": {
+      "state": "missing",
+      "stage_lost": "gateway",
+      "cause": "RATE_LIMIT"
+    },
+    "1302034855682824": {
+      "state": "missing",
+      "stage_lost": "warehouse",
+      "cause": "SINK_DROP"
+    },
+    "1302034958029805": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302035056853434": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302035156858791": {
+      "state": "missing",
+      "stage_lost": "gateway",
+      "cause": "GATEWAY_REJECT_UNATTRIBUTED"
+    },
+    "1302035253134186": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302035350199184": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302030753071221": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031353545350": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031400753047": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302033157996285": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302033451270311": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031455052166": {
+      "state": "missing",
+      "stage_lost": "gateway",
+      "cause": "RATE_LIMIT"
+    },
+    "1302031753277013": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031766099857": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031854374503": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302031956052511": {
+      "state": "missing",
+      "stage_lost": "warehouse",
+      "cause": "SINK_DROP"
+    },
+    "1302032053600475": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    },
+    "1302032159994323": {
+      "state": "landed",
+      "stage_lost": null,
+      "cause": null
+    }
+  }
+}

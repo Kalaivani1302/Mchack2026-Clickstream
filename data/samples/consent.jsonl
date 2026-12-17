@@ -1,0 +1,4 @@
+{"user_id":"c001","region":"US","purpose":"marketing_email","status":"granted","effective_at":"2026-12-11T13:49:35.000Z"}
+{"user_id":"c002","region":"US","purpose":"marketing_email","status":"granted","effective_at":"2026-12-11T13:49:35.000Z"}
+{"user_id":"c002","region":"US","purpose":"marketing_email","status":"withdrawn","effective_at":"2026-12-16T13:59:35.000Z"}
+{"user_id":"c005","region":"CA","purpose":"marketing_email","status":"granted","effective_at":"2026-12-13T13:49:35.000Z"}

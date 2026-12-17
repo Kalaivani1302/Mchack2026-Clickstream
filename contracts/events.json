@@ -1,0 +1,6557 @@
+{
+ "contract_version": 2,
+ "description": "Event contracts for the campaign -> offer -> order -> loyalty journey. Envelope: event_id, event_type, ts, user_id, region, schema_version, payload.",
+ "event_id": {
+  "format": "16 decimal digits, first digit 1-9, sent as a JSON STRING (a JSON number can lose precision above 2^53), stored as BIGINT",
+  "layout": "9 digits = 100,000,000 + seconds since 2026-01-01 UTC, then 7 digits random or shard(3)+counter(4)"
+ },
+ "envelope_required": [
+  "event_id",
+  "event_type",
+  "ts",
+  "user_id"
+ ],
+ "sources": {
+  "mobile_app": {
+   "trusted_amounts": false
+  },
+  "pos": {
+   "trusted_amounts": true
+  },
+  "loyalty_platform": {
+   "trusted_amounts": true
+  },
+  "campaign_platform": {
+   "trusted_amounts": false
+  }
+ },
+ "channels": {
+  "email": {
+   "description": "Email",
+   "phase": "MVP",
+   "attributes": [
+    "email_type",
+    "template_id",
+    "subject_template_id",
+    "is_machine_open",
+    "link_id",
+    "bounce_type",
+    "bounce_reason",
+    "complaint_type"
+   ],
+   "required": [],
+   "values": {
+    "unsubscribe_method": [
+     "link",
+     "preference_center",
+     "provider_feedback_loop",
+     "customer_service"
+    ]
+   }
+  },
+  "push": {
+   "description": "Mobile push notification",
+   "phase": "MVP",
+   "attributes": [
+    "push_platform",
+    "push_provider",
+    "push_type",
+    "push_priority",
+    "notification_permission",
+    "template_id",
+    "failure_reason",
+    "dismiss_method"
+   ],
+   "required": [
+    "push_platform"
+   ],
+   "values": {
+    "failure_reason": [
+     "token_invalid",
+     "token_expired",
+     "device_unregistered",
+     "payload_too_large",
+     "provider_rate_limited",
+     "notifications_disabled",
+     "ttl_expired",
+     "unknown"
+    ],
+    "dismiss_method": [
+     "swipe",
+     "clear_all",
+     "timeout",
+     "system"
+    ],
+    "unsubscribe_method": [
+     "os_settings",
+     "preference_center",
+     "customer_service"
+    ]
+   }
+  },
+  "sms": {
+   "description": "SMS / text message",
+   "phase": "MVP",
+   "attributes": [
+    "sms_type",
+    "sender_type",
+    "segments_count",
+    "message_encoding",
+    "template_id",
+    "carrier_status",
+    "failure_reason",
+    "reply_keyword"
+   ],
+   "required": [],
+   "values": {
+    "failure_reason": [
+     "invalid_number",
+     "landline",
+     "carrier_block",
+     "opted_out",
+     "queue_overflow",
+     "spam_filtered",
+     "unreachable",
+     "unknown"
+    ],
+    "unsubscribe_method": [
+     "reply_stop",
+     "preference_center",
+     "customer_service"
+    ]
+   }
+  },
+  "in_app": {
+   "description": "Message or banner inside the mobile app",
+   "phase": "MVP",
+   "attributes": [
+    "placement",
+    "message_format",
+    "display_trigger",
+    "dismiss_method",
+    "dwell_ms",
+    "template_id"
+   ],
+   "required": [],
+   "values": {
+    "dismiss_method": [
+     "close_button",
+     "swipe",
+     "back_button",
+     "auto_timeout",
+     "cta_tap"
+    ],
+    "unsubscribe_method": [
+     "preference_center",
+     "os_settings"
+    ],
+    "placement": [
+     "home_banner",
+     "offers_tab",
+     "checkout_upsell",
+     "order_confirmation",
+     "splash",
+     "inbox",
+     "story_card"
+    ],
+    "display_trigger": [
+     "app_open",
+     "screen_view",
+     "event_trigger",
+     "scheduled",
+     "location"
+    ]
+   }
+  },
+  "web": {
+   "description": "On-site web banner or pop-up",
+   "phase": "later",
+   "attributes": [
+    "placement",
+    "dismiss_method",
+    "dwell_ms",
+    "template_id"
+   ],
+   "required": [],
+   "values": {
+    "dismiss_method": [
+     "close_button",
+     "click_outside",
+     "auto_timeout",
+     "cta_click"
+    ],
+    "placement": [
+     "hero_banner",
+     "popup",
+     "exit_intent",
+     "footer",
+     "offer_page"
+    ]
+   }
+  },
+  "kiosk": {
+   "description": "Self-order kiosk screen in the restaurant",
+   "phase": "MVP",
+   "attributes": [
+    "store_id",
+    "kiosk_id",
+    "screen_zone",
+    "display_trigger",
+    "dwell_ms"
+   ],
+   "required": [
+    "store_id",
+    "kiosk_id"
+   ],
+   "values": {
+    "display_trigger": [
+     "idle",
+     "item_added",
+     "checkout_started",
+     "loyalty_scan"
+    ]
+   }
+  },
+  "drive_thru": {
+   "description": "Drive-thru order-point or pay-window screen",
+   "phase": "later",
+   "attributes": [
+    "store_id",
+    "lane",
+    "display_surface",
+    "display_trigger",
+    "dwell_ms"
+   ],
+   "required": [
+    "store_id"
+   ],
+   "values": {
+    "display_trigger": [
+     "vehicle_detected",
+     "loyalty_identified",
+     "item_added",
+     "order_total_shown"
+    ]
+   }
+  },
+  "menu_board": {
+   "description": "Digital menu board",
+   "phase": "later",
+   "attributes": [
+    "store_id",
+    "screen_id",
+    "daypart",
+    "dwell_ms"
+   ],
+   "required": [
+    "store_id",
+    "screen_id"
+   ],
+   "values": {}
+  },
+  "social": {
+   "description": "Paid social ad",
+   "phase": "later",
+   "attributes": [
+    "platform",
+    "ad_format",
+    "ad_id",
+    "creative_id"
+   ],
+   "required": [
+    "platform"
+   ],
+   "values": {}
+  },
+  "paid_media": {
+   "description": "Display, video, audio, connected TV, search",
+   "phase": "later",
+   "attributes": [
+    "media_type",
+    "creative_id",
+    "placement_id"
+   ],
+   "required": [
+    "media_type"
+   ],
+   "values": {}
+  },
+  "direct_mail": {
+   "description": "Postcard, letter or coupon book",
+   "phase": "later",
+   "attributes": [
+    "mail_type",
+    "postal_status",
+    "redemption_code_type",
+    "failure_reason"
+   ],
+   "required": [
+    "mail_type"
+   ],
+   "values": {
+    "failure_reason": [
+     "address_invalid",
+     "undeliverable",
+     "returned_to_sender",
+     "print_error",
+     "unknown"
+    ],
+    "unsubscribe_method": [
+     "customer_service",
+     "preference_center"
+    ]
+   }
+  },
+  "messaging_app": {
+   "description": "WhatsApp, RCS or Messenger",
+   "phase": "later",
+   "attributes": [
+    "messaging_provider",
+    "template_category",
+    "read_status",
+    "failure_reason",
+    "reply_keyword",
+    "template_id"
+   ],
+   "required": [
+    "messaging_provider"
+   ],
+   "values": {
+    "failure_reason": [
+     "not_on_platform",
+     "template_rejected",
+     "window_closed",
+     "provider_rate_limited",
+     "unreachable",
+     "unknown"
+    ],
+    "unsubscribe_method": [
+     "reply_stop",
+     "block",
+     "customer_service"
+    ],
+    "reply_keyword": [
+     "STOP",
+     "START",
+     "HELP",
+     "YES",
+     "NO",
+     "OTHER"
+    ]
+   }
+  }
+ },
+ "order_channels": [
+  "in_app",
+  "web",
+  "kiosk",
+  "pos",
+  "drive_thru",
+  "delivery_partner",
+  "call_center"
+ ],
+ "event_meta": {
+  "campaign_audience_assigned": {
+   "family": "targeting",
+   "description": "Customer entered the campaign audience, or its control group",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "menu_board",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_suppressed": {
+   "family": "delivery",
+   "description": "Message deliberately not sent (consent, frequency cap, quiet hours, control group, trust gate...)",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "menu_board",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_sent": {
+   "family": "delivery",
+   "description": "Message handed to the channel provider",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "messaging_app",
+    "direct_mail"
+   ]
+  },
+  "campaign_message_delivered": {
+   "family": "delivery",
+   "description": "Provider confirmed delivery, or the impression was served on a screen or ad",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "menu_board",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_failed": {
+   "family": "delivery",
+   "description": "Delivery failed (bounce, invalid token, carrier rejection, undeliverable mail)",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "messaging_app",
+    "direct_mail"
+   ]
+  },
+  "campaign_message_opened": {
+   "family": "engagement",
+   "description": "Customer opened or read the message",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_clicked": {
+   "family": "engagement",
+   "description": "Customer clicked, tapped or scanned a link or call to action",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_dismissed": {
+   "family": "engagement",
+   "description": "Customer dismissed the message without acting",
+   "source": "campaign_platform",
+   "channels": [
+    "push",
+    "in_app",
+    "web"
+   ]
+  },
+  "campaign_message_unsubscribed": {
+   "family": "preference",
+   "description": "Customer opted out through the message or a channel control",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "messaging_app",
+    "direct_mail"
+   ]
+  },
+  "campaign_message_complaint": {
+   "family": "preference",
+   "description": "Customer reported the message as spam or unwanted",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "sms",
+    "messaging_app"
+   ]
+  },
+  "campaign_message_replied": {
+   "family": "engagement",
+   "description": "Customer replied (including STOP or HELP keywords)",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "sms",
+    "messaging_app"
+   ]
+  },
+  "offer_viewed": {
+   "family": "offer",
+   "description": "Offer was shown to the customer (an impression)",
+   "source": "mobile_app, campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "menu_board",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "offer_clicked": {
+   "family": "offer",
+   "description": "Customer opened the offer details",
+   "source": "mobile_app, campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "offer_activated": {
+   "family": "offer",
+   "description": "Customer claimed or activated the offer",
+   "source": "mobile_app, campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "messaging_app",
+    "direct_mail"
+   ]
+  },
+  "offer_redeemed": {
+   "family": "offer",
+   "description": "Offer was applied to an order",
+   "source": "mobile_app, pos",
+   "channels": [
+    "in_app",
+    "web",
+    "kiosk",
+    "pos",
+    "drive_thru",
+    "delivery_partner",
+    "call_center"
+   ]
+  },
+  "offer_expired": {
+   "family": "offer",
+   "description": "Offer ended without redemption (system event)",
+   "source": "campaign_platform",
+   "channels": [
+    "email",
+    "push",
+    "sms",
+    "in_app",
+    "web",
+    "kiosk",
+    "drive_thru",
+    "menu_board",
+    "social",
+    "paid_media",
+    "direct_mail",
+    "messaging_app"
+   ]
+  },
+  "offer_removed": {
+   "family": "offer",
+   "description": "Customer or the system removed the offer from the wallet",
+   "source": "mobile_app, campaign_platform",
+   "channels": [
+    "in_app",
+    "web",
+    "kiosk"
+   ]
+  },
+  "order_completed": {
+   "family": "purchase",
+   "description": "A completed order",
+   "source": "mobile_app / pos",
+   "channels": [
+    "in_app",
+    "web",
+    "kiosk",
+    "pos",
+    "drive_thru",
+    "delivery_partner",
+    "call_center"
+   ]
+  },
+  "loyalty_points_credited": {
+   "family": "loyalty",
+   "description": "Points credited for an order",
+   "source": "loyalty_platform",
+   "channels": []
+  }
+ },
+ "events": {
+  "campaign_audience_assigned": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "audience_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "assignment_reason": {
+     "type": "string",
+     "enum": [
+      "rule",
+      "manual",
+      "lookalike",
+      "journey_entry",
+      "reactivation"
+     ]
+    },
+    "is_control": {
+     "type": "boolean"
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "daypart": {
+     "type": "string",
+     "enum": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner",
+      "late_night"
+     ]
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_id": {
+     "type": "string"
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "menu_board": {
+     "required": [
+      "screen_id",
+      "store_id"
+     ],
+     "allowed": [
+      "daypart",
+      "dwell_ms",
+      "screen_id",
+      "store_id"
+     ],
+     "values": {}
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_suppressed": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "suppression_reason"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "suppression_reason": {
+     "type": "string",
+     "enum": [
+      "no_consent",
+      "consent_withdrawn",
+      "unsubscribed",
+      "frequency_cap",
+      "quiet_hours",
+      "channel_unavailable",
+      "invalid_contact",
+      "duplicate_message",
+      "control_group",
+      "dsar_erasure",
+      "region_policy_block",
+      "trust_gate_blocked",
+      "campaign_paused",
+      "audience_removed",
+      "previous_hard_bounce",
+      "do_not_contact"
+     ]
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "daypart": {
+     "type": "string",
+     "enum": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner",
+      "late_night"
+     ]
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_id": {
+     "type": "string"
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "menu_board": {
+     "required": [
+      "screen_id",
+      "store_id"
+     ],
+     "allowed": [
+      "daypart",
+      "dwell_ms",
+      "screen_id",
+      "store_id"
+     ],
+     "values": {}
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_sent": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "messaging_app",
+      "direct_mail"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "postal_status": {
+     "type": "string",
+     "enum": [
+      "printed",
+      "mailed",
+      "in_transit",
+      "delivered",
+      "returned_to_sender",
+      "undeliverable"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "postal_status",
+      "redemption_code_type"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_delivered": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "delivery_latency_ms": {
+     "type": "integer"
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "carrier_status": {
+     "type": "string",
+     "enum": [
+      "delivered",
+      "undelivered",
+      "unknown",
+      "filtered"
+     ]
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "daypart": {
+     "type": "string",
+     "enum": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner",
+      "late_night"
+     ]
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "postal_status": {
+     "type": "string",
+     "enum": [
+      "printed",
+      "mailed",
+      "in_transit",
+      "delivered",
+      "returned_to_sender",
+      "undeliverable"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "read_status": {
+     "type": "string",
+     "enum": [
+      "sent",
+      "delivered",
+      "read",
+      "failed"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_id": {
+     "type": "string"
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "carrier_status",
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "menu_board": {
+     "required": [
+      "screen_id",
+      "store_id"
+     ],
+     "allowed": [
+      "daypart",
+      "dwell_ms",
+      "screen_id",
+      "store_id"
+     ],
+     "values": {}
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "postal_status",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "read_status",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_failed": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "messaging_app",
+      "direct_mail"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "bounce_reason": {
+     "type": "string",
+     "enum": [
+      "invalid_address",
+      "mailbox_full",
+      "dns_failure",
+      "content_blocked",
+      "policy_block",
+      "rate_limited",
+      "provider_error",
+      "unknown"
+     ]
+    },
+    "bounce_type": {
+     "type": "string",
+     "enum": [
+      "hard",
+      "soft",
+      "block",
+      "technical",
+      "undetermined"
+     ]
+    },
+    "carrier_status": {
+     "type": "string",
+     "enum": [
+      "delivered",
+      "undelivered",
+      "unknown",
+      "filtered"
+     ]
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "failure_reason": {
+     "type": "string",
+     "enum": [
+      "token_invalid",
+      "token_expired",
+      "device_unregistered",
+      "payload_too_large",
+      "provider_rate_limited",
+      "notifications_disabled",
+      "ttl_expired",
+      "unknown",
+      "invalid_number",
+      "landline",
+      "carrier_block",
+      "opted_out",
+      "queue_overflow",
+      "spam_filtered",
+      "unreachable",
+      "not_on_platform",
+      "template_rejected",
+      "window_closed",
+      "address_invalid",
+      "undeliverable",
+      "returned_to_sender",
+      "print_error",
+      "provider_error",
+      "timeout",
+      "rate_limited",
+      "content_rejected",
+      "template_error"
+     ]
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "postal_status": {
+     "type": "string",
+     "enum": [
+      "printed",
+      "mailed",
+      "in_transit",
+      "delivered",
+      "returned_to_sender",
+      "undeliverable"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "read_status": {
+     "type": "string",
+     "enum": [
+      "sent",
+      "delivered",
+      "read",
+      "failed"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [
+      "bounce_type"
+     ],
+     "allowed": [
+      "bounce_reason",
+      "bounce_type",
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "failure_reason",
+      "push_platform"
+     ],
+     "allowed": [
+      "failure_reason",
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {
+      "failure_reason": [
+       "token_invalid",
+       "token_expired",
+       "device_unregistered",
+       "payload_too_large",
+       "provider_rate_limited",
+       "notifications_disabled",
+       "ttl_expired",
+       "unknown"
+      ]
+     }
+    },
+    "sms": {
+     "required": [
+      "failure_reason"
+     ],
+     "allowed": [
+      "carrier_status",
+      "failure_reason",
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {
+      "failure_reason": [
+       "invalid_number",
+       "landline",
+       "carrier_block",
+       "opted_out",
+       "queue_overflow",
+       "spam_filtered",
+       "unreachable",
+       "unknown"
+      ]
+     }
+    },
+    "messaging_app": {
+     "required": [
+      "failure_reason",
+      "messaging_provider"
+     ],
+     "allowed": [
+      "failure_reason",
+      "messaging_provider",
+      "read_status",
+      "template_category",
+      "template_id"
+     ],
+     "values": {
+      "failure_reason": [
+       "not_on_platform",
+       "template_rejected",
+       "window_closed",
+       "provider_rate_limited",
+       "unreachable",
+       "unknown"
+      ]
+     }
+    },
+    "direct_mail": {
+     "required": [
+      "failure_reason",
+      "mail_type"
+     ],
+     "allowed": [
+      "failure_reason",
+      "mail_type",
+      "postal_status",
+      "redemption_code_type"
+     ],
+     "values": {
+      "failure_reason": [
+       "address_invalid",
+       "undeliverable",
+       "returned_to_sender",
+       "print_error",
+       "unknown"
+      ]
+     }
+    }
+   }
+  },
+  "campaign_message_opened": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "is_machine_open": {
+     "type": "boolean"
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "read_status": {
+     "type": "string",
+     "enum": [
+      "sent",
+      "delivered",
+      "read",
+      "failed"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "is_machine_open",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "read_status",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_clicked": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "cta_id": {
+     "type": "string"
+    },
+    "destination_type": {
+     "type": "string",
+     "enum": [
+      "offer_detail",
+      "menu",
+      "order",
+      "home",
+      "external_url",
+      "app_store"
+     ]
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "link_id": {
+     "type": "string"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [
+      "link_id"
+     ],
+     "allowed": [
+      "email_type",
+      "link_id",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_dismissed": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "push",
+      "in_app",
+      "web"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "dismiss_method": {
+     "type": "string",
+     "enum": [
+      "close_button",
+      "swipe",
+      "back_button",
+      "auto_timeout",
+      "cta_tap",
+      "clear_all",
+      "system",
+      "click_outside",
+      "cta_click",
+      "timeout"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "dismiss_method",
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {
+      "dismiss_method": [
+       "swipe",
+       "clear_all",
+       "timeout",
+       "system"
+      ]
+     }
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "dismiss_method",
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "dismiss_method": [
+       "close_button",
+       "swipe",
+       "back_button",
+       "auto_timeout",
+       "cta_tap"
+      ],
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dismiss_method",
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "dismiss_method": [
+       "close_button",
+       "click_outside",
+       "auto_timeout",
+       "cta_click"
+      ],
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    }
+   }
+  },
+  "campaign_message_unsubscribed": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "unsubscribe_method",
+    "unsubscribe_scope"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "messaging_app",
+      "direct_mail"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "unsubscribe_method": {
+     "type": "string",
+     "enum": [
+      "link",
+      "preference_center",
+      "provider_feedback_loop",
+      "customer_service",
+      "os_settings",
+      "reply_stop",
+      "block"
+     ]
+    },
+    "unsubscribe_scope": {
+     "type": "string",
+     "enum": [
+      "this_campaign",
+      "this_channel",
+      "all_marketing"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "link",
+       "preference_center",
+       "provider_feedback_loop",
+       "customer_service"
+      ]
+     }
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "os_settings",
+       "preference_center",
+       "customer_service"
+      ]
+     }
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "reply_stop",
+       "preference_center",
+       "customer_service"
+      ]
+     }
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "preference_center",
+       "os_settings"
+      ],
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "reply_stop",
+       "block",
+       "customer_service"
+      ]
+     }
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type",
+      "unsubscribe_method",
+      "unsubscribe_scope"
+     ],
+     "values": {
+      "unsubscribe_method": [
+       "customer_service",
+       "preference_center"
+      ]
+     }
+    }
+   }
+  },
+  "campaign_message_complaint": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "sms",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "complaint_type": {
+     "type": "string",
+     "enum": [
+      "abuse",
+      "fraud",
+      "virus",
+      "not_spam",
+      "other"
+     ]
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "complaint_type",
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "campaign_message_replied": {
+   "required": [
+    "campaign_id",
+    "channel",
+    "message_id"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "sms",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "reply_keyword": {
+     "type": "string",
+     "enum": [
+      "STOP",
+      "START",
+      "HELP",
+      "YES",
+      "NO",
+      "OTHER"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [
+      "reply_keyword"
+     ],
+     "allowed": [
+      "message_encoding",
+      "reply_keyword",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider",
+      "reply_keyword"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "reply_keyword",
+      "template_category",
+      "template_id"
+     ],
+     "values": {
+      "reply_keyword": [
+       "STOP",
+       "START",
+       "HELP",
+       "YES",
+       "NO",
+       "OTHER"
+      ]
+     }
+    }
+   }
+  },
+  "offer_viewed": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "daypart": {
+     "type": "string",
+     "enum": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner",
+      "late_night"
+     ]
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_id": {
+     "type": "string"
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "menu_board": {
+     "required": [
+      "screen_id",
+      "store_id"
+     ],
+     "allowed": [
+      "daypart",
+      "dwell_ms",
+      "screen_id",
+      "store_id"
+     ],
+     "values": {}
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "offer_clicked": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "offer_activated": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "messaging_app",
+      "direct_mail"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "offer_redeemed": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel",
+    "order_id",
+    "discount_type",
+    "discount_amount"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "in_app",
+      "web",
+      "kiosk",
+      "pos",
+      "drive_thru",
+      "delivery_partner",
+      "call_center"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "order_id": {
+     "type": "string"
+    },
+    "discount_type": {
+     "type": "string",
+     "enum": [
+      "percent",
+      "amount",
+      "free_item",
+      "bogo",
+      "points_multiplier"
+     ]
+    },
+    "discount_amount": {
+     "type": "number"
+    }
+   }
+  },
+  "offer_expired": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel",
+    "expiry_reason"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "expiry_reason": {
+     "type": "string",
+     "enum": [
+      "time_elapsed",
+      "limit_reached",
+      "campaign_ended",
+      "customer_ineligible"
+     ]
+    },
+    "ad_format": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "carousel",
+      "story",
+      "collection"
+     ]
+    },
+    "ad_id": {
+     "type": "string"
+    },
+    "creative_id": {
+     "type": "string"
+    },
+    "daypart": {
+     "type": "string",
+     "enum": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner",
+      "late_night"
+     ]
+    },
+    "display_surface": {
+     "type": "string",
+     "enum": [
+      "menu_board",
+      "order_point_screen",
+      "pay_window_screen",
+      "pickup_window_screen"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "email_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "triggered",
+      "lifecycle"
+     ]
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "lane": {
+     "type": "integer"
+    },
+    "mail_type": {
+     "type": "string",
+     "enum": [
+      "postcard",
+      "letter",
+      "catalog",
+      "coupon_book"
+     ]
+    },
+    "media_type": {
+     "type": "string",
+     "enum": [
+      "display",
+      "video",
+      "audio",
+      "connected_tv",
+      "search",
+      "native",
+      "digital_out_of_home"
+     ]
+    },
+    "message_encoding": {
+     "type": "string",
+     "enum": [
+      "gsm7",
+      "ucs2"
+     ]
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "messaging_provider": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "rcs",
+      "messenger"
+     ]
+    },
+    "notification_permission": {
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied",
+      "not_determined",
+      "provisional"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "placement_id": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string",
+     "enum": [
+      "facebook",
+      "instagram",
+      "tiktok",
+      "snapchat",
+      "x",
+      "youtube",
+      "pinterest",
+      "reddit",
+      "other"
+     ]
+    },
+    "push_platform": {
+     "type": "string",
+     "enum": [
+      "ios",
+      "android",
+      "web"
+     ]
+    },
+    "push_priority": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "high"
+     ]
+    },
+    "push_provider": {
+     "type": "string",
+     "enum": [
+      "apns",
+      "fcm",
+      "web_push"
+     ]
+    },
+    "push_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "silent"
+     ]
+    },
+    "redemption_code_type": {
+     "type": "string",
+     "enum": [
+      "qr",
+      "barcode",
+      "promo_code"
+     ]
+    },
+    "screen_id": {
+     "type": "string"
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "segments_count": {
+     "type": "integer"
+    },
+    "sender_type": {
+     "type": "string",
+     "enum": [
+      "short_code",
+      "toll_free",
+      "long_code",
+      "alphanumeric"
+     ]
+    },
+    "sms_type": {
+     "type": "string",
+     "enum": [
+      "promotional",
+      "transactional",
+      "otp"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "subject_template_id": {
+     "type": "string"
+    },
+    "template_category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "utility",
+      "authentication",
+      "service"
+     ]
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "email": {
+     "required": [],
+     "allowed": [
+      "email_type",
+      "subject_template_id",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "push": {
+     "required": [
+      "push_platform"
+     ],
+     "allowed": [
+      "notification_permission",
+      "push_platform",
+      "push_priority",
+      "push_provider",
+      "push_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "sms": {
+     "required": [],
+     "allowed": [
+      "message_encoding",
+      "segments_count",
+      "sender_type",
+      "sms_type",
+      "template_id"
+     ],
+     "values": {}
+    },
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    },
+    "drive_thru": {
+     "required": [
+      "store_id"
+     ],
+     "allowed": [
+      "display_surface",
+      "display_trigger",
+      "dwell_ms",
+      "lane",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "vehicle_detected",
+       "loyalty_identified",
+       "item_added",
+       "order_total_shown"
+      ]
+     }
+    },
+    "menu_board": {
+     "required": [
+      "screen_id",
+      "store_id"
+     ],
+     "allowed": [
+      "daypart",
+      "dwell_ms",
+      "screen_id",
+      "store_id"
+     ],
+     "values": {}
+    },
+    "social": {
+     "required": [
+      "platform"
+     ],
+     "allowed": [
+      "ad_format",
+      "ad_id",
+      "creative_id",
+      "platform"
+     ],
+     "values": {}
+    },
+    "paid_media": {
+     "required": [
+      "media_type"
+     ],
+     "allowed": [
+      "creative_id",
+      "media_type",
+      "placement_id"
+     ],
+     "values": {}
+    },
+    "direct_mail": {
+     "required": [
+      "mail_type"
+     ],
+     "allowed": [
+      "mail_type",
+      "redemption_code_type"
+     ],
+     "values": {}
+    },
+    "messaging_app": {
+     "required": [
+      "messaging_provider"
+     ],
+     "allowed": [
+      "messaging_provider",
+      "template_category",
+      "template_id"
+     ],
+     "values": {}
+    }
+   }
+  },
+  "offer_removed": {
+   "required": [
+    "offer_id",
+    "campaign_id",
+    "channel",
+    "removal_reason"
+   ],
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "in_app",
+      "web",
+      "kiosk"
+     ]
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "variant_id": {
+     "type": "string"
+    },
+    "audience_id": {
+     "type": "string"
+    },
+    "journey_id": {
+     "type": "string"
+    },
+    "locale": {
+     "type": "string",
+     "enum": [
+      "en-US",
+      "en-CA",
+      "fr-CA",
+      "es-US"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    },
+    "removal_reason": {
+     "type": "string",
+     "enum": [
+      "customer_removed",
+      "replaced_by_newer",
+      "ineligible",
+      "fraud_review"
+     ]
+    },
+    "display_trigger": {
+     "type": "string",
+     "enum": [
+      "app_open",
+      "screen_view",
+      "event_trigger",
+      "scheduled",
+      "location",
+      "idle",
+      "item_added",
+      "checkout_started",
+      "loyalty_scan",
+      "vehicle_detected",
+      "loyalty_identified",
+      "order_total_shown"
+     ]
+    },
+    "dwell_ms": {
+     "type": "integer"
+    },
+    "kiosk_id": {
+     "type": "string"
+    },
+    "message_format": {
+     "type": "string",
+     "enum": [
+      "banner",
+      "modal",
+      "card",
+      "full_screen",
+      "inbox_item",
+      "tooltip"
+     ]
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "home_banner",
+      "offers_tab",
+      "checkout_upsell",
+      "order_confirmation",
+      "splash",
+      "inbox",
+      "story_card",
+      "hero_banner",
+      "popup",
+      "exit_intent",
+      "footer",
+      "offer_page"
+     ]
+    },
+    "screen_zone": {
+     "type": "string",
+     "enum": [
+      "attract_loop",
+      "menu_upsell",
+      "checkout_upsell",
+      "payment_wait",
+      "order_confirmation"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "template_id": {
+     "type": "string"
+    }
+   },
+   "channel_rules": {
+    "in_app": {
+     "required": [],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "message_format",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "home_banner",
+       "offers_tab",
+       "checkout_upsell",
+       "order_confirmation",
+       "splash",
+       "inbox",
+       "story_card"
+      ],
+      "display_trigger": [
+       "app_open",
+       "screen_view",
+       "event_trigger",
+       "scheduled",
+       "location"
+      ]
+     }
+    },
+    "web": {
+     "required": [],
+     "allowed": [
+      "dwell_ms",
+      "placement",
+      "template_id"
+     ],
+     "values": {
+      "placement": [
+       "hero_banner",
+       "popup",
+       "exit_intent",
+       "footer",
+       "offer_page"
+      ]
+     }
+    },
+    "kiosk": {
+     "required": [
+      "kiosk_id",
+      "store_id"
+     ],
+     "allowed": [
+      "display_trigger",
+      "dwell_ms",
+      "kiosk_id",
+      "screen_zone",
+      "store_id"
+     ],
+     "values": {
+      "display_trigger": [
+       "idle",
+       "item_added",
+       "checkout_started",
+       "loyalty_scan"
+      ]
+     }
+    }
+   }
+  },
+  "order_completed": {
+   "required": [
+    "order_id",
+    "order_total",
+    "currency",
+    "store_id",
+    "channel",
+    "app_version",
+    "device_id"
+   ],
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "order_total": {
+     "type": "number"
+    },
+    "currency": {
+     "type": "string",
+     "enum": [
+      "USD",
+      "CAD"
+     ]
+    },
+    "store_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "in_app",
+      "web",
+      "kiosk",
+      "pos",
+      "drive_thru",
+      "delivery_partner",
+      "call_center"
+     ]
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "campaign_id": {
+     "type": "string"
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "attributed_channel": {
+     "type": "string",
+     "enum": [
+      "email",
+      "push",
+      "sms",
+      "in_app",
+      "web",
+      "kiosk",
+      "drive_thru",
+      "menu_board",
+      "social",
+      "paid_media",
+      "direct_mail",
+      "messaging_app"
+     ]
+    },
+    "items_count": {
+     "type": "integer"
+    },
+    "app_version": {
+     "type": "string"
+    },
+    "device_id": {
+     "type": "string"
+    }
+   }
+  },
+  "loyalty_points_credited": {
+   "required": [
+    "order_id",
+    "points",
+    "ledger_id"
+   ],
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "points": {
+     "type": "integer"
+    },
+    "ledger_id": {
+     "type": "string"
+    },
+    "tier": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "loyalty_rule": {
+  "points_per_currency_unit": 1
+ }
+}

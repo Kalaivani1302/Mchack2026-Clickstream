@@ -1,0 +1,26 @@
+# Render Blueprint for the gateway + phone app (free web service). NOT tested by the author: check the keys against Render's current docs.
+# Free instances sleep after 15 idle minutes and lose local files on every restart, so event logs do not survive. Demo use only.
+services:
+  - type: web
+    name: sentinel-gateway
+    runtime: python
+    plan: free
+    buildCommand: "true"            # standard library only: nothing to install
+    startCommand: python gateway/server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true         # Render creates a random value; read it in the dashboard
+      - key: MOBILE_QUOTA
+        value: "58"
+      - key: DATA_DIR
+        value: /tmp/sentinel
+      # Kafka (set in the dashboard; never commit the secret):
+      - key: KAFKA_REST_ENDPOINT
+        sync: false
+      - key: KAFKA_CLUSTER_ID
+        sync: false
+      - key: KAFKA_API_KEY
+        sync: false
+      - key: KAFKA_API_SECRET
+        sync: false

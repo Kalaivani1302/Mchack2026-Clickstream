@@ -1,0 +1,2 @@
+{"event_id":"1302035253134186","event_type":"loyalty_points_credited","ts":"2026-12-16T13:52:05.000Z","user_id":"c001","region":"US","schema_version":1,"payload":{"order_id":"O-1001","points":12,"ledger_id":"L-9001","tier":"gold"}}
+{"event_id":"1302035350199184","event_type":"loyalty_points_credited","ts":"2026-12-16T13:52:15.000Z","user_id":"c006","region":"US","schema_version":1,"payload":{"order_id":"T-5001","points":22,"ledger_id":"L-9002"}}

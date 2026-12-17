@@ -1,0 +1,5 @@
+# Project settings for `streamlit run app.py` (Streamlit reads this from the folder you run it in).
+[server]
+address = "127.0.0.1"        # only this computer can open the control tower; the default would expose it to everyone on your network
+[browser]
+gatherUsageStats = false     # no telemetry
