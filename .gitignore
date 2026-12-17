@@ -56,5 +56,6 @@ build_ui.py
 ui_part*.txt
 *.txt
 .claude/
+data/.consumer_state.json
 duckdb_cli.zip
 data/sentinel.duckdb
