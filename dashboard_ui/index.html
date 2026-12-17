@@ -11,160 +11,184 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;font-size:14px}
 .shell{display:flex;min-height:100vh}
-nav{width:230px;background:var(--nav);display:flex;flex-direction:column;padding:0;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav{width:238px;background:var(--nav);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
 .nav-logo{padding:20px 20px 16px;border-bottom:1px solid #1f2937}
 .nav-logo h1{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#fff}
 .nav-logo h1 span{color:var(--gold)}
 .nav-logo p{color:#6B7280;font-size:.72rem;margin-top:2px}
-.nav-badge{display:inline-block;background:#1f2937;color:var(--gold);font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:.05em}
-nav a{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:.84rem;color:#9CA3AF;border-left:3px solid transparent;transition:.12s;cursor:pointer;text-decoration:none;user-select:none}
+.nav-badge{display:inline-block;background:#374151;color:var(--gold);font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;letter-spacing:.05em}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:.84rem;color:#9CA3AF;border-left:3px solid transparent;transition:.12s;cursor:pointer;text-decoration:none;user-select:none}
 nav a:hover{color:#fff;background:#1f2937}
 nav a.active{color:#fff;border-left-color:var(--gold);background:#1f2937}
-nav a .nav-cnt{margin-left:auto;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:99px;min-width:20px;text-align:center;background:#374151;color:#D1D5DB}
-nav a .nav-cnt.red{background:#7f1d1d;color:#fca5a5}
-nav a .nav-cnt.amber{background:#78350f;color:#fcd34d}
-.nav-sec{padding:12px 18px 4px;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:#374151;margin-top:4px}
-.nav-status{padding:12px 18px;border-top:1px solid #1f2937;margin-top:auto}
-.nav-status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
-.nav-status .dot.green{background:var(--green)}.nav-status .dot.red{background:var(--red)}.nav-status .dot.amber{background:var(--amber)}
-.nav-status p{font-size:.72rem;color:#6B7280}
+nav a .nc{margin-left:auto;font-size:.64rem;font-weight:700;padding:1px 6px;border-radius:99px;min-width:20px;text-align:center;background:#374151;color:#D1D5DB}
+nav a .nc.red{background:#7f1d1d;color:#fca5a5}
+nav a .nc.amber{background:#78350f;color:#fcd34d}
+.ns{padding:12px 16px 4px;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:#374151;margin-top:4px}
+.nav-foot{padding:12px 16px;border-top:1px solid #1f2937;margin-top:auto}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.a{background:var(--amber)}.dot.grey{background:#6B7280}
 .main{flex:1;padding:28px 32px;overflow-y:auto;min-width:0}
 .page{display:none}.page.active{display:block}
-.page-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:12px}
-.page-hdr-left h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.page-hdr-left p{color:var(--muted);font-size:.86rem;margin-top:4px;max-width:580px}
-.section-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 10px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.pill.green{background:#e6f6ee;color:#157347}.pill.amber{background:#fff8e1;color:#92400e}.pill.red{background:#fde8e9;color:#9b1c1c}.pill.grey{background:#F3F4F6;color:#374151}.pill.blue{background:#EFF6FF;color:#1D4ED8}.pill.purple{background:#F5F3FF;color:#5B21B6}.pill.gold{background:#fffbeb;color:#92400e}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:20px}
+.phdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.phdr h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.phdr p{color:var(--muted);font-size:.86rem;margin-top:4px;max-width:620px}
+.stitle{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.pill.g{background:#e6f6ee;color:#157347}.pill.a{background:#fff8e1;color:#92400e}.pill.r{background:#fde8e9;color:#9b1c1c}.pill.grey{background:#F3F4F6;color:#374151}.pill.b{background:#EFF6FF;color:#1D4ED8}.pill.p{background:#F5F3FF;color:#5B21B6}.pill.gold{background:#fffbeb;color:#92400e}
+.kr{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-bottom:20px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-.kpi .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px;font-weight:600}
-.kpi .val{font-size:1.8rem;font-weight:800;line-height:1.1}
-.kpi .sub{font-size:.73rem;color:var(--muted);margin-top:3px}
-.kpi.green .val{color:var(--green)}.kpi.amber .val{color:var(--amber)}.kpi.red .val{color:var(--red)}.kpi.gold .val{color:var(--gold)}.kpi.blue .val{color:var(--blue)}
+.kpi .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px;font-weight:600}
+.kpi .v{font-size:1.7rem;font-weight:800;line-height:1.1}
+.kpi .s{font-size:.73rem;color:var(--muted);margin-top:3px}
+.kpi.G .v{color:var(--green)}.kpi.A .v{color:var(--amber)}.kpi.R .v{color:var(--red)}.kpi.gold .v{color:var(--gold)}.kpi.B .v{color:var(--blue)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .card h3{font-size:.88rem;font-weight:700;margin-bottom:12px}
-.card.red{border-left:5px solid var(--red)}.card.amber{border-left:5px solid var(--amber)}.card.green{border-left:5px solid var(--green)}.card.blue{border-left:5px solid var(--blue)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
-.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:16px}
-@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
-.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
-.chart-card h3{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:14px}
-.chart-wrap{position:relative;height:190px}
-.chart-wrap.sm{height:140px}
-.trust-hero{display:flex;align-items:center;gap:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
-.ring-wrap{position:relative;width:120px;height:120px;flex-shrink:0}
-.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.ring-label .score{font-size:1.8rem;font-weight:800;line-height:1}
-.ring-label .word{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
-.trust-meta h3{font-size:1rem;font-weight:700;margin-bottom:4px}
-.trust-meta p{color:var(--muted);font-size:.84rem;line-height:1.55;max-width:500px}
-.src-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
-.src-card h4{font-size:.86rem;font-weight:700;margin-bottom:6px}
-.bar-row{margin-bottom:5px}
-.bar-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:2px}
-.bar-track{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
-.alert-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px}
-.alert-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
-.alert-body{flex:1;min-width:0}
-.alert-title{font-size:.84rem;font-weight:600;line-height:1.3}
-.alert-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
-.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+.card.r{border-left:5px solid var(--red)}.card.a{border-left:5px solid var(--amber)}.card.g{border-left:5px solid var(--green)}.card.b{border-left:5px solid var(--blue)}.card.p{border-left:5px solid var(--purple)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+@media(max-width:960px){.g2,.g3{grid-template-columns:1fr}}
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.cc h3{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:14px}
+.cw{position:relative;height:190px}
+/* trust hero */
+.th{display:flex;align-items:center;gap:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.rw{position:relative;width:120px;height:120px;flex-shrink:0}
+.rl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.rl .sc{font-size:1.8rem;font-weight:800;line-height:1}
+.rl .wrd{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tm h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.tm p{color:var(--muted);font-size:.84rem;line-height:1.55;max-width:560px}
+/* source card */
+.sc2{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.br{margin-bottom:5px}
+.bl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.bt{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden}
+.bf{height:100%;border-radius:99px;transition:width .6s ease}
+/* alert item */
+.ai{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px}
+.aico{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.ab{flex:1;min-width:0}
+.at{font-size:.84rem;font-weight:600;line-height:1.3}
+.am{font-size:.72rem;color:var(--muted);margin-top:2px}
+/* table */
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;font-size:.8rem}
 th{background:var(--surface2);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border)}
 td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 tr:last-child td{border:none}
 tr:hover td{background:var(--surface2)}
+/* buttons */
 .btn{border:none;padding:8px 18px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;font-family:var(--font);transition:.12s;display:inline-flex;align-items:center;gap:6px}
 .btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:#fcc633}
-.btn-outline{background:#fff;border:1px solid var(--border);color:var(--text)}.btn-outline:hover{border-color:var(--gold);background:#fffbeb}
-.btn-red{background:#fde8e9;color:var(--red);border:1px solid #fca5a5}.btn-red:hover{background:#fee2e2}
-.btn-green{background:#e6f6ee;color:var(--green);border:1px solid #6ee7b7}.btn-green:hover{background:#d1fae5}
-.btn-blue{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}.btn-blue:hover{background:#DBEAFE}
+.btn-out{background:#fff;border:1px solid var(--border);color:var(--text)}.btn-out:hover{border-color:var(--gold);background:#fffbeb}
+.btn-red{background:#fde8e9;color:var(--red);border:1px solid #fca5a5}
+.btn-grn{background:#e6f6ee;color:var(--green);border:1px solid #6ee7b7}
+.btn-blu{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
 .btn-sm{padding:5px 12px;font-size:.76rem}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* form */
 select,input[type=text],input[type=number],input[type=date],input[type=password]{background:#fff;border:1px solid var(--border);color:var(--text);padding:7px 11px;border-radius:8px;font-size:.82rem;font-family:var(--font);outline:none;width:100%}
 select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,185,18,.12)}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-bottom:4px}
-.field-row{display:flex;gap:10px;flex-wrap:wrap}
-.field-row .field{flex:1;min-width:140px}
-.spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-bottom:4px}
+.frow{display:flex;gap:10px;flex-wrap:wrap}
+.frow .fld{flex:1;min-width:140px}
+/* spinner / toast */
+.sp{display:inline-block;width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-#toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;border-radius:10px;font-size:.85rem;font-weight:600;z-index:9999;display:none;max-width:360px;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+#toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;border-radius:10px;font-size:.85rem;font-weight:600;z-index:9999;display:none;max-width:380px;box-shadow:0 4px 20px rgba(0,0,0,.18)}
 #toast.ok{background:#e6f6ee;color:#157347;border:1px solid #6ee7b7}
 #toast.err{background:#fde8e9;color:#9b1c1c;border:1px solid #fca5a5}
 #toast.info{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
-.empty{text-align:center;padding:48px 24px;color:var(--muted)}
+/* misc */
+.empty{text-align:center;padding:44px 24px;color:var(--muted)}
 .empty .ico{font-size:2.4rem;margin-bottom:12px}
 .empty p{font-size:.88rem;line-height:1.6}
 .tabs{display:flex;gap:2px;background:var(--surface2);border-radius:10px;padding:3px;margin-bottom:18px;width:fit-content;flex-wrap:wrap}
 .tab{padding:6px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted);transition:.12s;user-select:none}
 .tab.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.var-badge{display:inline-flex;align-items:center;gap:5px;background:#fff8e1;border:1px solid #fcd34d;border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:700;color:#92400e}
-.drift-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
-.drift-row:last-child{border:none}
-.drift-sev{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.drift-sev.error{background:var(--red)}.drift-sev.warning{background:var(--amber)}.drift-sev.info{background:var(--blue)}
-.drift-info{flex:1;min-width:0}
-.drift-info .di-title{font-size:.82rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drift-info .di-sub{font-size:.72rem;color:var(--muted)}
-.recipe-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:.15s}
-.recipe-card:hover{border-color:var(--gold);background:#fffbeb}
-.recipe-card.selected{border-color:var(--gold);background:#fffbeb}
-.recipe-card h4{font-size:.86rem;font-weight:700;margin-bottom:3px}
-.recipe-card p{font-size:.75rem;color:var(--muted);line-height:1.4}
-.consent-cell{display:inline-block;padding:3px 8px;border-radius:6px;font-size:.72rem;font-weight:600}
-.consent-cell.granted{background:#e6f6ee;color:#157347}
-.consent-cell.withdrawn{background:#fde8e9;color:#9b1c1c}
-.consent-cell.unknown{background:#F3F4F6;color:#6B7280}
-/* ── pipeline stage diagram ── */
-.stage-diagram{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;overflow-x:auto}
-.stage-diagram h3{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px}
-.stage-row{display:flex;align-items:stretch;gap:0;min-width:600px}
-.stage-node{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
-.stage-node:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:30px;font-size:1.1rem;color:var(--muted);z-index:1}
-.stage-box{border:2px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;width:100%;background:#fff;position:relative}
-.stage-box.ok{border-color:var(--green);background:#f0fdf4}
-.stage-box.warn{border-color:var(--amber);background:#fffbeb}
-.stage-box.err{border-color:var(--red);background:#fdf2f2}
-.stage-ico{font-size:1.5rem;margin-bottom:4px}
-.stage-name{font-size:.74rem;font-weight:700;line-height:1.2}
-.stage-count{font-size:1.4rem;font-weight:800;line-height:1;margin:4px 0 2px}
-.stage-count.green{color:var(--green)}.stage-count.amber{color:var(--amber)}.stage-count.red{color:var(--red)}
-.stage-sub{font-size:.68rem;color:var(--muted)}
-.loss-badge{position:absolute;top:-10px;right:-10px;background:var(--red);color:#fff;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:99px;white-space:nowrap;z-index:2}
-.loss-badge.warn{background:var(--amber)}
-.loss-label{font-size:.68rem;color:var(--red);font-weight:700;margin-top:5px;text-align:center}
-/* ── job progress ── */
-.job-card{background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin-top:12px}
-.job-card .job-title{font-size:.9rem;font-weight:700;margin-bottom:6px}
-.job-card .job-meta{font-size:.78rem;color:var(--muted)}
-.progress-bar{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden;margin:10px 0}
-.progress-fill{height:100%;border-radius:99px;background:var(--gold);animation:prog 1.5s ease-in-out infinite}
-@keyframes prog{0%{width:5%;margin-left:0}50%{width:40%}100%{width:5%;margin-left:95%}}
-/* ── date filter bar ── */
-.filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px}
-.filter-bar .field{margin-bottom:0;min-width:140px}
-.filter-bar .field label{font-size:.68rem}
-/* ── print / PDF styles ── */
-@media print{
-  nav,.btn,.btn-row,.filter-bar,.tabs,.no-print{display:none!important}
-  .main{padding:0!important}
-  .page{display:block!important}
-  #page-collect{display:block!important}
-  body{background:#fff;font-size:11pt}
-  .shell{display:block}
-  .stage-diagram,.chart-card,.kpi-row,.card,.tbl-wrap{break-inside:avoid;margin-bottom:12pt}
-  .print-header{display:block!important}
-  h2{font-size:16pt}.section-title{font-size:9pt}
-}
-.print-header{display:none;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
-.print-header h1{font-size:1.4rem;font-weight:800}
-.print-header p{font-size:.8rem;color:#555}
+.vbadge{display:inline-flex;align-items:center;gap:5px;background:#fff8e1;border:1px solid #fcd34d;border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:700;color:#92400e}
+/* drift */
+.dr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.dr:last-child{border:none}
+.dsv{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dsv.error{background:var(--red)}.dsv.warning{background:var(--amber)}.dsv.info{background:var(--blue)}
+.di{flex:1;min-width:0}
+.dit{font-size:.82rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dis{font-size:.72rem;color:var(--muted)}
+/* recipe */
+.rc{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:.15s}
+.rc:hover,.rc.sel{border-color:var(--gold);background:#fffbeb}
+.rc h4{font-size:.86rem;font-weight:700;margin-bottom:3px}
+.rc p{font-size:.75rem;color:var(--muted);line-height:1.4}
+/* consent cell */
+.cc2{display:inline-block;padding:3px 8px;border-radius:6px;font-size:.72rem;font-weight:600}
+.cc2.granted{background:#e6f6ee;color:#157347}.cc2.withdrawn{background:#fde8e9;color:#9b1c1c}.cc2.unknown{background:#F3F4F6;color:#6B7280}
+/* stage diagram */
+.sd{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;overflow-x:auto}
+.sd h3{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px}
+.srow{display:flex;align-items:stretch;min-width:600px}
+.sn{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.sb{border:2px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;width:100%;background:#fff;position:relative}
+.sb.ok{border-color:var(--green);background:#f0fdf4}.sb.warn{border-color:var(--amber);background:#fffbeb}.sb.err{border-color:var(--red);background:#fdf2f2}
+.si{font-size:1.5rem;margin-bottom:4px}
+.sname{font-size:.74rem;font-weight:700;line-height:1.2}
+.scnt{font-size:1.4rem;font-weight:800;line-height:1;margin:4px 0 2px}
+.scnt.G{color:var(--green)}.scnt.A{color:var(--amber)}.scnt.R{color:var(--red)}
+.lbdg{position:absolute;top:-10px;right:-10px;background:var(--red);color:#fff;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:99px;z-index:2}
+.lbdg.w{background:var(--amber)}
+.ll{font-size:.68rem;color:var(--red);font-weight:700;margin-top:5px;text-align:center}
+/* job card */
+.jc{background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin-top:12px}
+.jt{font-size:.9rem;font-weight:700;margin-bottom:6px}
+.jm{font-size:.78rem;color:var(--muted)}
+.pb{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden;margin:10px 0}
+.pf{height:100%;border-radius:99px;background:var(--gold);animation:prog 1.5s ease-in-out infinite}
+@keyframes prog{0%{width:5%}50%{width:40%}100%{width:5%}}
+/* filter bar */
+.fb{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px}
+.fb .fld{margin-bottom:0;min-width:140px}
+/* ops mini flow */
+.mf{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mn{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;min-width:88px}
+.mn .mi{font-size:1.1rem}.mn .ml{font-size:.7rem;font-weight:700}.mn .mv{font-size:1rem;font-weight:800}
+/* checklist */
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)}
+.ck:last-child{border:none}
+.ck .ci{font-size:1rem;flex-shrink:0;margin-top:1px}
+.ck .cb .ct{font-size:.84rem;font-weight:600}.ck .cb .cs{font-size:.74rem;color:var(--muted)}
+/* produce mockups */
+.mock{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+@media(max-width:960px){.mock{grid-template-columns:1fr}}
+/* phone */
+.phone{background:#111;border:3px solid #333;border-radius:36px;padding:14px 11px;box-shadow:0 20px 60px rgba(0,0,0,.55);max-width:280px;margin:auto;position:sticky;top:16px}
+.pnotch{background:#222;border-radius:8px;height:8px;width:60px;margin:0 auto 12px}
+.pscr{background:var(--surface2);border-radius:20px;padding:14px;min-height:440px}
+.phdr2{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ppts{background:linear-gradient(135deg,#12200f,#0c1a0c);border-radius:14px;padding:12px;margin-bottom:12px;border:1px solid #24401f}
+.poff{background:var(--surface);border-radius:10px;padding:9px 11px;margin-bottom:7px;border:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.pbtn{background:#1f2937;border-radius:50%;width:30px;height:30px;margin:10px auto 0;display:block}
+/* pos terminal */
+.pos{background:#1a1a2e;border:3px solid #333;border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);max-width:280px;margin:auto;position:sticky;top:16px}
+.posdisp{background:#16213e;border-radius:10px;padding:12px;margin-bottom:12px}
+.poskeys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:10px}
+.posk{background:#16213e;border-radius:8px;padding:9px;text-align:center;font-size:.95rem;cursor:pointer;color:#e5e7eb;user-select:none}
+.posk:hover{background:#1f2a4a}
+/* loyalty ledger */
+.ledger{background:#0f172a;border-radius:14px;padding:16px;color:#e2e8f0;border:1px solid #1e293b;position:sticky;top:16px}
+.lrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #1e293b;font-size:.8rem}
+/* campaign wave chips */
+.wf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.wc{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 11px;text-align:center;min-width:88px;transition:.3s}
+.wc.on{border-color:var(--gold);background:#fffbeb}
+/* seg play */
+.sp2{font-size:.76rem;color:var(--blue);font-weight:600;margin-top:6px}
+/* print */
+@media print{nav,.btn,.brow,.fb,.tabs,.nopr{display:none!important}.main{padding:0!important}body{background:#fff;font-size:11pt}.shell{display:block}.sd,.cc,.kr,.card,.tw{break-inside:avoid;margin-bottom:12pt}.prh{display:block!important}h2{font-size:16pt}.stitle{font-size:9pt}}
+.prh{display:none;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
+.prh h1{font-size:1.4rem;font-weight:800}.prh p{font-size:.8rem;color:#555}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#D1D5DB;border-radius:99px}
@@ -172,430 +196,403 @@ select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,
 </head>
 <body>
 <div id="toast"></div>
-
 <div class="shell">
 <nav>
-  <div class="nav-logo">
-    <h1>Sentinel<span>.</span><span class="nav-badge">AI</span></h1>
-    <p>Data Trust Control Tower</p>
-  </div>
-  <div class="nav-sec">Overview</div>
-  <a id="nav-command" class="active" onclick="show('command',this)"><span>🛡️</span> Command Centre<span class="nav-cnt" id="nc-alerts">—</span></a>
-  <div class="nav-sec">The Four Pillars</div>
-  <a id="nav-collect" onclick="show('collect',this)"><span>📡</span> 1 · Collect &amp; Verify<span class="nav-cnt" id="nc-missing">—</span></a>
-  <a id="nav-heal" onclick="show('heal',this)"><span>🔬</span> 2 · Validate &amp; Heal<span class="nav-cnt" id="nc-drift">—</span></a>
-  <a id="nav-govern" onclick="show('govern',this)"><span>🔒</span> 3 · Govern &amp; Protect<span class="nav-cnt" id="nc-pii">—</span></a>
-  <a id="nav-discover" onclick="show('discover',this)"><span>🔭</span> 4 · Discover &amp; Act</a>
-  <div class="nav-sec">Operations</div>
-  <a id="nav-pipeline" onclick="show('pipeline',this)"><span>⚡</span> Pipeline &amp; Sources</a>
-  <a id="nav-actions" onclick="show('actions',this)"><span>✅</span> Actions &amp; Audit<span class="nav-cnt" id="nc-pending">—</span></a>
-  <a id="nav-produce" onclick="show('produce',this)"><span>🎮</span> Produce Events</a>
-  <div class="nav-status">
-    <p><span class="dot grey" id="gw-dot"></span><span id="gw-label">Checking…</span></p>
-    <p style="margin-top:3px;font-size:.68rem;color:#374151" id="last-refresh">—</p>
-  </div>
+  <div class="nav-logo"><h1>Sentinel<span>.</span><span class="nav-badge">AI</span></h1><p>Data Trust Control Tower</p></div>
+  <div class="ns">Overview</div>
+  <a id="nv-cmd" class="active" onclick="show('cmd',this)"><span>🛡️</span> Operations Dashboard<span class="nc" id="nc-al">—</span></a>
+  <div class="ns">Trust Pillars</div>
+  <a id="nv-col" onclick="show('col',this)"><span>📡</span> Event Reconciliation<span class="nc" id="nc-ms">—</span></a>
+  <a id="nv-heal" onclick="show('heal',this)"><span>🔬</span> Data Quality &amp; Healing<span class="nc" id="nc-dr">—</span></a>
+  <a id="nv-gov" onclick="show('gov',this)"><span>🔒</span> Privacy &amp; Consent<span class="nc" id="nc-pi">—</span></a>
+  <a id="nv-disc" onclick="show('disc',this)"><span>🔭</span> Audiences &amp; Insights</a>
+  <div class="ns">Operations</div>
+  <a id="nv-pipe" onclick="show('pipe',this)"><span>⚡</span> Pipeline &amp; Sources</a>
+  <a id="nv-act" onclick="show('act',this)"><span>✅</span> Actions &amp; Audit<span class="nc" id="nc-pn">—</span></a>
+  <a id="nv-prod" onclick="show('prod',this)"><span>🎮</span> Event Simulator</a>
+  <div class="nav-foot"><p><span class="dot grey" id="gw-dot"></span><span id="gw-lbl" style="font-size:.72rem;color:#6B7280">Checking…</span></p><p id="last-ref" style="margin-top:3px;font-size:.68rem;color:#374151">—</p></div>
 </nav>
-
 <div class="main">
 
-<!-- ══ COMMAND CENTRE ══════════════════════════════════════════════════ -->
-<div id="page-command" class="page active">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>Command Centre</h2><p>Is the data behind your decisions complete, correct and safe to act on — right now?</p></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="btn btn-outline btn-sm" onclick="runMonitor()">● Record snapshot</button>
-      <button class="btn btn-gold btn-sm" onclick="refreshAll()">↻ Refresh</button>
-    </div>
+<!-- ══ OPERATIONS DASHBOARD ══════════════════════════════════════════ -->
+<div id="page-cmd" class="page active">
+  <div class="phdr">
+    <div><h2>Operations Dashboard</h2><p>The single screen the operations team reviews every morning: pipeline health, data quality, privacy posture, conversion safety and everything waiting on a human decision.</p></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-out btn-sm" onclick="runMonitor()">● Record snapshot</button><button class="btn btn-gold btn-sm" onclick="refreshAll()">↻ Refresh</button></div>
   </div>
-  <div class="trust-hero">
-    <div class="ring-wrap"><canvas id="trustRing"></canvas><div class="ring-label"><span class="score" id="cmd-score">—</span><span class="word">trust</span></div></div>
-    <div class="trust-meta">
-      <h3>Pipeline Trust Score &nbsp;<span id="cmd-status-pill"></span></h3>
-      <p id="cmd-trust-desc">Loading…</p>
+  <!-- Trust hero -->
+  <div class="th">
+    <div class="rw"><canvas id="trustRing"></canvas><div class="rl"><span class="sc" id="cmd-sc">—</span><span class="wrd">trust</span></div></div>
+    <div class="tm">
+      <h3>Pipeline Trust Score &nbsp;<span id="cmd-spill"></span></h3>
+      <p id="cmd-desc">Loading…</p>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-        <span class="var-badge">💰 <span id="cmd-var">Calculating…</span></span>
-        <span id="cmd-conv-pill"></span><span id="cmd-release-pill"></span>
+        <span class="vbadge">💰 <span id="cmd-var">Calculating…</span></span>
+        <span id="cmd-cpill"></span><span id="cmd-rpill"></span>
       </div>
     </div>
   </div>
-  <div class="kpi-row">
-    <div class="kpi gold"><div class="lbl">Expected</div><div class="val" id="cmd-expected">—</div><div class="sub">in manifest</div></div>
-    <div class="kpi" id="kpi-landed"><div class="lbl">Landed</div><div class="val" id="cmd-landed">—</div><div class="sub">in warehouse</div></div>
-    <div class="kpi" id="kpi-missing"><div class="lbl">Missing</div><div class="val" id="cmd-missing">—</div><div class="sub">never arrived</div></div>
-    <div class="kpi" id="kpi-dup"><div class="lbl">Duplicates</div><div class="val" id="cmd-dup">—</div><div class="sub">extra copies</div></div>
-    <div class="kpi" id="kpi-conv"><div class="lbl">Conversion KPI</div><div class="val" id="cmd-conv">—</div><div class="sub">offer → purchase</div></div>
-    <div class="kpi" id="kpi-pend"><div class="lbl">Awaiting you</div><div class="val" id="cmd-pend">—</div><div class="sub">approvals</div></div>
-  </div>
-  <div class="grid-2">
-    <div>
-      <div class="section-title">Trust by source</div>
-      <div id="cmd-src-cards"></div>
-    </div>
-    <div>
-      <div class="section-title">Needs attention</div>
-      <div id="cmd-alerts"></div>
-      <div class="chart-card" style="margin-top:16px"><h3>Trust history</h3><div class="chart-wrap"><canvas id="trustHistChart"></canvas></div></div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ══ COLLECT & VERIFY ════════════════════════════════════════════════ -->
-<div id="page-collect" class="page">
-  <!-- Print header (hidden on screen) -->
-  <div class="print-header">
-    <h1>🛡️ Sentinel — Collect &amp; Verify Report</h1>
-    <p>Generated: <span id="col-print-ts"></span> &nbsp;|&nbsp; Filter: <span id="col-print-filter">All time</span></p>
-  </div>
-
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>1 · Collect &amp; Verify</h2><p>Compare expected vs landed per source, event type and pipeline stage. Find exactly where events are lost.</p></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" class="no-print">
-      <button class="btn btn-blue btn-sm" onclick="downloadPDF()">⬇ Download Report (PDF)</button>
-      <button class="btn btn-gold btn-sm" onclick="loadCollect()">↻ Refresh</button>
-    </div>
-  </div>
-
-  <!-- Date filter bar -->
-  <div class="filter-bar no-print">
-    <div class="field"><label>Date from</label><input type="date" id="col-date-from"/></div>
-    <div class="field"><label>Date to</label><input type="date" id="col-date-to"/></div>
-    <div style="display:flex;align-items:flex-end;gap:8px">
-      <button class="btn btn-outline btn-sm" onclick="applyDateFilter()">Apply filter</button>
-      <button class="btn btn-outline btn-sm" onclick="clearDateFilter()">Clear</button>
-    </div>
-    <div style="margin-left:auto;font-size:.78rem;color:var(--muted);align-self:center" id="col-filter-label"></div>
-  </div>
-
   <!-- KPIs -->
-  <div class="kpi-row" id="col-kpis"></div>
-
-  <!-- Pipeline stage diagram -->
-  <div class="stage-diagram" id="col-stage-diagram">
-    <h3>Pipeline flow — events at each stage, loss per hop</h3>
-    <div id="col-stage-rows"></div>
+  <div class="kr">
+    <div class="kpi gold"><div class="l">Expected events</div><div class="v" id="cmd-exp">—</div><div class="s">declared by all sources</div></div>
+    <div class="kpi" id="kpi-lan"><div class="l">Landed in warehouse</div><div class="v" id="cmd-lan">—</div><div class="s">reached the data store</div></div>
+    <div class="kpi" id="kpi-mis"><div class="l">Missing events</div><div class="v" id="cmd-mis">—</div><div class="s">never arrived anywhere</div></div>
+    <div class="kpi" id="kpi-dup"><div class="l">Duplicate rows</div><div class="v" id="cmd-dup">—</div><div class="s">at-least-once delivery</div></div>
+    <div class="kpi" id="kpi-qua"><div class="l">Quarantined</div><div class="v" id="cmd-qua">—</div><div class="s">failed contract checks</div></div>
+    <div class="kpi" id="kpi-drf"><div class="l">Schema drift</div><div class="v" id="cmd-drf">—</div><div class="s">findings to triage</div></div>
+    <div class="kpi" id="kpi-con"><div class="l">Conversion KPI</div><div class="v" id="cmd-con">—</div><div class="s">offer → purchase rate</div></div>
+    <div class="kpi" id="kpi-pen"><div class="l">Awaiting approval</div><div class="v" id="cmd-pen">—</div><div class="s">actions queued for you</div></div>
   </div>
-
-  <!-- Charts row -->
-  <div class="grid-3">
-    <div class="chart-card"><h3>Events by stage &amp; source</h3><div class="chart-wrap"><canvas id="colFunnelChart"></canvas></div></div>
-    <div class="chart-card"><h3>Missing by event type</h3><div class="chart-wrap"><canvas id="colMissTypeChart"></canvas></div></div>
-    <div class="chart-card"><h3>Missing events over time</h3><div class="chart-wrap"><canvas id="colTimelineChart"></canvas></div></div>
-  </div>
-
-  <!-- Incidents -->
-  <div class="section-title">Incidents</div>
-  <div id="col-incidents"></div>
-
-  <!-- Missing events table with filter -->
-  <div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px;flex-wrap:wrap;gap:8px" class="no-print">
-    <div class="section-title" style="margin:0">Missing events <span id="col-miss-count" class="pill grey"></span></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <select id="col-filter-src" style="width:auto" onchange="filterMissTable()"><option value="">All sources</option></select>
-      <select id="col-filter-type" style="width:auto" onchange="filterMissTable()"><option value="">All event types</option></select>
-      <input type="text" id="col-filter-search" placeholder="Search event ID…" style="width:160px" oninput="filterMissTable()"/>
-    </div>
-  </div>
-  <div class="tbl-wrap" id="col-miss-table"></div>
-</div>
-
-
-<!-- ══ VALIDATE & HEAL ═════════════════════════════════════════════════ -->
-<div id="page-heal" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>2 · Validate &amp; Heal</h2><p>Detect schema drift, trace downstream impact, and repair only what a person approves.</p></div>
-    <button class="btn btn-gold btn-sm" onclick="loadHeal()">↻ Refresh</button>
-  </div>
-  <div class="kpi-row" id="heal-kpis"></div>
-  <div class="tabs">
-    <div class="tab active" onclick="healTab('drift',this)">Schema Drift</div>
-    <div class="tab" onclick="healTab('quarantine',this)">Quarantine</div>
-    <div class="tab" onclick="healTab('repairs',this)">Repairs Applied</div>
-  </div>
-  <div id="heal-tab-drift">
-    <div class="section-title">Drift findings</div>
-    <div id="heal-drift-list"></div>
-    <div id="heal-fix-panel" style="display:none" class="card blue">
-      <h3 id="heal-fix-title">Proposed fix</h3>
-      <p id="heal-fix-desc" style="color:var(--muted);font-size:.84rem;margin-bottom:12px"></p>
-      <div id="heal-fix-preview"></div>
-      <div class="btn-row">
-        <button class="btn btn-green" onclick="applyFix(false)">Queue for approval</button>
-        <button class="btn btn-gold" onclick="applyFix(true)">Approve &amp; apply now</button>
+  <div class="g2">
+    <!-- Left column -->
+    <div>
+      <div class="stitle">Trust by source</div>
+      <div id="cmd-srcs"></div>
+      <div class="stitle">Pipeline stage throughput</div>
+      <div class="card">
+        <div class="mf" id="ops-flow"></div>
+        <div id="ops-gw" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"></div>
       </div>
-      <div id="heal-fix-result" style="margin-top:10px;font-size:.82rem"></div>
+      <div class="stitle">Data quality at a glance</div>
+      <div class="card">
+        <div class="kr" style="grid-template-columns:1fr 1fr;gap:8px;margin:0" id="ops-qual"></div>
+        <div id="ops-qrr" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+    <!-- Right column -->
+    <div>
+      <div class="stitle">Needs attention</div>
+      <div id="cmd-alerts"></div>
+      <div class="stitle">Awaiting your approval</div>
+      <div id="ops-pend"></div>
+      <div class="cc" style="margin-top:16px"><h3>Trust history</h3><div class="cw"><canvas id="thist"></canvas></div></div>
     </div>
   </div>
-  <div id="heal-tab-quarantine" style="display:none">
-    <div class="grid-2">
-      <div class="chart-card"><h3>Reason breakdown</h3><div class="chart-wrap"><canvas id="healQuarChart"></canvas></div></div>
-      <div class="card"><h3>Sample quarantined events</h3><div class="tbl-wrap" id="heal-quar-table"></div></div>
-    </div>
-  </div>
-  <div id="heal-tab-repairs" style="display:none"><div id="heal-repairs-list"></div></div>
 </div>
 
-
-<!-- ══ GOVERN & PROTECT ════════════════════════════════════════════════ -->
-<div id="page-govern" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>3 · Govern &amp; Protect</h2><p>Tag PII, apply consent and region rules, answer "may I use this?", and honour data-subject requests.</p></div>
-    <button class="btn btn-gold btn-sm" onclick="loadGovern()">↻ Refresh</button>
-  </div>
-  <div class="tabs">
-    <div class="tab active" onclick="govTab('pii',this)">PII &amp; Data Protection</div>
-    <div class="tab" onclick="govTab('consent',this)">Consent &amp; Region Rules</div>
-    <div class="tab" onclick="govTab('mayiuse',this)">May I Use This?</div>
-    <div class="tab" onclick="govTab('dsar',this)">Data Subject Requests</div>
-  </div>
-  <div id="gov-tab-pii">
-    <div class="kpi-row" id="gov-pii-kpis"></div>
-    <div class="grid-2">
-      <div><div class="section-title">Tagged PII fields</div><div class="tbl-wrap" id="gov-pii-table"></div></div>
-      <div id="gov-pii-leaks"></div>
+<!-- ══ EVENT RECONCILIATION ════════════════════════════════════════════ -->
+<div id="page-col" class="page">
+  <div class="prh"><h1>🛡️ Sentinel — Event Reconciliation Report</h1><p>Generated: <span id="col-pts"></span> &nbsp;|&nbsp; Window: <span id="col-pwin">Last 7 days</span></p></div>
+  <div class="phdr">
+    <div><h2>Event Reconciliation</h2><p>Expected vs landed per source, event type and pipeline stage — with the exact hop where each event was lost. Defaults to the last 7 days; use the range selector to change the window.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" class="nopr">
+      <button class="btn btn-blu btn-sm" onclick="dlPDF()">⬇ Download Report (PDF)</button>
+      <button class="btn btn-gold btn-sm" onclick="loadCol()">↻ Refresh</button>
     </div>
   </div>
-  <div id="gov-tab-consent" style="display:none">
-    <div class="section-title">Policy matrix</div><div class="tbl-wrap" id="gov-policy-table"></div>
-    <div class="section-title" style="margin-top:20px">Consent breakdown</div>
-    <div class="grid-3" id="gov-consent-charts"></div>
+  <!-- Date filter bar -->
+  <div class="fb nopr">
+    <div class="fld"><label>Date from</label><input type="date" id="col-df"/></div>
+    <div class="fld"><label>Date to</label><input type="date" id="col-dt"/></div>
+    <div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-out btn-sm" id="rng-7" onclick="quickRange(7)">Last 7 days</button>
+      <button class="btn btn-out btn-sm" id="rng-14" onclick="quickRange(14)">Last 14 days</button>
+      <button class="btn btn-out btn-sm" id="rng-30" onclick="quickRange(30)">Last 30 days</button>
+      <button class="btn btn-out btn-sm" id="rng-all" onclick="allTime()">All time</button>
+      <button class="btn btn-gold btn-sm" onclick="applyFilter()">Apply</button>
+    </div>
+    <div style="margin-left:auto;font-size:.78rem;color:var(--muted);align-self:center" id="col-flbl"></div>
   </div>
-  <div id="gov-tab-mayiuse" style="display:none">
+  <!-- KPIs -->
+  <div class="kr" id="col-kpis"></div>
+  <!-- Stage diagram -->
+  <div class="sd"><h3>Pipeline flow — events at each stage, loss per hop &nbsp;<span id="col-chip" class="pill grey"></span></h3><div id="col-stages"></div></div>
+  <!-- Charts -->
+  <div class="g3">
+    <div class="cc"><h3>Events by stage &amp; source</h3><div class="cw"><canvas id="cFunnel"></canvas></div></div>
+    <div class="cc"><h3>Missing by event type</h3><div class="cw"><canvas id="cMissType"></canvas></div></div>
+    <div class="cc"><h3>Missing events over time</h3><div class="cw"><canvas id="cTimeline"></canvas></div></div>
+  </div>
+  <!-- Incidents -->
+  <div class="stitle">Incidents</div>
+  <div id="col-inc"></div>
+  <!-- Missing events table -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px;flex-wrap:wrap;gap:8px" class="nopr">
+    <div class="stitle" style="margin:0">Missing events <span id="col-mc" class="pill grey"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="col-fsrc" style="width:auto" onchange="filterMiss()"><option value="">All sources</option></select>
+      <select id="col-ftyp" style="width:auto" onchange="filterMiss()"><option value="">All event types</option></select>
+      <input type="text" id="col-fsrch" placeholder="Search…" style="width:150px" oninput="filterMiss()"/>
+    </div>
+  </div>
+  <div class="tw" id="col-miss"></div>
+</div>
+
+<!-- ══ DATA QUALITY & HEALING ══════════════════════════════════════════ -->
+<div id="page-heal" class="page">
+  <div class="phdr"><div><h2>Data Quality &amp; Healing</h2><p>Schema drift is detected, classified and traced to its downstream impact. Repairs are previewed on real events and applied only when a person approves.</p></div><button class="btn btn-gold btn-sm" onclick="loadHeal()">↻ Refresh</button></div>
+  <div class="kr" id="heal-kpis"></div>
+  <div class="tabs">
+    <div class="tab active" onclick="htab('drift',this)">Schema Drift</div>
+    <div class="tab" onclick="htab('quar',this)">Quarantine</div>
+    <div class="tab" onclick="htab('rep',this)">Repairs Applied</div>
+  </div>
+  <div id="htab-drift">
+    <div class="stitle">Drift findings</div><div id="heal-dlist"></div>
+    <div id="heal-fp" style="display:none" class="card b">
+      <h3 id="heal-ft">Proposed fix</h3>
+      <p id="heal-fd" style="color:var(--muted);font-size:.84rem;margin-bottom:12px"></p>
+      <div id="heal-fpr"></div>
+      <div class="brow"><button class="btn btn-grn" onclick="applyFix(false)">Queue for approval</button><button class="btn btn-gold" onclick="applyFix(true)">Approve &amp; apply now</button></div>
+      <div id="heal-fres" style="margin-top:10px;font-size:.82rem"></div>
+    </div>
+  </div>
+  <div id="htab-quar" style="display:none">
+    <div class="g2"><div class="cc"><h3>Reason breakdown</h3><div class="cw"><canvas id="hQuarC"></canvas></div></div><div class="card"><h3>Sample quarantined events</h3><div class="tw" id="heal-qt"></div></div></div>
+  </div>
+  <div id="htab-rep" style="display:none"><div id="heal-rl"></div></div>
+</div>
+
+<!-- ══ PRIVACY & CONSENT ═══════════════════════════════════════════════ -->
+<div id="page-gov" class="page">
+  <div class="phdr"><div><h2>Privacy &amp; Consent</h2><p>Personal data is tagged by name and by value regex, consent and region rules decide who may receive what, "may I use this?" gets a defensible answer, and data-subject requests are honoured and audited end-to-end.</p></div><button class="btn btn-gold btn-sm" onclick="loadGov()">↻ Refresh</button></div>
+  <div class="tabs">
+    <div class="tab active" onclick="gtab('pii',this)">PII &amp; Data Protection</div>
+    <div class="tab" onclick="gtab('con',this)">Consent &amp; Region Rules</div>
+    <div class="tab" onclick="gtab('miu',this)">May I Use This?</div>
+    <div class="tab" onclick="gtab('dsar',this)">Data Subject Requests</div>
+  </div>
+  <div id="gtab-pii">
+    <div class="kr" id="gov-kpis"></div>
+    <div class="g2">
+      <div>
+        <div class="stitle">Tagged personal-data fields — by column name and by value pattern</div>
+        <div class="tw" id="gov-ptbl"></div>
+      </div>
+      <div>
+        <div class="stitle">Exposure summary</div>
+        <div id="gov-leaks"></div>
+        <div class="stitle" style="margin-top:16px">Governance action checklist</div>
+        <div class="card p" id="gov-chk"><div id="gov-chkb"></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="gtab-con" style="display:none">
+    <div class="stitle">Policy matrix — who may receive what, by region</div><div class="tw" id="gov-pol"></div>
+    <div class="stitle" style="margin-top:20px">Consent state by purpose and region</div>
+    <div class="g3" id="gov-conc"></div>
+  </div>
+  <div id="gtab-miu" style="display:none">
     <div class="card">
       <h3>Ask: may I use this data?</h3>
-      <div class="field-row">
-        <div class="field"><label>Dataset</label><select id="mu-dataset"><option value="gold">Gold</option><option value="bronze">Bronze</option><option value="raw">Raw</option></select></div>
-        <div class="field"><label>Purpose</label><select id="mu-purpose"><option value="marketing_email">Marketing Email</option><option value="analytics">Analytics</option><option value="ad_targeting">Ad Targeting</option></select></div>
-        <div class="field"><label>Region</label><select id="mu-region"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
-        <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-gold" onclick="checkMayIUse()">Check</button></div>
+      <div class="frow">
+        <div class="fld"><label>Dataset</label><select id="mu-ds"><option value="gold">Gold (audience layer)</option><option value="bronze">Bronze (validated)</option><option value="raw">Raw (as landed)</option></select></div>
+        <div class="fld"><label>Purpose</label><select id="mu-pu"><option value="marketing_email">Marketing Email</option><option value="analytics">Analytics</option><option value="ad_targeting">Ad Targeting</option></select></div>
+        <div class="fld"><label>Region</label><select id="mu-rg"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
+        <div class="fld" style="display:flex;align-items:flex-end"><button class="btn btn-gold" onclick="checkMIU()">Check</button></div>
       </div>
-      <div id="mu-result" style="margin-top:14px"></div>
+      <div id="mu-res" style="margin-top:14px"></div>
     </div>
   </div>
-  <div id="gov-tab-dsar" style="display:none">
+  <div id="gtab-dsar" style="display:none">
     <div class="card">
       <h3>Data Subject Request</h3>
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Every action is audited. Subjects stored only as a hash.</p>
-      <div class="field-row">
-        <div class="field" style="flex:2"><label>Customer ID</label><input type="text" id="dsar-uid" placeholder="e.g. c00042"/></div>
-        <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-outline" onclick="dsarLocate()">Locate</button></div>
-      </div>
-      <div id="dsar-result"></div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Locate every record held for a customer, export it or erase it. Subjects are stored only as a hash. Every step is audited.</p>
+      <div class="frow"><div class="fld" style="flex:2"><label>Customer ID</label><input type="text" id="dsar-uid" placeholder="e.g. c00042"/></div><div class="fld" style="display:flex;align-items:flex-end"><button class="btn btn-out" onclick="dsarLoc()">Locate</button></div></div>
+      <div id="dsar-res"></div>
     </div>
   </div>
 </div>
 
-
-<!-- ══ DISCOVER & ACT ══════════════════════════════════════════════════ -->
-<div id="page-discover" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>4 · Discover &amp; Act</h2><p>Build sessions and funnels, cluster behaviour into segments, and release audiences that are safe to use.</p></div>
-    <button class="btn btn-gold btn-sm" onclick="loadDiscover()">↻ Refresh</button>
-  </div>
+<!-- ══ AUDIENCES & INSIGHTS ════════════════════════════════════════════ -->
+<div id="page-disc" class="page">
+  <div class="phdr"><div><h2>Audiences &amp; Insights</h2><p>Sessions and funnels built from trusted events, behaviour clustered into named segments with a recommended action for each, and audiences released only when every gate passes.</p></div><button class="btn btn-gold btn-sm" onclick="loadDisc()">↻ Refresh</button></div>
   <div class="tabs">
-    <div class="tab active" onclick="discTab('funnel',this)">Sessions &amp; Funnel</div>
-    <div class="tab" onclick="discTab('segments',this)">Segments</div>
-    <div class="tab" onclick="discTab('audience',this)">Audience Builder</div>
+    <div class="tab active" onclick="dtab('fun',this)">Sessions &amp; Funnel</div>
+    <div class="tab" onclick="dtab('seg',this)">Segments</div>
+    <div class="tab" onclick="dtab('aud',this)">Audience Builder</div>
   </div>
-  <div id="disc-tab-funnel">
-    <div class="kpi-row" id="disc-session-kpis"></div>
-    <div class="section-title">Campaign-to-purchase funnel</div>
-    <div id="disc-funnel-vis"></div>
-    <div class="grid-2" style="margin-top:16px">
-      <div class="chart-card"><h3>Funnel drop-off</h3><div class="chart-wrap"><canvas id="discFunnelChart"></canvas></div></div>
-      <div class="card"><h3>Funnel distortion — invisible events</h3><div id="disc-distortion"></div></div>
+  <div id="dtab-fun">
+    <div class="kr" id="disc-skpis"></div>
+    <div class="stitle">Campaign-to-purchase funnel (by customer)</div>
+    <div id="disc-fvis"></div>
+    <div class="g2" style="margin-top:16px">
+      <div class="cc"><h3>Funnel drop-off</h3><div class="cw"><canvas id="dFunnel"></canvas></div></div>
+      <div class="card a"><h3>Funnel distortion — the events your reports cannot see</h3><div id="disc-dist"></div></div>
     </div>
   </div>
-  <div id="disc-tab-segments" style="display:none">
-    <div class="section-title">Behaviour segments — KMeans clustering</div>
-    <div class="grid-auto" id="disc-seg-cards"></div>
-    <div class="chart-card"><h3>Avg spend by segment</h3><div class="chart-wrap"><canvas id="discSegChart"></canvas></div></div>
+  <div id="dtab-seg" style="display:none">
+    <div class="stitle">Behaviour segments — KMeans on recency, orders, spend, engagement, activations</div>
+    <div class="ga" id="disc-segs"></div>
+    <div class="cc"><h3>Average spend per segment (USD)</h3><div class="cw"><canvas id="dSeg"></canvas></div></div>
   </div>
-  <div id="disc-tab-audience" style="display:none">
-    <div class="section-title">Choose an audience recipe</div>
-    <div class="grid-auto" id="disc-recipes"></div>
-    <div class="card" id="disc-aud-config" style="display:none">
-      <h3>Configure &amp; Preview</h3>
-      <div class="field-row">
-        <div class="field"><label>Purpose</label><select id="aud-purpose"><option value="marketing_email">Marketing Email</option><option value="analytics">Analytics</option><option value="ad_targeting">Ad Targeting</option></select></div>
-        <div class="field"><label>Region</label><select id="aud-region"><option value="ALL">All</option><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
-        <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-outline" onclick="previewAudience()">Preview</button></div>
+  <div id="dtab-aud" style="display:none">
+    <div class="stitle">Choose an audience recipe</div>
+    <div class="ga" id="disc-recs"></div>
+    <div class="card" id="disc-acfg" style="display:none">
+      <h3>Configure &amp; preview</h3>
+      <div class="frow">
+        <div class="fld"><label>Purpose</label><select id="aud-pu"><option value="marketing_email">Marketing Email</option><option value="analytics">Analytics</option><option value="ad_targeting">Ad Targeting</option></select></div>
+        <div class="fld"><label>Region</label><select id="aud-rg"><option value="ALL">All regions</option><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
+        <div class="fld" style="display:flex;align-items:flex-end"><button class="btn btn-out" onclick="prevAud()">Preview</button></div>
       </div>
-      <div id="aud-preview-result"></div>
-      <div class="btn-row" id="aud-action-row" style="display:none">
-        <button class="btn btn-green" onclick="releaseAudience(false)">Queue for approval</button>
-        <button class="btn btn-gold" onclick="releaseAudience(true)">Approve &amp; release now</button>
-      </div>
+      <div id="aud-prev"></div>
+      <div class="brow" id="aud-acts" style="display:none"><button class="btn btn-grn" onclick="relAud(false)">Queue release for approval</button><button class="btn btn-gold" onclick="relAud(true)">Approve &amp; release now</button></div>
     </div>
-    <div class="section-title">Released audiences</div>
-    <div class="tbl-wrap" id="disc-releases-table"></div>
+    <div class="stitle">Released audiences</div>
+    <div class="tw" id="disc-rels"></div>
   </div>
 </div>
 
-
-<!-- ══ PIPELINE & SOURCES ══════════════════════════════════════════════ -->
-<div id="page-pipeline" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>Pipeline &amp; Sources</h2><p>Live gateway stats, stage counts, and source-level coverage.</p></div>
-    <button class="btn btn-gold btn-sm" onclick="loadPipeline()">↻ Refresh</button>
-  </div>
-  <div class="kpi-row" id="pipe-kpis"></div>
-  <div class="grid-2">
+<!-- ══ PIPELINE & SOURCES ═══════════════════════════════════════════════ -->
+<div id="page-pipe" class="page">
+  <div class="phdr"><div><h2>Pipeline &amp; Sources</h2><p>Live gateway stats, stage row counts and per-source coverage.</p></div><button class="btn btn-gold btn-sm" onclick="loadPipe()">↻ Refresh</button></div>
+  <div class="kr" id="pipe-kpis"></div>
+  <div class="g2">
+    <div><div class="stitle">Source coverage</div><div class="tw" id="pipe-src"></div></div>
     <div>
-      <div class="section-title">Source coverage</div>
-      <div class="tbl-wrap" id="pipe-src-table"></div>
-    </div>
-    <div>
-      <div class="section-title">Gateway</div>
-      <div id="pipe-gw-status"></div>
-      <div class="section-title" style="margin-top:16px">Operations</div>
+      <div class="stitle">Gateway</div><div id="pipe-gw"></div>
+      <div class="stitle" style="margin-top:16px">Operations</div>
       <div class="card">
         <h3>Quota management</h3>
-        <div class="field-row">
-          <div class="field"><label>Source</label><select id="pipe-quota-src"><option value="mobile_app">mobile_app</option><option value="pos">pos</option><option value="loyalty_platform">loyalty_platform</option><option value="campaign_platform">campaign_platform</option></select></div>
-          <div class="field"><label>Events/min</label><input type="number" id="pipe-quota-val" value="120" min="1" max="1000"/></div>
-          <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-outline" onclick="raiseQuota()">Apply</button></div>
+        <div class="frow">
+          <div class="fld"><label>Source</label><select id="pq-src"><option value="mobile_app">mobile_app</option><option value="pos">pos</option><option value="loyalty_platform">loyalty_platform</option><option value="campaign_platform">campaign_platform</option></select></div>
+          <div class="fld"><label>Events / min</label><input type="number" id="pq-val" value="120" min="1" max="1000"/></div>
+          <div class="fld" style="display:flex;align-items:flex-end"><button class="btn btn-out" onclick="raiseQ()">Apply</button></div>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-outline btn-sm" onclick="replaySink()">↩ Replay missed sink events</button>
-          <button class="btn btn-red btn-sm" onclick="resetGateway()">🗑 Reset gateway data</button>
-        </div>
-        <div id="pipe-op-result" style="margin-top:8px;font-size:.82rem"></div>
+        <div class="brow"><button class="btn btn-out btn-sm" onclick="replaySink()">↩ Replay missed sink events</button><button class="btn btn-red btn-sm" onclick="resetGW()">🗑 Reset gateway data</button></div>
+        <div id="pipe-res" style="margin-top:8px;font-size:.82rem"></div>
       </div>
     </div>
   </div>
 </div>
 
-
-<!-- ══ ACTIONS & AUDIT ═════════════════════════════════════════════════ -->
-<div id="page-actions" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>Actions &amp; Audit</h2><p>Agents propose. A person approves. Everything is recorded.</p></div>
-    <button class="btn btn-gold btn-sm" onclick="loadActions()">↻ Refresh</button>
-  </div>
+<!-- ══ ACTIONS & AUDIT ══════════════════════════════════════════════════ -->
+<div id="page-act" class="page">
+  <div class="phdr"><div><h2>Actions &amp; Audit</h2><p>Agents propose. A person approves. Everything is recorded — approvals, rejections, erasures and exports.</p></div><button class="btn btn-gold btn-sm" onclick="loadAct()">↻ Refresh</button></div>
   <div class="tabs">
-    <div class="tab active" onclick="actTab('approvals',this)">Approvals <span id="act-pend-cnt" class="pill grey" style="margin-left:4px">0</span></div>
-    <div class="tab" onclick="actTab('alerts',this)">Alerts <span id="act-alert-cnt" class="pill grey" style="margin-left:4px">0</span></div>
-    <div class="tab" onclick="actTab('audit',this)">Audit Trail</div>
+    <div class="tab active" onclick="atab('appr',this)">Approvals <span id="act-pc" class="pill grey" style="margin-left:4px">0</span></div>
+    <div class="tab" onclick="atab('alrt',this)">Alerts <span id="act-ac" class="pill grey" style="margin-left:4px">0</span></div>
+    <div class="tab" onclick="atab('aud',this)">Audit Trail</div>
   </div>
-  <div id="act-tab-approvals"><div id="act-pending-list"></div><div class="section-title">Decided</div><div class="tbl-wrap" id="act-decided-table"></div></div>
-  <div id="act-tab-alerts" style="display:none"><div id="act-alerts-list"></div></div>
-  <div id="act-tab-audit" style="display:none"><div class="tbl-wrap" id="act-audit-table"></div></div>
+  <div id="atab-appr"><div id="act-plist"></div><div class="stitle">Decided</div><div class="tw" id="act-dtbl"></div></div>
+  <div id="atab-alrt" style="display:none"><div id="act-alist"></div></div>
+  <div id="atab-aud" style="display:none"><div class="tw" id="act-audtbl"></div></div>
 </div>
 
-
-<!-- ══ PRODUCE EVENTS ══════════════════════════════════════════════════ -->
-<div id="page-produce" class="page">
-  <div class="page-hdr">
-    <div class="page-hdr-left"><h2>🎮 Produce Events</h2><p>Send synthetic traffic through the real pipeline. Heavy scenarios run in the background — no timeout.</p></div>
-  </div>
+<!-- ══ EVENT SIMULATOR ══════════════════════════════════════════════════ -->
+<div id="page-prod" class="page">
+  <div class="phdr"><div><h2>Event Simulator</h2><p>Send traffic through the real pipeline the way each source does. Heavy scenarios run in the background — nothing here times out.</p></div></div>
   <div class="tabs">
-    <div class="tab active" onclick="prodTab('scenarios',this)">Fault Scenarios</div>
-    <div class="tab" onclick="prodTab('mobile',this)">Mobile App</div>
-    <div class="tab" onclick="prodTab('pos',this)">POS Terminal</div>
-    <div class="tab" onclick="prodTab('loyalty',this)">Loyalty</div>
-    <div class="tab" onclick="prodTab('campaign',this)">Campaign</div>
+    <div class="tab active" onclick="ptab('scen',this)">Fault Scenarios</div>
+    <div class="tab" onclick="ptab('mob',this)">Mobile App</div>
+    <div class="tab" onclick="ptab('pos',this)">POS Terminal</div>
+    <div class="tab" onclick="ptab('loy',this)">Loyalty</div>
+    <div class="tab" onclick="ptab('cmp',this)">Campaign</div>
   </div>
-
-  <div id="prod-tab-scenarios">
-    <div class="grid-2">
-      <div class="card amber" style="cursor:pointer" onclick="fire('rate_limit','prod-scenario-result')">
-        <h3>⚡ Rate-limit story <span class="pill gold" style="font-size:.65rem">~2 min</span></h3>
-        <p style="font-size:.82rem;color:var(--muted)">Burst of orders exceeds the 58/min mobile quota. Seeds historical events via Kafka backfill, then fires the burst. Runs in background.</p>
-        <div class="btn-row"><button class="btn btn-gold btn-sm">Run scenario</button></div>
+  <!-- Fault Scenarios -->
+  <div id="ptab-scen">
+    <div class="g2">
+      <div class="card a" onclick="fire('rate_limit','prod-sr')" style="cursor:pointer"><h3>⚡ Rate-limit story <span class="pill gold" style="font-size:.65rem">~2 min · background</span></h3><p style="font-size:.82rem;color:var(--muted)">Seeds a promo history via Kafka backfill, then a burst of orders exceeds the 58/min mobile quota. Watch Event Reconciliation for the gap.</p><div class="brow"><button class="btn btn-gold btn-sm">Run</button></div></div>
+      <div class="card r" onclick="fire('contract_break','prod-sr')" style="cursor:pointer"><h3>💥 Contract break</h3><p style="font-size:.82rem;color:var(--muted)">An app release sends string amounts and a renamed field. Gateway accepts it; Data Quality quarantines it.</p><div class="brow"><button class="btn btn-gold btn-sm">Run</button></div></div>
+      <div class="card r" onclick="fire('sink_trouble','prod-sr')" style="cursor:pointer"><h3>🔥 Sink trouble</h3><p style="font-size:.82rem;color:var(--muted)">Switches on 20% sink drop + 15% duplicate fault. Duplicates appear instantly; drops become missing events after the grace period.</p><div class="brow"><button class="btn btn-gold btn-sm">Run</button></div></div>
+      <div class="card g" onclick="fire('clear_faults','prod-sr')" style="cursor:pointer"><h3>✅ Clear faults</h3><p style="font-size:.82rem;color:var(--muted)">Resets every injected sink fault back to normal. Runs immediately.</p><div class="brow"><button class="btn btn-gold btn-sm">Clear</button></div></div>
+      <div class="card b" onclick="fire('loyalty_mismatch','prod-sr')" style="cursor:pointer"><h3>⚠️ Loyalty mismatch</h3><p style="font-size:.82rem;color:var(--muted)">Ten member orders with credits doubled, at the wrong rate and for a non-existent order.</p><div class="brow"><button class="btn btn-gold btn-sm">Run</button></div></div>
+    </div>
+    <div id="prod-sr"></div>
+  </div>
+  <!-- Mobile App -->
+  <div id="ptab-mob" style="display:none">
+    <div class="mock">
+      <div class="phone">
+        <div class="pnotch"></div>
+        <div class="pscr">
+          <div class="phdr2"><div><div style="font-size:.7rem;color:var(--muted)">Good morning</div><div style="font-weight:700;font-size:.95rem">My Rewards</div></div><div style="width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.95rem">👤</div></div>
+          <div class="ppts"><div style="font-size:.68rem;color:#4ade80;margin-bottom:3px">POINTS BALANCE</div><div style="font-size:1.7rem;font-weight:800;color:#fff" id="ph-pts">1,240</div><div style="font-size:.7rem;color:#9CA3AF;margin-top:1px">Gold Member</div></div>
+          <div style="font-size:.7rem;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em">Active Offers</div>
+          <div class="poff"><div style="font-size:1.3rem">🍔</div><div><div style="font-size:.8rem;font-weight:600">Bundle Deal</div><div style="font-size:.7rem;color:var(--muted)">Save 20% · tap to activate</div></div></div>
+          <div class="poff"><div style="font-size:1.3rem">☕</div><div><div style="font-size:.8rem;font-weight:600">Breakfast Special</div><div style="font-size:.7rem;color:var(--muted)">Free coffee · expires today</div></div></div>
+          <div id="ph-st" style="margin-top:10px;font-size:.74rem;color:var(--muted);text-align:center;min-height:18px"></div>
+        </div>
+        <div class="pbtn"></div>
       </div>
-      <div class="card red" style="cursor:pointer" onclick="fire('contract_break','prod-scenario-result')">
-        <h3>💥 Contract break</h3>
-        <p style="font-size:.82rem;color:var(--muted)">App sends string amounts and renamed fields. Gateway accepts it; Sentinel quarantines it.</p>
-        <div class="btn-row"><button class="btn btn-gold btn-sm">Run scenario</button></div>
-      </div>
-      <div class="card red" style="cursor:pointer" onclick="fire('sink_trouble','prod-scenario-result')">
-        <h3>🔥 Sink trouble</h3>
-        <p style="font-size:.82rem;color:var(--muted)">Injects 20% drop + 15% duplicate fault in the warehouse sink. Faults stay on until cleared.</p>
-        <div class="btn-row"><button class="btn btn-gold btn-sm">Run scenario</button></div>
-      </div>
-      <div class="card green" style="cursor:pointer" onclick="fire('clear_faults','prod-scenario-result')">
-        <h3>✅ Clear faults</h3>
-        <p style="font-size:.82rem;color:var(--muted)">Reset all injected sink faults back to normal operation. Runs immediately.</p>
-        <div class="btn-row"><button class="btn btn-gold btn-sm">Clear</button></div>
-      </div>
-      <div class="card blue" style="cursor:pointer" onclick="fire('loyalty_mismatch','prod-scenario-result')">
-        <h3>⚠️ Loyalty mismatch</h3>
-        <p style="font-size:.82rem;color:var(--muted)">10 orders; 6 credited correctly, 1 doubled, 1 wrong points, 1 for a non-existent order, 2 never credited.</p>
-        <div class="btn-row"><button class="btn btn-gold btn-sm">Run scenario</button></div>
+      <div>
+        <div class="card"><h3>Customer &amp; Market</h3>
+          <div class="frow"><div class="fld"><label>Region</label><select id="m-rg"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div><div class="fld"><label>App version</label><select id="m-av"><option value="5.1.0">5.1.0 (stable)</option><option value="5.2.0">5.2.0 (may drift)</option></select></div><div class="fld"><label>Customers</label><input type="number" id="m-cu" value="10" min="1" max="200"/></div></div>
+        </div>
+        <div class="card"><h3>Offer Journey</h3>
+          <div class="frow"><div class="fld"><label>Offer ID</label><input type="text" id="m-of" value="OFF-BUNDLE"/></div><div class="fld"><label>Campaign ID</label><input type="text" id="m-ca" value="CMP-HOLIDAY-26"/></div><div class="fld"><label>Channel</label><select id="m-ch"><option value="in_app">in_app</option><option value="push">push</option><option value="email">email</option><option value="sms">sms</option></select></div></div>
+          <div class="frow"><div class="fld"><label>Order total</label><input type="number" id="m-ot" value="25.00" step="0.01"/></div><div class="fld"><label>Store ID</label><input type="text" id="m-st" value="S001"/></div><div class="fld"><label>Items count</label><input type="number" id="m-it" value="3" min="1"/></div></div>
+          <button class="btn btn-gold" onclick="fireMob()">Send offer journey</button>
+        </div>
+        <div id="prod-mob"></div>
       </div>
     </div>
-    <div id="prod-scenario-result"></div>
   </div>
-
-  <div id="prod-tab-mobile" style="display:none">
-    <div class="card">
-      <h3>📱 Mobile App — Offer Journey</h3>
-      <div class="field-row">
-        <div class="field"><label>Region</label><select id="m-region"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
-        <div class="field"><label>App version</label><select id="m-appver"><option value="5.1.0">5.1.0 (stable)</option><option value="5.2.0">5.2.0 (may drift)</option></select></div>
-        <div class="field"><label>Customers</label><input type="number" id="m-customers" value="10" min="1" max="200"/></div>
+  <!-- POS Terminal -->
+  <div id="ptab-pos" style="display:none">
+    <div class="mock">
+      <div class="pos">
+        <div class="posdisp">
+          <div style="font-size:.68rem;color:#60a5fa;text-transform:uppercase;letter-spacing:.05em">POS · <span id="pos-sd">S001</span></div>
+          <div style="font-size:1.5rem;font-weight:800;color:#fff">$<span id="pos-td">18.50</span></div>
+          <div style="font-size:.7rem;color:#9CA3AF;margin-top:2px"><span id="pos-id">2</span> items</div>
+        </div>
+        <div class="poskeys">
+          <div class="posk" onclick="posK('1')">1</div><div class="posk" onclick="posK('2')">2</div><div class="posk" onclick="posK('3')">3</div>
+          <div class="posk" onclick="posK('4')">4</div><div class="posk" onclick="posK('5')">5</div><div class="posk" onclick="posK('6')">6</div>
+          <div class="posk" onclick="posK('7')">7</div><div class="posk" onclick="posK('8')">8</div><div class="posk" onclick="posK('9')">9</div>
+          <div class="posk" onclick="posK('.')">.</div><div class="posk" onclick="posK('0')">0</div><div class="posk" style="color:#f87171" onclick="posK('C')">C</div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;padding:11px" onclick="firePOS1()">Process Order</button>
+        <div id="pos-st" style="margin-top:8px;font-size:.74rem;color:#9CA3AF;text-align:center;min-height:16px"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Offer ID</label><input type="text" id="m-offer" value="OFF-BUNDLE"/></div>
-        <div class="field"><label>Campaign ID</label><input type="text" id="m-campaign" value="CMP-HOLIDAY-26"/></div>
-        <div class="field"><label>Channel</label><select id="m-channel"><option value="in_app">in_app</option><option value="push">push</option><option value="email">email</option><option value="sms">sms</option></select></div>
+      <div>
+        <div class="card"><h3>Order Details</h3>
+          <div class="frow"><div class="fld"><label>Region</label><select id="p-rg"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div><div class="fld"><label>Store ID</label><input type="text" id="p-st" value="S001" oninput="document.getElementById('pos-sd').textContent=this.value"/></div><div class="fld"><label>Currency</label><select id="p-cy"><option value="USD">USD</option><option value="CAD">CAD</option></select></div></div>
+          <div class="frow"><div class="fld"><label>Order total</label><input type="number" id="p-ot" value="18.50" step="0.01" oninput="syncPOS()"/></div><div class="fld"><label>Items</label><input type="number" id="p-it" value="2" min="1" oninput="syncPOS()"/></div><div class="fld"><label>Offer ID (opt.)</label><input type="text" id="p-of" placeholder="OFF-BUNDLE"/></div></div>
+          <div class="fld"><label>Batch count</label><input type="number" id="p-cn" value="5" min="1" max="100" style="width:200px"/></div>
+          <div class="brow"><button class="btn btn-gold" onclick="firePOSb()">Send POS batch</button></div>
+        </div>
+        <div id="prod-pos"></div>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Order total</label><input type="number" id="m-total" value="25.00" step="0.01"/></div>
-        <div class="field"><label>Store ID</label><input type="text" id="m-store" value="S001"/></div>
-        <div class="field"><label>Items count</label><input type="number" id="m-items" value="3" min="1"/></div>
-      </div>
-      <button class="btn btn-gold" onclick="fireMobile()">Send offer journey</button>
     </div>
-    <div id="prod-mobile-result" style="margin-top:8px"></div>
   </div>
-
-  <div id="prod-tab-pos" style="display:none">
-    <div class="card">
-      <h3>🏪 POS Terminal</h3>
-      <div class="field-row">
-        <div class="field"><label>Region</label><select id="pos-region"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
-        <div class="field"><label>Store ID</label><input type="text" id="pos-store" value="S001"/></div>
-        <div class="field"><label>Currency</label><select id="pos-currency"><option value="USD">USD</option><option value="CAD">CAD</option></select></div>
+  <!-- Loyalty -->
+  <div id="ptab-loy" style="display:none">
+    <div class="mock">
+      <div class="ledger">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-weight:700;color:#e2e8f0">Loyalty Ledger</div><span class="pill gold">Gold tier</span></div>
+        <div class="lrow"><span>Member</span><span>u0001</span></div>
+        <div class="lrow"><span>Last credit</span><span id="loy-last">—</span></div>
+        <div class="lrow"><span>Points (this request)</span><span id="loy-pdis">25</span></div>
+        <div class="lrow"><span>Order ref</span><span id="loy-odis">LO001</span></div>
+        <div class="lrow" style="border:none"><span>Ledger ID</span><span id="loy-ldis">LED-001</span></div>
+        <p style="font-size:.72rem;color:#94a3b8;margin-top:12px">Every credit is reconciled against a landed order. Mismatches surface as loyalty integrity incidents.</p>
       </div>
-      <div class="field-row">
-        <div class="field"><label>Order total</label><input type="number" id="pos-total" value="18.50" step="0.01"/></div>
-        <div class="field"><label>Items count</label><input type="number" id="pos-items" value="2" min="1"/></div>
-        <div class="field"><label>Offer ID (optional)</label><input type="text" id="pos-offer" placeholder="OFF-BUNDLE"/></div>
-        <div class="field"><label>Orders to send</label><input type="number" id="pos-count" value="5" min="1" max="100"/></div>
+      <div>
+        <div class="card"><h3>Points Credit</h3>
+          <div class="frow"><div class="fld"><label>Region</label><select id="l-rg"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div><div class="fld"><label>Order ID</label><input type="text" id="l-oi" value="LO001" oninput="document.getElementById('loy-odis').textContent=this.value"/></div><div class="fld"><label>Points</label><input type="number" id="l-pt" value="25" min="1" oninput="document.getElementById('loy-pdis').textContent=this.value"/></div></div>
+          <div class="frow"><div class="fld"><label>Ledger ID</label><input type="text" id="l-li" value="LED-001" oninput="document.getElementById('loy-ldis').textContent=this.value"/></div><div class="fld"><label>Tier</label><select id="l-ti"><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div></div>
+          <button class="btn btn-gold" onclick="fireLoy()">Send points credit</button>
+        </div>
+        <div id="prod-loy"></div>
       </div>
-      <button class="btn btn-gold" onclick="firePOS()">Send POS orders</button>
     </div>
-    <div id="prod-pos-result" style="margin-top:8px"></div>
   </div>
-
-  <div id="prod-tab-loyalty" style="display:none">
-    <div class="card">
-      <h3>⭐ Loyalty Platform</h3>
-      <div class="field-row">
-        <div class="field"><label>Region</label><select id="loy-region"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
-        <div class="field"><label>Order ID</label><input type="text" id="loy-order" value="LO001"/></div>
-        <div class="field"><label>Points</label><input type="number" id="loy-points" value="25" min="1"/></div>
-        <div class="field"><label>Ledger ID</label><input type="text" id="loy-ledger" value="LED-001"/></div>
-        <div class="field"><label>Tier</label><select id="loy-tier"><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div>
+  <!-- Campaign -->
+  <div id="ptab-cmp" style="display:none">
+    <div class="mock">
+      <div>
+        <div class="card"><h3>Campaign Wave — delivery pipeline</h3>
+          <div class="wf">
+            <div class="wc" id="wc-aud"><div style="font-size:1.2rem">📋</div><div style="font-size:.74rem;font-weight:600">Audience</div></div>
+            <div class="wc" id="wc-snt"><div style="font-size:1.2rem">📤</div><div style="font-size:.74rem;font-weight:600">Sent</div></div>
+            <div class="wc" id="wc-del"><div style="font-size:1.2rem">✅</div><div style="font-size:.74rem;font-weight:600">Delivered</div></div>
+            <div class="wc" id="wc-opn"><div style="font-size:1.2rem">👁️</div><div style="font-size:.74rem;font-weight:600">Opened</div></div>
+            <div class="wc" id="wc-clk"><div style="font-size:1.2rem">🖱️</div><div style="font-size:.74rem;font-weight:600">Clicked</div></div>
+          </div>
+          <p id="wc-note" style="font-size:.76rem;color:var(--muted);margin-top:8px">Stages light up as events land in the warehouse.</p>
+        </div>
       </div>
-      <button class="btn btn-gold" onclick="fireLoyalty()">Send points credit</button>
-    </div>
-    <div id="prod-loyalty-result" style="margin-top:8px"></div>
-  </div>
-
-  <div id="prod-tab-campaign" style="display:none">
-    <div class="card">
-      <h3>📣 Campaign Platform</h3>
-      <div class="field-row">
-        <div class="field"><label>Channel</label><select id="cmp-channel"><option value="email">📧 Email</option><option value="push">🔔 Push</option><option value="sms">💬 SMS</option><option value="in_app">📱 In-App</option><option value="kiosk">🖥 Kiosk</option></select></div>
-        <div class="field"><label>Customers</label><input type="number" id="cmp-customers" value="25" min="5" max="200"/></div>
-        <div class="field"><label>Region</label><select id="cmp-region"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div>
+      <div>
+        <div class="card"><h3>Wave Configuration</h3>
+          <div class="frow"><div class="fld"><label>Channel</label><select id="c-ch"><option value="email">📧 Email</option><option value="push">🔔 Push</option><option value="sms">💬 SMS</option><option value="in_app">📱 In-App</option><option value="kiosk">🖥 Kiosk</option></select></div><div class="fld"><label>Customers</label><input type="number" id="c-cu" value="25" min="5" max="200"/></div><div class="fld"><label>Region</label><select id="c-rg"><option value="US">🇺🇸 US</option><option value="CA">🇨🇦 CA</option></select></div></div>
+          <button class="btn btn-gold" onclick="fireCmp()">Send campaign wave</button>
+        </div>
+        <div id="prod-cmp"></div>
       </div>
-      <button class="btn btn-gold" onclick="fireCampaign()">Send campaign wave</button>
     </div>
-    <div id="prod-campaign-result" style="margin-top:8px"></div>
   </div>
 </div>
 
@@ -604,511 +601,268 @@ select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,
 
 <script>
 'use strict';
-const S={cmdData:{},collectData:{},healData:{},govData:{},discData:{},selectedRecipe:null,selectedDrift:null,missingAll:[]};
+const S={cd:{},colD:{},healD:{},govD:{},discD:{},selRec:null,selDrift:null,missAll:[]};
 const GOLD='#FBB912',RED='#D81E26',GREEN='#1E9E5A',AMBER='#E8A000',BLUE='#3B82F6',PURPLE='#8B5CF6';
-let trustRingChart,trustHistChart,colFunnelChart,colMissTypeChart,colTimelineChart,healQuarChart,discFunnelChart,discSegChart;
-
-// ── utils ────────────────────────────────────────────────────────────────
+let tRing,tHist,cFun,cMT,cTL,hQC,dFun,dSeg;
+const SEGPLAY={'Loyal buyers':'Reward play: early-access offer and a personal thank-you touchpoint.','Engaged, not buying':'Nudge play: swap the offer creative before the drop-off window closes.','Lapsed buyers':'Win-back play: bundle a re-engagement incentive with the lapsed-buyers audience recipe.','Low activity':'Seed play: exclude from costly channels until reactivated by a low-cost trigger.'};
+// ── utils ───────────────────────────────────────────────────────────────
 function fmt(n){return n==null?'—':(typeof n==='number'?n.toLocaleString():n);}
-function pill(text,tone){const t=tone||toneOf(text);return `<span class="pill ${t}">${String(text).replace(/_/g,' ')}</span>`;}
-function toneOf(s){if(!s)return'grey';const m={GREEN:'green',READY:'green',SAFE_PASS:'green',ALLOW:'green',APPROVED:'green',resolved:'green',AMBER:'amber',WARNING:'amber',MEDIUM:'amber',PROPOSED:'amber',ALLOW_CONSENTED_ONLY:'amber',INSUFFICIENT_EVIDENCE:'amber',RED:'red',BLOCKED:'red',HIGH:'red',FAILED:'red',NOT_SAFE_TO_DECIDE:'red',LOW:'grey',REJECTED:'grey',open:'red',acknowledged:'amber'};return m[String(s)]||'grey';}
-function barColor(v){return v>=85?GREEN:v>=70?AMBER:RED;}
-function toast(msg,type='ok'){const el=document.getElementById('toast');el.className=type;el.textContent=(type==='ok'?'✓ ':type==='err'?'✕ ':'ℹ ')+msg;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display='none';},5000);}
-async function api(path,body=null){const opts=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};const r=await fetch(path,opts);return r.json();}
-function tableHTML(rows,cols){if(!rows||!rows.length)return'<p style="padding:12px;color:var(--muted);font-size:.82rem">No data</p>';const ac=cols||Object.keys(rows[0]);return`<table><thead><tr>${ac.map(c=>`<th>${c.replace(/_/g,' ')}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${ac.map(c=>{const v=r[c];if(v==null)return'<td>—</td>';if(c==='status'||c==='severity'||c==='kind')return`<td>${pill(v)}</td>`;if(typeof v==='boolean')return`<td>${v?'✓':'✗'}</td>`;return`<td title="${String(v)}">${String(v).substring(0,60)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;}
-function renderTable(id,rows,cols){const el=document.getElementById(id);if(el)el.innerHTML=tableHTML(rows,cols);}
-
-// ── nav ──────────────────────────────────────────────────────────────────
-function show(page,el){
+function pill(t,c){c=c||tc(t);return`<span class="pill ${c}">${String(t).replace(/_/g,' ')}</span>`;}
+function tc(s){if(!s)return'grey';const m={GREEN:'g',READY:'g',SAFE_PASS:'g',ALLOW:'g',APPROVED:'g',resolved:'g',AMBER:'a',WARNING:'a',MEDIUM:'a',PROPOSED:'a',ALLOW_CONSENTED_ONLY:'a',INSUFFICIENT_EVIDENCE:'a',RED:'r',BLOCKED:'r',HIGH:'r',FAILED:'r',NOT_SAFE_TO_DECIDE:'r',LOW:'grey',REJECTED:'grey',open:'r',acknowledged:'a'};return m[String(s)]||'grey';}
+function bc(v){return v>=85?GREEN:v>=70?AMBER:RED;}
+function toast(msg,tp='ok'){const el=document.getElementById('toast');el.className=tp;el.textContent=(tp==='ok'?'✓ ':tp==='err'?'✕ ':'ℹ ')+msg;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display='none';},5000);}
+async function api(path,body=null){const o=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};return(await fetch(path,o)).json();}
+function tblHTML(rows,cols){if(!rows||!rows.length)return'<p style="padding:12px;color:var(--muted);font-size:.82rem">No data</p>';const ac=cols||Object.keys(rows[0]);return`<table><thead><tr>${ac.map(c=>`<th>${c.replace(/_/g,' ')}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${ac.map(c=>{const v=r[c];if(v==null)return'<td>—</td>';if(c==='status'||c==='severity'||c==='kind')return`<td>${pill(v)}</td>`;if(typeof v==='boolean')return`<td>${v?'✓':'✗'}</td>`;return`<td title="${String(v)}">${String(v).substring(0,60)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;}
+function rTbl(id,rows,cols){const el=document.getElementById(id);if(el)el.innerHTML=tblHTML(rows,cols);}
+// ── nav ─────────────────────────────────────────────────────────────────
+function show(pg,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
-  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('page-'+pg).classList.add('active');
   if(el)el.classList.add('active');
-  const loaders={command:loadCommand,collect:loadCollect,heal:loadHeal,govern:loadGovern,discover:loadDiscover,pipeline:loadPipeline,actions:loadActions};
-  if(loaders[page])loaders[page]();
+  const L={cmd:loadCmd,col:loadCol,heal:loadHeal,gov:loadGov,disc:loadDisc,pipe:loadPipe,act:loadAct};
+  if(L[pg])L[pg]();
 }
-function switchTab(prefix,name,el){
-  document.querySelectorAll(`[id^="${prefix}-tab-"]`).forEach(d=>d.style.display='none');
-  document.getElementById(`${prefix}-tab-${name}`).style.display='';
-  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-}
-function healTab(n,el){switchTab('heal',n,el);}
-function govTab(n,el){switchTab('gov-tab',n,el);}
-function discTab(n,el){switchTab('disc',n,el);}
-function actTab(n,el){switchTab('act',n,el);}
-function prodTab(n,el){switchTab('prod',n,el);}
-
+function stab(pfx,nm,el){document.querySelectorAll(`[id^="${pfx}-"]`).forEach(d=>d.style.display='none');document.getElementById(`${pfx}-${nm}`).style.display='';el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function htab(n,el){stab('htab',n,el);}
+function gtab(n,el){stab('gtab',n,el);}
+function dtab(n,el){stab('dtab',n,el);}
+function atab(n,el){stab('atab',n,el);}
+function ptab(n,el){stab('ptab',n,el);}
 // ── charts init ──────────────────────────────────────────────────────────
 function initCharts(){
-  trustRingChart=new Chart(document.getElementById('trustRing'),{type:'doughnut',data:{datasets:[{data:[0,100],backgroundColor:[GOLD,'#E5E7EB'],borderWidth:0,cutout:'78%'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},animation:{duration:600}}});
-  trustHistChart=new Chart(document.getElementById('trustHistChart'),{type:'line',data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{display:false}},y:{min:0,max:100,ticks:{color:'#6B7280',font:{size:10}}}}}});
-  colFunnelChart=new Chart(document.getElementById('colFunnelChart'),{type:'bar',data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{color:'#6B7280'}},y:{ticks:{color:'#6B7280'}}}}});
-  colMissTypeChart=new Chart(document.getElementById('colMissTypeChart'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[RED,AMBER,BLUE,PURPLE,GOLD,'#9CA3AF'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#6B7280',font:{size:10}}}}}});
-  colTimelineChart=new Chart(document.getElementById('colTimelineChart'),{type:'line',data:{labels:[],datasets:[{label:'Missing events',data:[],borderColor:RED,backgroundColor:'rgba(216,30,38,.08)',fill:true,tension:.3,pointRadius:2,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7280',font:{size:9},maxTicksLimit:8}},y:{ticks:{color:'#6B7280'},beginAtZero:true}}}});
-  healQuarChart=new Chart(document.getElementById('healQuarChart'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[RED,AMBER,BLUE,'#9CA3AF'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#6B7280',font:{size:10}}}}}});
-  discFunnelChart=new Chart(document.getElementById('discFunnelChart'),{type:'bar',data:{labels:[],datasets:[{label:'Reached',data:[],backgroundColor:GREEN,borderRadius:4},{label:'Drop-off',data:[],backgroundColor:RED,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{color:'#6B7280'}},y:{ticks:{color:'#6B7280',font:{size:10}}}}}});
-  discSegChart=new Chart(document.getElementById('discSegChart'),{type:'bar',data:{labels:[],datasets:[{label:'Avg spend (USD)',data:[],backgroundColor:GOLD,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7280',font:{size:10}}},y:{ticks:{color:'#6B7280'}}}}});
+tRing=new Chart(document.getElementById('trustRing'),{type:'doughnut',data:{datasets:[{data:[0,100],backgroundColor:[GOLD,'#E5E7EB'],borderWidth:0,cutout:'78%'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},animation:{duration:600}}});
+tHist=new Chart(document.getElementById('thist'),{type:'line',data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{display:false}},y:{min:0,max:100,ticks:{color:'#6B7280',font:{size:10}}}}}});
+cFun=new Chart(document.getElementById('cFunnel'),{type:'bar',data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{color:'#6B7280'}},y:{ticks:{color:'#6B7280'}}}}});
+cMT=new Chart(document.getElementById('cMissType'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[RED,AMBER,BLUE,PURPLE,GOLD,'#9CA3AF'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#6B7280',font:{size:10}}}}}});
+cTL=new Chart(document.getElementById('cTimeline'),{type:'line',data:{labels:[],datasets:[{label:'Missing',data:[],borderColor:RED,backgroundColor:'rgba(216,30,38,.08)',fill:true,tension:.3,pointRadius:2,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7280',font:{size:9},maxTicksLimit:8}},y:{ticks:{color:'#6B7280'},beginAtZero:true}}}});
+hQC=new Chart(document.getElementById('hQuarC'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[RED,AMBER,BLUE,'#9CA3AF'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#6B7280',font:{size:10}}}}}});
+dFun=new Chart(document.getElementById('dFunnel'),{type:'bar',data:{labels:[],datasets:[{label:'Reached',data:[],backgroundColor:GREEN,borderRadius:4},{label:'Drop-off',data:[],backgroundColor:RED,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{labels:{color:'#6B7280',font:{size:10}}}},scales:{x:{ticks:{color:'#6B7280'}},y:{ticks:{color:'#6B7280',font:{size:10}}}}}});
+dSeg=new Chart(document.getElementById('dSeg'),{type:'bar',data:{labels:[],datasets:[{label:'Avg spend (USD)',data:[],backgroundColor:GOLD,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7280',font:{size:10}}},y:{ticks:{color:'#6B7280'}}}}});
 }
-
-// ════════════════════════════════════════════════════════════════════════
-// COMMAND CENTRE
-// ════════════════════════════════════════════════════════════════════════
-async function loadCommand(){
-  const d=await api('/api/command');if(!d.ok){console.error(d.error);return;}
-  S.cmdData=d;
-  const score=d.trust.overall_score,status=d.trust.overall_status;
-  const col=status==='GREEN'?GREEN:status==='AMBER'?AMBER:RED;
-  trustRingChart.data.datasets[0].data=[score,100-score];
-  trustRingChart.data.datasets[0].backgroundColor=[col,'#E5E7EB'];
-  trustRingChart.update();
-  document.getElementById('cmd-score').textContent=score;
-  document.getElementById('cmd-score').style.color=col;
-  document.getElementById('cmd-status-pill').innerHTML=pill(status);
+// ═══ OPERATIONS DASHBOARD ════════════════════════════════════════════
+async function loadCmd(){
+  const d=await api('/api/command');if(!d.ok){console.error(d.error);return;}S.cd=d;
+  const sc=d.trust.overall_score,st=d.trust.overall_status,col=st==='GREEN'?GREEN:st==='AMBER'?AMBER:RED;
+  tRing.data.datasets[0].data=[sc,100-sc];tRing.data.datasets[0].backgroundColor=[col,'#E5E7EB'];tRing.update();
+  document.getElementById('cmd-sc').textContent=sc;document.getElementById('cmd-sc').style.color=col;
+  document.getElementById('cmd-spill').innerHTML=pill(st);
   const kp=d.kpi,rel=d.release,s=d.summary;
-  document.getElementById('cmd-conv-pill').innerHTML=kp.reported!=null?pill(`Conversion ${kp.reported}%`,toneOf(kp.status)):'';
-  document.getElementById('cmd-release-pill').innerHTML=pill(`Release: ${rel.status}`,toneOf(rel.status));
-  const missRate=s.expected>0?s.missing/s.expected:0;
-  const varDollars=(missRate*(kp.target/100)*s.expected*25).toFixed(0);
-  document.getElementById('cmd-var').textContent=s.missing===0?'No events missing — full value captured':`~$${Number(varDollars).toLocaleString()} conversion value at risk from ${s.missing.toLocaleString()} missing events`;
-  document.getElementById('cmd-trust-desc').textContent=score>=85?`All ${fmt(s.expected)} expected events accounted for across all sources. Pipeline is healthy.`:score>=70?`${fmt(s.missing)} events missing of ${fmt(s.expected)} expected. Some sources need attention.`:`${fmt(s.missing)} events missing — pipeline health is degraded. Hold audience releases.`;
-  document.getElementById('cmd-expected').textContent=fmt(s.expected);
-  document.getElementById('cmd-landed').textContent=fmt(s.landed);
-  document.getElementById('cmd-missing').textContent=fmt(s.missing);
+  document.getElementById('cmd-cpill').innerHTML=kp.reported!=null?pill(`Conversion ${kp.reported}%`,tc(kp.status)):'';
+  document.getElementById('cmd-rpill').innerHTML=pill(`Audience release: ${rel.status}`,tc(rel.status));
+  const mr=s.expected>0?s.missing/s.expected:0,v$=(mr*(kp.target/100)*s.expected*25).toFixed(0);
+  document.getElementById('cmd-var').textContent=s.missing===0?'No events missing — full value captured':`~$${Number(v$).toLocaleString()} conversion value at risk from ${s.missing.toLocaleString()} missing events`;
+  document.getElementById('cmd-desc').textContent=sc>=85?`All ${fmt(s.expected)} expected events are accounted for. Every source is healthy and audiences may be released safely.`:sc>=70?`${fmt(s.missing)} of ${fmt(s.expected)} expected events are missing. Some sources need attention before audience activation.`:`${fmt(s.missing)} of ${fmt(s.expected)} expected events are missing — hold all audience releases until reconciliation and healing complete.`;
+  document.getElementById('cmd-exp').textContent=fmt(s.expected);
+  document.getElementById('cmd-lan').textContent=fmt(s.landed);
+  document.getElementById('cmd-mis').textContent=fmt(s.missing);
   document.getElementById('cmd-dup').textContent=fmt(s.duplicated);
-  document.getElementById('cmd-conv').textContent=kp.reported!=null?kp.reported+'%':'—';
-  document.getElementById('cmd-pend').textContent=fmt(d.pending_approvals);
-  document.getElementById('kpi-landed').className='kpi '+(s.missing===0?'green':'amber');
-  document.getElementById('kpi-missing').className='kpi '+(s.missing>0?'red':'green');
-  document.getElementById('kpi-dup').className='kpi '+(s.duplicated>0?'amber':'green');
-  document.getElementById('kpi-conv').className='kpi '+toneOf(kp.status);
-  document.getElementById('kpi-pend').className='kpi '+(d.pending_approvals>0?'amber':'green');
-  document.getElementById('nc-alerts').textContent=d.alerts_open;
-  document.getElementById('nc-alerts').className='nav-cnt '+(d.alerts_open>0?'red':'');
-  document.getElementById('nc-pending').textContent=d.pending_approvals;
-  document.getElementById('nc-pending').className='nav-cnt '+(d.pending_approvals>0?'amber':'');
-  const srcEl=document.getElementById('cmd-src-cards');
+  document.getElementById('cmd-con').textContent=kp.reported!=null?kp.reported+'%':'—';
+  document.getElementById('cmd-pen').textContent=fmt(d.pending_approvals);
+  // try quality from command endpoint or default to 0
+  const qua=d.quarantined!=null?d.quarantined:(d.quality&&d.quality.quarantined)||0;
+  const drf=(d.drift_findings!=null?d.drift_findings:(d.quality&&d.quality.drift_findings)||0);
+  document.getElementById('cmd-qua').textContent=fmt(qua);
+  document.getElementById('cmd-drf').textContent=fmt(drf);
+  document.getElementById('kpi-lan').className='kpi '+(s.missing===0?'G':'A');
+  document.getElementById('kpi-mis').className='kpi '+(s.missing>0?'R':'G');
+  document.getElementById('kpi-dup').className='kpi '+(s.duplicated>0?'A':'G');
+  document.getElementById('kpi-qua').className='kpi '+(qua>0?'A':'G');
+  document.getElementById('kpi-drf').className='kpi '+(drf>0?'A':'G');
+  document.getElementById('kpi-con').className='kpi '+tc(kp.status);
+  document.getElementById('kpi-pen').className='kpi '+(d.pending_approvals>0?'A':'G');
+  document.getElementById('nc-al').textContent=d.alerts_open;document.getElementById('nc-al').className='nc '+(d.alerts_open>0?'red':'');
+  document.getElementById('nc-pn').textContent=d.pending_approvals;document.getElementById('nc-pn').className='nc '+(d.pending_approvals>0?'amber':'');
+  // Source trust cards
   const srcs=Object.entries(d.trust.by_source);
-  if(!srcs.length){srcEl.innerHTML='<div class="empty"><div class="ico">📡</div><p>No source data yet</p></div>';}
-  else{srcEl.innerHTML=srcs.map(([src,v])=>{const col2=v.status==='GREEN'?GREEN:v.status==='AMBER'?AMBER:RED;const bars=Object.entries(v.components).map(([k,val])=>`<div class="bar-row"><div class="bar-label"><span>${k}</span><span>${val}</span></div><div class="bar-track"><div class="bar-fill" style="width:${val}%;background:${barColor(val)}"></div></div></div>`).join('');const issues=v.open_issues.length?`<div style="margin-top:6px">${v.open_issues.map(i=>`<div style="font-size:.74rem;color:var(--muted);padding:2px 0;border-top:1px solid var(--border)">⚠ ${i}</div>`).join('')}</div>`:'<p style="font-size:.74rem;color:#9CA3AF;margin-top:6px">No open issues</p>';return`<div class="src-card" style="border-left:4px solid ${col2}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h4>${src}</h4>${pill(v.status)}</div><div style="font-size:1.6rem;font-weight:800;color:${col2};margin-bottom:8px">${v.score}</div>${bars}${issues}</div>`}).join('');}
-  const alertEl=document.getElementById('cmd-alerts');
-  if(!d.top_alerts.length){alertEl.innerHTML='<div class="alert-item"><span class="alert-icon">✅</span><div class="alert-body"><div class="alert-title">Nothing needs attention</div></div></div>';}
-  else{alertEl.innerHTML=d.top_alerts.map(a=>`<div class="alert-item"><span class="alert-icon">${a.severity==='HIGH'?'🔴':a.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="alert-body"><div class="alert-title">${a.title}</div><div class="alert-meta">${pill(a.severity)} ${pill(a.kind,'grey')}</div></div></div>`).join('');}
-  const hist=d.trust_history;
-  if(hist.length){const sources=[...new Set(hist.map(r=>r.source))];const times=[...new Set(hist.map(r=>r.ts.slice(0,16)))].slice(-30);const colors=[GREEN,AMBER,BLUE,PURPLE,GOLD];trustHistChart.data.labels=times;trustHistChart.data.datasets=sources.map((src,i)=>({label:src,data:times.map(t=>{const r=hist.findLast?.(h=>h.source===src&&h.ts.startsWith(t));return r?r.score:null;}),borderColor:colors[i%colors.length],tension:.3,pointRadius:2,fill:false,borderWidth:2}));trustHistChart.update();}
+  document.getElementById('cmd-srcs').innerHTML=srcs.length?srcs.map(([src,v])=>{const c2=v.status==='GREEN'?GREEN:v.status==='AMBER'?AMBER:RED;const bars=Object.entries(v.components).map(([k,val])=>`<div class="br"><div class="bl"><span>${k}</span><span>${val}</span></div><div class="bt"><div class="bf" style="width:${val}%;background:${bc(val)}"></div></div></div>`).join('');const iss=v.open_issues.length?v.open_issues.map(i=>`<div style="font-size:.74rem;color:var(--muted);padding:2px 0;border-top:1px solid var(--border)">⚠ ${i}</div>`).join(''):'<p style="font-size:.74rem;color:#9CA3AF;margin-top:5px">No open issues</p>';return`<div class="sc2" style="border-left:4px solid ${c2}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b>${src}</b>${pill(v.status)}</div><div style="font-size:1.5rem;font-weight:800;color:${c2};margin-bottom:7px">${v.score}</div>${bars}${iss}</div>`}).join(''):'<div class="empty"><div class="ico">📡</div><p>No source data yet</p></div>';
+  // Mini stage flow from command endpoint stage_totals or summary
+  const st2=d.stage_totals||{manifest:s.expected,attempts:s.expected,kafka_log:s.landed,raw_events:s.landed,dead_letter:0};
+  document.getElementById('ops-flow').innerHTML=[['📋','Manifest',st2.manifest],['🚪','Gateway',st2.attempts],['📨','Kafka',st2.kafka_log],['🏭','Warehouse',st2.raw_events],['☠️','Dead letter',st2.dead_letter]].map(n=>`<div class="mn"><div class="mi">${n[0]}</div><div class="ml">${n[1]}</div><div class="mv">${fmt(n[2])}</div></div>`).join('<div style="font-size:1rem;color:var(--muted);padding:0 2px;align-self:center">→</div>');
+  const gwc=d.gateway||{};const sc2=gwc.status_counts||{};
+  document.getElementById('ops-gw').innerHTML=`<span class="pill ${gwc.connected===false?'r':'g'}">${gwc.connected===false?'gateway offline':'gateway online'}</span><span class="pill g">200 · ${sc2['200']||0}</span><span class="pill a">429 · ${sc2['429']||0}</span><span class="pill r">400 · ${sc2['400']||0}</span>`;
+  // Quality summary
+  const qc=d.quality||{};
+  document.getElementById('ops-qual').innerHTML=[['Validated (Bronze)',fmt(qc.bronze_valid||s.landed),(qc.bronze_pct||0)+'% of landed','G'],['Drift findings',fmt(drf),'schema changes',drf?'A':'G'],['Quarantined',fmt(qua),'kept, never dropped',qua?'R':'G'],['Duplicates',fmt(s.duplicated),'extra copies',s.duplicated?'A':'G']].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sb}</div></div>`).join('');
+  const qrr=qc.quarantine_by_reason||{};
+  document.getElementById('ops-qrr').innerHTML=Object.entries(qrr).map(([r,n])=>`<span class="pill a">${r.replace(/_/g,' ')} · ${n}</span>`).join('')||'<span class="pill grey">quarantine empty</span>';
+  // Pending approvals
+  const plist=d.pending||[];
+  document.getElementById('ops-pend').innerHTML=plist.length?plist.map(a=>`<div class="ai"><span class="aico">⏳</span><div class="ab"><div class="at">${a.title}</div><div class="am">${pill(a.kind,'grey')} · ${a.ts||''}</div></div><button class="btn btn-out btn-sm" onclick="show('act',document.getElementById('nv-act'))">Review →</button></div>`).join(''):'<div class="ai"><span class="aico">✅</span><div class="ab"><div class="at">Nothing waiting for approval</div></div></div>';
+  // Alerts
+  document.getElementById('cmd-alerts').innerHTML=d.top_alerts.length?d.top_alerts.map(a=>`<div class="ai"><span class="aico">${a.severity==='HIGH'?'🔴':a.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="ab"><div class="at">${a.title}</div><div class="am">${pill(a.severity)} ${pill(a.kind,'grey')}</div></div></div>`).join(''):'<div class="ai"><span class="aico">✅</span><div class="ab"><div class="at">Nothing needs attention — every expected event landed and validated</div></div></div>';
+  // Trust history
+  const h=d.trust_history||[];
+  if(h.length){const ss=[...new Set(h.map(r=>r.source))];const ts=[...new Set(h.map(r=>r.ts.slice(0,16)))].slice(-30);const cs=[GREEN,AMBER,BLUE,PURPLE,GOLD];tHist.data.labels=ts;tHist.data.datasets=ss.map((s2,i)=>({label:s2,data:ts.map(t=>{const r=h.findLast?.(x=>x.source===s2&&x.ts.startsWith(t));return r?r.score:null;}),borderColor:cs[i%cs.length],tension:.3,pointRadius:2,fill:false,borderWidth:2}));tHist.update();}
+  // GW status dot
+  const gwon=gwc.connected!==false;document.getElementById('gw-dot').className='dot '+(gwon?'g':'r');document.getElementById('gw-lbl').textContent=gwon?'Gateway online':'Gateway offline';
 }
-async function runMonitor(){toast('Running monitor…','info');const d=await api('/api/actions/run_monitor',{actor:'dashboard'});if(d.ok)toast(`Monitor done: ${d.new_alerts} new, ${d.resolved} resolved, ${d.open} open`);else toast(d.error,'err');loadCommand();}
-function refreshAll(){loadCommand();document.getElementById('last-refresh').textContent='Refreshed '+new Date().toLocaleTimeString();}
-
-// ════════════════════════════════════════════════════════════════════════
-// COLLECT & VERIFY
-// ════════════════════════════════════════════════════════════════════════
-async function loadCollect(dateFrom,dateTo){
-  let url='/api/collect';
-  const params=[];
-  const f=dateFrom||document.getElementById('col-date-from').value;
-  const t=dateTo||document.getElementById('col-date-to').value;
-  if(f)params.push(`date_from=${f}`);
-  if(t)params.push(`date_to=${t}`);
-  if(params.length)url+='?'+params.join('&');
+async function runMonitor(){toast('Running monitor…','info');const d=await api('/api/actions/run_monitor',{actor:'dashboard'});if(d.ok)toast(`Monitor done: ${d.new_alerts} new, ${d.resolved} resolved, ${d.open} open`);else toast(d.error,'err');loadCmd();}
+function refreshAll(){loadCmd();document.getElementById('last-ref').textContent='Refreshed '+new Date().toLocaleTimeString();}
+// ═══ EVENT RECONCILIATION ═════════════════════════════════════════════
+async function loadCol(dF,dT,opts){
+  opts=opts||{};let url='/api/collect';const ps=[];
+  const f=dF||document.getElementById('col-df').value;
+  const t=dT||document.getElementById('col-dt').value;
+  if(opts.all){url+='?window=all';}else{if(f)ps.push(`date_from=${f}`);if(t)ps.push(`date_to=${t}`);if(ps.length)url+='?'+ps.join('&');}
   const d=await api(url);if(!d.ok){console.error(d.error);return;}
-  S.collectData=d;
-  S.missingAll=d.missing_events||[];
-
-  // Update nav badge
-  const s=d.summary;
-  document.getElementById('nc-missing').textContent=s.missing;
-  document.getElementById('nc-missing').className='nav-cnt '+(s.missing>0?'red':'');
-
-  // Date range init
-  if(d.date_range&&d.date_range.min){
-    const dfEl=document.getElementById('col-date-from');
-    const dtEl=document.getElementById('col-date-to');
-    if(!dfEl.value&&!f)dfEl.min=d.date_range.min;
-    if(!dtEl.value&&!t)dtEl.max=d.date_range.max;
-  }
-
-  // Filter label
-  const filterLabel=document.getElementById('col-filter-label');
-  if(f||t)filterLabel.textContent=`Showing: ${f||'start'} → ${t||'now'}`;
-  else filterLabel.textContent=`Full period: ${d.date_range.min||'—'} → ${d.date_range.max||'—'}`;
-
-  // Print metadata
-  document.getElementById('col-print-ts').textContent=new Date().toLocaleString();
-  document.getElementById('col-print-filter').textContent=(f||t)?`${f||'start'} to ${t||'now'}`:'All time';
-
+  S.colD=d;S.missAll=d.missing_events||[];
+  const s=d.summary,flt=d.filter||{},dr=d.date_range||{};
+  document.getElementById('nc-ms').textContent=s.missing;document.getElementById('nc-ms').className='nc '+(s.missing>0?'red':'');
+  // Filter label + chip + date inputs
+  const dfEl=document.getElementById('col-df'),dtEl=document.getElementById('col-dt');
+  const chip=document.getElementById('col-chip'),flbl=document.getElementById('col-flbl');
+  const rangeStr=(flt.date_from||dr.min||'start')+' → '+(flt.date_to||dr.max||'now');
+  if(opts.all||flt.window_all){flbl.textContent='Showing all time ('+rangeStr+')';chip.className='pill grey';chip.textContent='All time';setRA('rng-all');}
+  else if(flt.default_applied&&!(f&&f!==flt.date_from)&&!(t&&t!==flt.date_to)){dfEl.value=flt.date_from||'';dtEl.value=flt.date_to||'';flbl.textContent='Default view: last 7 days ('+rangeStr+') — change the dates or pick a quick range';chip.className='pill b';chip.textContent='Last 7 days (default)';setRA('rng-7');}
+  else{flbl.textContent='Showing: '+(f||flt.date_from||'start')+' → '+(t||flt.date_to||'now');chip.className='pill gold';chip.textContent='Custom range';setRA(null);}
+  document.getElementById('col-pts').textContent=new Date().toLocaleString();
+  document.getElementById('col-pwin').textContent=(opts.all||flt.window_all)?'All time':chip.textContent;
   // KPIs
   document.getElementById('col-kpis').innerHTML=[
-    ['Expected',s.expected,'in manifest','gold'],
-    ['Landed',s.landed,'in warehouse',s.missing===0?'green':'amber'],
-    ['Missing',s.missing,'never arrived',s.missing>0?'red':'green'],
-    ['Delayed',s.delayed,'in grace period','amber'],
+    ['Expected',s.expected,'declared by sources','gold'],
+    ['Landed',s.landed,'reached warehouse',s.missing===0?'G':'A'],
+    ['Missing',s.missing,'never arrived',s.missing>0?'R':'G'],
+    ['Delayed',s.delayed,'inside grace period','A'],
     ['Pending',s.pending,'may still land',''],
-    ['Duplicates',s.duplicated,'extra copies',s.duplicated>0?'amber':'green'],
-  ].map(([l,v,sub,tone])=>`<div class="kpi ${tone}"><div class="lbl">${l}</div><div class="val">${fmt(v)}</div><div class="sub">${sub}</div></div>`).join('');
-
-  // ── Stage diagram ─────────────────────────────────────────────────────
-  const stageEl=document.getElementById('col-stage-rows');
+    ['Duplicates',s.duplicated,(s.duplicated_scope==='all_time'?'extra copies (all time)':'extra copies'),s.duplicated>0?'A':'G'],
+  ].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${sb}</div></div>`).join('');
+  // Stage diagram
   const sl=d.stage_loss;
-  if(!sl||!sl.length){
-    stageEl.innerHTML='<div class="empty"><p>No stage data yet</p></div>';
-  } else {
-    // One row per source
-    stageEl.innerHTML=sl.map(row=>{
-      const exp=row.expected,gw=row.gateway,kaf=row.kafka,lan=row.landed;
-      const lGw=row.lost_at_gateway,lKaf=row.lost_at_kafka,lSink=row.lost_at_sink;
-      function node(ico,name,count,lossCount,lossLabel,state){
-        const st=state||(count===0&&exp>0?'err':lossCount>0?'warn':'ok');
-        const countCol=st==='err'?'red':st==='warn'?'amber':'green';
-        const lossBadge=lossCount>0?`<div class="loss-badge">${lossCount>0?'-'+lossCount:''}</div>`:' ';
-        const lossLbl=lossCount>0?`<div class="loss-label">▼ ${lossCount} lost at ${lossLabel}</div>`:'';
-        return `<div class="stage-node"><div class="stage-box ${st}">${lossBadge}<div class="stage-ico">${ico}</div><div class="stage-name">${name}</div><div class="stage-count ${countCol}">${fmt(count)}</div><div class="stage-sub">${lossLabel}</div></div>${lossLbl}</div>`;
-      }
-      return`<div style="margin-bottom:20px">
-        <div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">${row.source} · ${row.loss_pct}% total loss · ${fmt(row.total_lost)} events missing</div>
-        <div class="stage-row">
-          ${node('📋','Manifest',exp,0,'','')}
-          <div style="flex:.2;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--muted);padding-bottom:28px">→</div>
-          ${node('🚪','Gateway',gw,lGw,'gateway',lGw>0?'warn':'')}
-          <div style="flex:.2;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--muted);padding-bottom:28px">→</div>
-          ${node('📨','Kafka',kaf,lKaf,'Kafka',lKaf>0?'warn':'')}
-          <div style="flex:.2;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--muted);padding-bottom:28px">→</div>
-          ${node('🏭','Warehouse',lan,lSink,'sink',lSink>0?'warn':'')}
-          <div style="flex:.2;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--muted);padding-bottom:28px">→</div>
-          ${node('🥉','Bronze',lan,0,'','')}
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  // Funnel chart
-  const fbs=d.funnel_by_source;
-  if(fbs.length){
-    colFunnelChart.data.labels=['Expected','Gateway','Kafka','Landed'];
-    colFunnelChart.data.datasets=fbs.map((r,i)=>({label:r.source,data:[r.expected,r.gateway,r.kafka,r.landed],backgroundColor:[GOLD,BLUE,PURPLE,GREEN][i%4],borderRadius:4}));
-    colFunnelChart.update();
-  }
-
-  // Missing by type doughnut
-  const mbt=d.miss_by_type||{};
-  colMissTypeChart.data.labels=Object.keys(mbt).map(k=>k.replace(/_/g,' '));
-  colMissTypeChart.data.datasets[0].data=Object.values(mbt);
-  colMissTypeChart.update();
-
-  // Timeline sparkline
-  const tl=d.miss_timeline||[];
-  colTimelineChart.data.labels=tl.map(r=>r.hour);
-  colTimelineChart.data.datasets[0].data=tl.map(r=>r.count);
-  colTimelineChart.update();
-
+  document.getElementById('col-stages').innerHTML=sl&&sl.length?sl.map(row=>{const exp=row.expected,gw=row.gateway,kaf=row.kafka,lan=row.landed,lG=row.lost_at_gateway,lK=row.lost_at_kafka,lS=row.lost_at_sink;
+    const nd=(ico,nm,cnt,loss,lbl,state)=>{const st=state||(cnt===0&&exp>0?'err':loss>0?'warn':'ok');const cc=st==='err'?'R':st==='warn'?'A':'G';const bd=loss>0?`<div class="lbdg${st==='warn'?' w':''}">-${loss}</div>`:'';const ll=loss>0?`<div class="ll">▼ ${loss} lost at ${lbl}</div>`:'';return`<div class="sn"><div class="sb ${st}">${bd}<div class="si">${ico}</div><div class="sname">${nm}</div><div class="scnt ${cc}">${fmt(cnt)}</div></div>${ll}</div>`;};
+    const arr='<div style="font-size:1.2rem;color:var(--muted);padding:0 3px;align-self:center;padding-bottom:22px">→</div>';
+    return`<div style="margin-bottom:20px"><div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">${row.source} · ${row.loss_pct}% loss · ${fmt(row.total_lost)} missing · ${fmt(row.delayed||0)} delayed</div><div class="srow">${nd('📋','Manifest',exp,0,'','')}${arr}${nd('🚪','Gateway',gw,lG,'gateway',lG>0?'warn':'')}${arr}${nd('📨','Kafka',kaf,lK,'Kafka',lK>0?'warn':'')}${arr}${nd('🏭','Warehouse',lan,lS,'sink',lS>0?'warn':'')}${arr}${nd('🥉','Bronze',lan,0,'','')}</div></div>`}).join(''):'<div class="empty"><p>No events in this window — widen the range or run the simulator.</p></div>';
+  // Charts
+  const fbs=d.funnel_by_source;if(fbs&&fbs.length){cFun.data.labels=['Expected','Gateway','Kafka','Landed'];cFun.data.datasets=fbs.map((r,i)=>({label:r.source,data:[r.expected,r.gateway,r.kafka,r.landed],backgroundColor:[GOLD,BLUE,PURPLE,GREEN][i%4],borderRadius:4}));cFun.update();}
+  const mbt=d.miss_by_type||{};cMT.data.labels=Object.keys(mbt).map(k=>k.replace(/_/g,' '));cMT.data.datasets[0].data=Object.values(mbt);cMT.update();
+  const tl=d.miss_timeline||[];cTL.data.labels=tl.map(r=>r.hour);cTL.data.datasets[0].data=tl.map(r=>r.count);cTL.update();
   // Incidents
-  const incEl=document.getElementById('col-incidents');
-  if(!d.incidents.length){incEl.innerHTML='<div class="empty"><div class="ico">✅</div><p>No incidents — all expected events reached the warehouse</p></div>';}
-  else{incEl.innerHTML=d.incidents.map(i=>`<div class="alert-item"><span class="alert-icon">${i.severity==='HIGH'?'🔴':i.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="alert-body"><div class="alert-title">${i.cause}: ${fmt(i.events)} events (${i.loss_pct}%)</div><div class="alert-meta">${pill(i.severity)} lost at <b>${i.stage}</b> from <b>${i.source}</b></div><div class="alert-meta" style="margin-top:3px">${i.consequence}</div>${i.reporting_value_at_risk?`<div style="margin-top:4px"><span class="var-badge">💰 $${Number(i.reporting_value_at_risk).toLocaleString()} reporting value at risk</span></div>`:''}</div></div>`).join('');}
-
-  // Populate filter dropdowns
-  const sources=[...new Set(S.missingAll.map(r=>r.source).filter(Boolean))];
-  const types=[...new Set(S.missingAll.map(r=>r.event_type).filter(Boolean))];
-  const srcSel=document.getElementById('col-filter-src');
-  const typSel=document.getElementById('col-filter-type');
-  srcSel.innerHTML='<option value="">All sources</option>'+sources.map(s=>`<option value="${s}">${s}</option>`).join('');
-  typSel.innerHTML='<option value="">All event types</option>'+types.map(t=>`<option value="${t}">${t}</option>`).join('');
-
-  document.getElementById('col-miss-count').textContent=fmt(d.total_missing)+' total';
-  filterMissTable();
+  document.getElementById('col-inc').innerHTML=d.incidents.length?d.incidents.map(i=>`<div class="ai"><span class="aico">${i.severity==='HIGH'?'🔴':i.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="ab"><div class="at">${i.cause}: ${fmt(i.events)} events (${i.loss_pct}%)</div><div class="am">${pill(i.severity)} lost at <b>${i.stage}</b> from <b>${i.source}</b></div><div class="am" style="margin-top:2px">${i.consequence}</div>${i.reporting_value_at_risk?`<div style="margin-top:4px"><span class="vbadge">💰 $${Number(i.reporting_value_at_risk).toLocaleString()} value at risk</span></div>`:''}<div class="am" style="margin-top:2px">→ ${i.action}</div></div></div>`).join(''):'<div class="empty"><div class="ico">✅</div><p>No incidents in this window</p></div>';
+  // Filter dropdowns + table
+  const srcs=[...new Set(S.missAll.map(r=>r.source).filter(Boolean))];const typs=[...new Set(S.missAll.map(r=>r.event_type).filter(Boolean))];
+  document.getElementById('col-fsrc').innerHTML='<option value="">All sources</option>'+srcs.map(x=>`<option value="${x}">${x}</option>`).join('');
+  document.getElementById('col-ftyp').innerHTML='<option value="">All event types</option>'+typs.map(x=>`<option value="${x}">${x}</option>`).join('');
+  document.getElementById('col-mc').textContent=fmt(d.total_missing)+' in window';
+  filterMiss();
 }
-
-function filterMissTable(){
-  const src=document.getElementById('col-filter-src').value;
-  const typ=document.getElementById('col-filter-type').value;
-  const search=document.getElementById('col-filter-search').value.toLowerCase();
-  let rows=S.missingAll;
-  if(src)rows=rows.filter(r=>r.source===src);
-  if(typ)rows=rows.filter(r=>r.event_type===typ);
-  if(search)rows=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(search));
-  renderTable('col-miss-table',rows.slice(0,300),['event_id','source','event_type','ts','stage_lost','cause','channel','amount','currency']);
-}
-
-function applyDateFilter(){
-  const f=document.getElementById('col-date-from').value;
-  const t=document.getElementById('col-date-to').value;
-  loadCollect(f,t);
-}
-function clearDateFilter(){
-  document.getElementById('col-date-from').value='';
-  document.getElementById('col-date-to').value='';
-  loadCollect();
-}
-
-function downloadPDF(){
-  document.getElementById('col-print-ts').textContent=new Date().toLocaleString();
-  const f=document.getElementById('col-date-from').value;
-  const t=document.getElementById('col-date-to').value;
-  document.getElementById('col-print-filter').textContent=(f||t)?`${f||'start'} to ${t||'now'}`:'All time';
-  // Ensure collect page is active so print shows it
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-collect').classList.add('active');
-  setTimeout(()=>window.print(),200);
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// VALIDATE & HEAL
-// ════════════════════════════════════════════════════════════════════════
+function filterMiss(){const src=document.getElementById('col-fsrc').value,typ=document.getElementById('col-ftyp').value,srch=document.getElementById('col-fsrch').value.toLowerCase();let rows=S.missAll;if(src)rows=rows.filter(r=>r.source===src);if(typ)rows=rows.filter(r=>r.event_type===typ);if(srch)rows=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(srch));rTbl('col-miss',rows.slice(0,300),['event_id','source','event_type','ts','stage_lost','cause','channel','amount','currency']);}
+function setRA(id){['rng-7','rng-14','rng-30','rng-all'].forEach(b=>{const el=document.getElementById(b);if(el)el.style.borderColor=b===id?'var(--gold)':'';});}
+function quickRange(days){const max=(S.colD&&S.colD.date_range&&S.colD.date_range.max)||new Date().toISOString().slice(0,10);const to=new Date(max+'T00:00:00');const from=new Date(to.getTime()-(days-1)*86400000);const fs=from.toISOString().slice(0,10);document.getElementById('col-df').value=fs;document.getElementById('col-dt').value=max;loadCol(fs,max);}
+function allTime(){document.getElementById('col-df').value='';document.getElementById('col-dt').value='';loadCol(null,null,{all:true});}
+function applyFilter(){loadCol(document.getElementById('col-df').value,document.getElementById('col-dt').value);}
+function dlPDF(){document.getElementById('col-pts').textContent=new Date().toLocaleString();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-col').classList.add('active');setTimeout(()=>window.print(),200);}
+// ═══ DATA QUALITY & HEALING ═══════════════════════════════════════════
 async function loadHeal(){
-  const d=await api('/api/heal');if(!d.ok){console.error(d.error);return;}
-  S.healData=d;
-  document.getElementById('nc-drift').textContent=d.drift.length;
-  document.getElementById('nc-drift').className='nav-cnt '+(d.drift.length>0?'amber':'');
-  document.getElementById('heal-kpis').innerHTML=[
-    ['Drift findings',d.drift.length,'classified by kind',d.drift.length?'amber':'green'],
-    ['Quarantined',d.quarantine_total,'kept, never dropped',d.quarantine_total?'red':'green'],
-    ['Bronze (valid)',d.bronze_total,'passed the contract','green'],
-    ['Repairs applied',d.repairs_applied,'remembered across restarts',''],
-  ].map(([l,v,sub,tone])=>`<div class="kpi ${tone}"><div class="lbl">${l}</div><div class="val">${fmt(v)}</div><div class="sub">${sub}</div></div>`).join('');
-  const driftEl=document.getElementById('heal-drift-list');
-  if(!d.drift.length){driftEl.innerHTML='<div class="empty"><div class="ico">✅</div><p>No schema drift detected.</p></div>';document.getElementById('heal-fix-panel').style.display='none';}
-  else{driftEl.innerHTML=d.drift.map(r=>`<div class="drift-row"><div class="drift-sev ${r.severity}"></div><div class="drift-info"><div class="di-title">${r.event_type}.${r.field} — ${r.kind}</div><div class="di-sub">${r.source} · ${pill(r.severity,'')}</div></div><div>${fmt(r.events)} events</div><button class="btn btn-outline btn-sm" style="margin-left:8px" onclick="selectDrift('${r.drift_id}')">Inspect →</button></div>`).join('');}
-  const qr=d.quarantine_by_reason||{};
-  healQuarChart.data.labels=Object.keys(qr);
-  healQuarChart.data.datasets[0].data=Object.values(qr);
-  healQuarChart.update();
-  renderTable('heal-quar-table',d.quarantine_sample,['event_id','source','event_type','reason_code','field','ts']);
-  if(!d.fixes.length)document.getElementById('heal-repairs-list').innerHTML='<div class="empty"><div class="ico">🔧</div><p>No repairs applied yet</p></div>';
-  else renderTable('heal-repairs-list',d.fixes,['fix_id','ts','event_type','field','action','approved_by']);
+  const d=await api('/api/heal');if(!d.ok){console.error(d.error);return;}S.healD=d;
+  document.getElementById('nc-dr').textContent=d.drift.length;document.getElementById('nc-dr').className='nc '+(d.drift.length>0?'amber':'');
+  document.getElementById('heal-kpis').innerHTML=[['Drift findings',d.drift.length,'classified',d.drift.length?'A':'G'],['Quarantined',d.quarantine_total,'kept, never dropped',d.quarantine_total?'R':'G'],['Validated (Bronze)',d.bronze_total,'passed the contract','G'],['Repairs applied',d.repairs_applied,'remembered across restarts','']].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${sb}</div></div>`).join('');
+  document.getElementById('heal-dlist').innerHTML=d.drift.length?d.drift.map(r=>`<div class="dr"><div class="dsv ${r.severity}"></div><div class="di"><div class="dit">${r.event_type}.${r.field} — ${r.kind} <span style="font-size:.72rem;color:var(--muted)">${r.app_version||''}</span></div><div class="dis">${r.source} · ${r.events} events · first seen ${String(r.first_seen||'').slice(0,16)}</div></div><button class="btn btn-out btn-sm" onclick="selDrift('${r.drift_id}')">Inspect →</button></div>`).join(''):'<div class="empty"><div class="ico">✅</div><p>No schema drift detected.</p></div>';
+  const qr=d.quarantine_by_reason||{};hQC.data.labels=Object.keys(qr);hQC.data.datasets[0].data=Object.values(qr);hQC.update();
+  rTbl('heal-qt',d.quarantine_sample,['event_id','source','event_type','reason_code','field','detail','ts']);
+  document.getElementById('heal-rl').innerHTML=d.fixes.length?tblHTML(d.fixes,['fix_id','ts','event_type','field','action','approved_by']):'<div class="empty"><div class="ico">🔧</div><p>No repairs applied yet. Approving a fix replays the quarantined events and saves the rule so it survives a restart.</p></div>';
 }
-async function selectDrift(driftId){
-  S.selectedDrift=driftId;
-  const panel=document.getElementById('heal-fix-panel');panel.style.display='block';
-  document.getElementById('heal-fix-title').textContent='Loading proposed fix…';
-  document.getElementById('heal-fix-desc').textContent='';
-  document.getElementById('heal-fix-preview').innerHTML='';
-  document.getElementById('heal-fix-result').innerHTML='';
-  const d=await api('/api/heal/propose_fix',{drift_id:driftId});
-  if(!d.ok){panel.style.display='none';toast(d.error,'err');return;}
-  const fx=d.fix;
-  document.getElementById('heal-fix-title').textContent=`Proposed fix: ${fx.action||''} on ${fx.event_type||''}.${fx.field||''}`;
-  document.getElementById('heal-fix-desc').textContent=fx.description||'';
-  if(fx.preview){const pv=fx.preview;document.getElementById('heal-fix-preview').innerHTML=`<div class="kpi-row" style="margin-bottom:12px"><div class="kpi green"><div class="lbl">Would recover</div><div class="val">${fmt(pv.would_recover)}</div></div><div class="kpi"><div class="lbl">Would remain</div><div class="val">${fmt(pv.remaining)}</div></div><div class="kpi"><div class="lbl">Quarantine total</div><div class="val">${fmt(pv.total)}</div></div></div>${pv.samples.length?`<div class="tbl-wrap">${tableHTML(pv.samples,['event_id','before','after','valid_after'])}</div>`:''}`;}
+async function selDrift(id){S.selDrift=id;const p=document.getElementById('heal-fp');p.style.display='block';document.getElementById('heal-ft').textContent='Loading…';document.getElementById('heal-fd').textContent='';document.getElementById('heal-fpr').innerHTML='';document.getElementById('heal-fres').innerHTML='';
+  const d=await api('/api/heal/propose_fix',{drift_id:id});if(!d.ok){p.style.display='none';toast(d.error,'err');return;}
+  const fx=d.fix;document.getElementById('heal-ft').textContent=`Proposed fix: ${fx.action||''} on ${fx.event_type||''}.${fx.field||''}`;
+  document.getElementById('heal-fd').textContent=(fx.description||'')+(fx.downstream_impact?` Downstream: metrics ${JSON.stringify(fx.downstream_impact.metrics||[])}; audiences ${JSON.stringify(fx.downstream_impact.audiences||[])}.`:'');
+  if(fx.preview){const pv=fx.preview;document.getElementById('heal-fpr').innerHTML=`<div class="kr" style="margin-bottom:12px"><div class="kpi G"><div class="l">Would recover</div><div class="v">${fmt(pv.would_recover)}</div></div><div class="kpi"><div class="l">Would remain</div><div class="v">${fmt(pv.remaining)}</div></div><div class="kpi"><div class="l">Quarantine total</div><div class="v">${fmt(pv.total)}</div></div></div>${pv.samples.length?`<div class="tw">${tblHTML(pv.samples,['event_id','before','after','valid_after'])}</div>`:''}`;}
 }
-async function applyFix(immediate){
-  if(!S.selectedDrift){toast('Select a drift finding first','err');return;}
-  const el=document.getElementById('heal-fix-result');
-  el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/heal/apply_fix',{drift_id:S.selectedDrift,immediate,actor:'dashboard'});
-  if(d.ok){el.innerHTML=`<span class="pill green">${d.message}</span>`;toast(d.message);loadHeal();}
-  else el.innerHTML=`<span class="pill red">${d.error}</span>`;
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// GOVERN & PROTECT
-// ════════════════════════════════════════════════════════════════════════
-async function loadGovern(){
-  const d=await api('/api/govern');if(!d.ok){console.error(d.error);return;}
-  S.govData=d;
+async function applyFix(imm){if(!S.selDrift){toast('Select a drift finding first','err');return;}const el=document.getElementById('heal-fres');el.innerHTML='<span class="sp"></span>';const d=await api('/api/heal/apply_fix',{drift_id:S.selDrift,immediate:imm,actor:'dashboard'});if(d.ok){el.innerHTML=`<span class="pill g">${d.message}</span>`;toast(d.message);loadHeal();}else el.innerHTML=`<span class="pill r">${d.error}`;}
+// ═══ PRIVACY & CONSENT ════════════════════════════════════════════════
+async function loadGov(){
+  const d=await api('/api/govern');if(!d.ok){console.error(d.error);return;}S.govD=d;
   const pii=d.pii,leaks=pii.leak_events||{},totalLeak=Object.values(leaks).reduce((a,b)=>a+b,0);
-  document.getElementById('nc-pii').textContent=pii.total_fields_tagged;
-  document.getElementById('nc-pii').className='nav-cnt '+(pii.total_fields_tagged>0?'amber':'');
-  document.getElementById('gov-pii-kpis').innerHTML=[
-    ['PII fields tagged',pii.total_fields_tagged,'by name or value',pii.total_fields_tagged?'amber':'green'],
-    ['Events leaking PII',totalLeak,'in free text',totalLeak?'red':'green'],
-    ['Sources affected',Object.keys(leaks).length,Object.keys(leaks).join(', ')||'none',Object.keys(leaks).length?'red':'green'],
-    ['Policy rules',d.policy_matrix.length,'region × purpose',''],
-  ].map(([l,v,sub,tone])=>`<div class="kpi ${tone}"><div class="lbl">${l}</div><div class="val">${fmt(v)}</div><div class="sub">${sub}</div></div>`).join('');
-  renderTable('gov-pii-table',pii.findings,['source','event_type','field','pii_type','method','category','hits','recommended_action']);
-  document.getElementById('gov-pii-leaks').innerHTML=totalLeak?`<div class="card red"><h3>⚠️ Personal data leaking into free text</h3><p style="font-size:.84rem;margin-bottom:8px">Redact at the gateway and notify source owner.</p>${Object.entries(leaks).map(([src,n])=>`<div class="alert-item"><span class="alert-icon">🔴</span><div class="alert-body"><div class="alert-title">${src}: ${n} events</div></div></div>`).join('')}</div>`:'<div class="card green"><h3>✅ No PII leaks detected</h3></div>';
-  renderTable('gov-policy-table',d.policy_matrix,['region','purpose','rule_id','basis','rule','customers','eligible','eligible_pct']);
-  const cs=d.consent.summary;
-  document.getElementById('gov-consent-charts').innerHTML=Object.entries(cs).map(([purpose,byRegion])=>`<div class="chart-card"><h3>${purpose.replace(/_/g,' ')}</h3><div style="font-size:.8rem">${Object.entries(byRegion).map(([region,counts])=>`<div style="margin-bottom:8px"><div style="font-weight:600;margin-bottom:3px">${region}</div>${Object.entries(counts).map(([status,n])=>`<span class="consent-cell ${status}" style="margin-right:4px">${status}: ${n}</span>`).join('')}</div>`).join('')}</div></div>`).join('');
+  const findings=pii.findings||[];
+  const nDir=findings.filter(f=>f.category==='direct_identifier').length;
+  const nPsd=findings.filter(f=>f.category==='pseudonymous_identifier').length;
+  const nLk=findings.filter(f=>f.category==='free_text_leak').length;
+  const cs=d.consent&&d.consent.summary||{};
+  let recTot=0,knTot=0;Object.values(cs).forEach(br=>Object.values(br).forEach(counts=>{Object.entries(counts).forEach(([st,n])=>{knTot+=n;if(st!=='unknown')recTot+=n;});}));
+  const conPct=knTot>0?Math.round(100*recTot/knTot):0;
+  document.getElementById('nc-pi').textContent=pii.total_fields_tagged;document.getElementById('nc-pi').className='nc '+(pii.total_fields_tagged>0?'amber':'');
+  document.getElementById('gov-kpis').innerHTML=[
+    ['PII fields tagged',pii.total_fields_tagged,'by name or by value',pii.total_fields_tagged?'A':'G'],
+    ['Direct identifiers',nDir,'must be tokenized at Bronze',nDir?'R':'G'],
+    ['Pseudonymous IDs',nPsd,'identity resolution only','B'],
+    ['Free-text leaks',nLk,nLk?'redact at the gateway':'none detected',nLk?'R':'G'],
+    ['Events leaking PII',totalLeak,Object.keys(leaks).join(', ')||'none',totalLeak?'R':'G'],
+    ['Consent coverage',conPct+'%','of customers, any purpose',conPct>=80?'G':'A'],
+    ['Region rules',d.policy_matrix.length,'US opt-out · CA opt-in','B'],
+    ['Customers profiled',d.consent&&d.consent.total_customers,'in the warehouse','gold'],
+  ].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${sb}</div></div>`).join('');
+  rTbl('gov-ptbl',findings,['source','event_type','field','pii_type','method','category','hits','example_masked','recommended_action']);
+  document.getElementById('gov-leaks').innerHTML=totalLeak?`<div class="card r"><h3>⚠️ Personal data leaking into free text</h3><p style="font-size:.84rem;margin-bottom:8px">Identifiers found in fields that should carry none. Raw events must not feed any marketing audience until redacted at the gateway.</p>${Object.entries(leaks).map(([src,n])=>`<div class="ai"><span class="aico">🔴</span><div class="ab"><div class="at">${src}: ${n} event(s)</div></div></div>`).join('')}</div>`:'<div class="card g"><h3>✅ No free-text leaks detected</h3><p style="font-size:.84rem">No identifiers appeared outside structured fields in the scanned payloads.</p></div>';
+  // Governance checklist
+  const chk=[
+    ['🧽','Redact free-text identifiers at the gateway',nLk?`Action needed — ${nLk} field(s), ${totalLeak} event(s) exposed.`:'Monitoring — no leaks found.',nLk?'r':'g'],
+    ['🔒','Tokenize direct identifiers at Bronze; never propagate to Gold',nDir?`Action needed — ${nDir} direct identifier field(s) tagged.`:'Monitoring — no direct identifiers in payloads.',nDir?'r':'g'],
+    ['🪪','Treat pseudonymous IDs as personal data for DSAR and retention',nPsd?`${nPsd} pseudonymous field(s) tracked.`:'None tracked.',nPsd?'a':'g'],
+    ['📜','Keep consent effective-dated; a withdrawal beats an older grant',conPct<80?`Coverage ${conPct}% — missing consent records need chasing.`:`Coverage ${conPct}% — healthy.`,conPct<80?'a':'g'],
+    ['🇨🇦','Canada purposes require express opt-in (CASL-style); never assume consent',d.policy_matrix.length?`${d.policy_matrix.length} region × purpose rules active.`:'Policy matrix empty.',d.policy_matrix.length?'g':'r'],
+    ['🗂️','DSAR: locate, export, erase — all audited with hashed subject IDs','Ready — use the Data Subject Requests tab.','b'],
+  ];
+  document.getElementById('gov-chkb').innerHTML=chk.map(([ico,t,s2,tn])=>`<div class="ck"><span class="ci">${ico}</span><div class="cb" style="flex:1"><div class="ct">${t}</div><div class="cs">${s2}</div></div>${pill(tn==='r'?'ACTION NEEDED':tn==='a'?'REVIEW':'OK',tn)}</div>`).join('');
+  rTbl('gov-pol',d.policy_matrix,['region','purpose','rule_id','basis','rule','customers','eligible','eligible_pct']);
+  document.getElementById('gov-conc').innerHTML=Object.entries(cs).map(([pu,bR])=>`<div class="cc"><h3>${pu.replace(/_/g,' ')}</h3><div style="font-size:.8rem">${Object.entries(bR).map(([rg,counts])=>`<div style="margin-bottom:8px"><div style="font-weight:600;margin-bottom:3px">${rg}</div>${Object.entries(counts).map(([st,n])=>`<span class="cc2 ${st}" style="margin-right:4px">${st}: ${n}</span>`).join('')}</div>`).join('')}</div></div>`).join('')||'<div class="empty"><p>No consent records yet</p></div>';
 }
-async function checkMayIUse(){
-  const dataset=document.getElementById('mu-dataset').value,purpose=document.getElementById('mu-purpose').value,region=document.getElementById('mu-region').value;
-  const el=document.getElementById('mu-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/govern/may_i_use',{dataset,purpose,region});
-  if(!d.ok){el.innerHTML=`<div class="pill red">${d.error}</div>`;return;}
-  const r=d.result,tone=toneOf(r.decision);
-  el.innerHTML=`<div class="card ${tone}"><h3>${pill(r.decision)} &nbsp; ${purpose.replace(/_/g,' ')} on ${dataset} in ${region}</h3><ul style="margin:8px 0 0 16px;font-size:.84rem;color:var(--muted)">${(r.reasons||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="kpi-row" style="margin-top:14px"><div class="kpi"><div class="lbl">In region</div><div class="val">${fmt(r.region_customers)}</div></div><div class="kpi ${tone}"><div class="lbl">May receive</div><div class="val">${fmt(r.eligible_customers)}</div><div class="sub">${r.eligible_pct}% valid basis</div></div><div class="kpi"><div class="lbl">Rules</div><div class="val" style="font-size:.9rem">${(r.rule_ids||[]).join(', ')}</div></div></div></div>`;
-}
-async function dsarLocate(){
-  const uid=document.getElementById('dsar-uid').value.trim();if(!uid){toast('Enter a customer ID','err');return;}
-  const el=document.getElementById('dsar-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/govern/dsar_locate',{user_id:uid});
-  if(!d.ok){el.innerHTML=`<div class="pill red">${d.error}</div>`;return;}
-  const loc=d.location;
-  if(loc.already_erased){el.innerHTML='<div class="card grey"><p>This subject was already erased.</p></div>';return;}
-  if(!loc.total){el.innerHTML='<div class="card grey"><p>No data is held for this ID.</p></div>';return;}
-  const rows=Object.entries(loc.found||{}).filter(([,v])=>v).map(([where,records])=>({where,records}));
-  el.innerHTML=`<div class="card amber"><h3>Data held for ${uid}</h3>${tableHTML(rows,['where','records'])}<div class="btn-row" style="margin-top:14px"><button class="btn btn-outline" onclick="dsarErase('${uid}')">🗑 Request erasure</button></div></div>`;
-}
-async function dsarErase(uid){
-  const reason=prompt('Enter a request reference (e.g. privacy ticket #123):');if(!reason)return;
-  const d=await api('/api/govern/dsar_erase',{user_id:uid,reason,actor:'dashboard'});
-  if(d.ok)toast('Erasure complete: '+d.message);else toast(d.error,'err');
-  document.getElementById('dsar-result').innerHTML='';document.getElementById('dsar-uid').value='';
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// DISCOVER & ACT
-// ════════════════════════════════════════════════════════════════════════
-const RECIPES={activated_no_purchase:{label:'Activated, no purchase',rule:'Activated an offer, no order within window',why:'Win-back: showed intent, did not buy',ico:'🛒'},engaged_not_activated:{label:'Engaged, never activated',rule:'Opened or clicked, never activated',why:'Nudge: interested but offer did not land',ico:'💬'},lapsed_buyers:{label:'Lapsed buyers',rule:'At least one order, no activity 3+ days',why:'Re-engage customers who have gone quiet',ico:'💤'},loyal_buyers:{label:'Loyal buyers',rule:'Two or more orders',why:'Reward and retain the best customers',ico:'⭐'}};
-async function loadDiscover(){
-  const d=await api('/api/discover');if(!d.ok){console.error(d.error);return;}
-  S.discData=d;
-  if(d.empty){document.getElementById('disc-session-kpis').innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ico">🔭</div><p>No validated customer events yet.</p></div>';return;}
+async function checkMIU(){const ds=document.getElementById('mu-ds').value,pu=document.getElementById('mu-pu').value,rg=document.getElementById('mu-rg').value,el=document.getElementById('mu-res');el.innerHTML='<span class="sp"></span>';const d=await api('/api/govern/may_i_use',{dataset:ds,purpose:pu,region:rg});if(!d.ok){el.innerHTML=`<div class="pill r">${d.error}</div>`;return;}const r=d.result;el.innerHTML=`<div class="card ${tc(r.decision)}"><h3>${pill(r.decision)} &nbsp; ${pu.replace(/_/g,' ')} on ${ds} in ${rg}</h3><ul style="margin:8px 0 0 16px;font-size:.84rem;color:var(--muted)">${(r.reasons||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="kr" style="margin-top:14px"><div class="kpi"><div class="l">In region</div><div class="v">${fmt(r.region_customers)}</div></div><div class="kpi ${tc(r.decision)}"><div class="l">May receive</div><div class="v">${fmt(r.eligible_customers)}</div><div class="s">${r.eligible_pct}% valid basis</div></div><div class="kpi"><div class="l">Rules</div><div class="v" style="font-size:.9rem">${(r.rule_ids||[]).join(', ')}</div></div></div></div>`;}
+async function dsarLoc(){const uid=document.getElementById('dsar-uid').value.trim();if(!uid){toast('Enter a customer ID','err');return;}const el=document.getElementById('dsar-res');el.innerHTML='<span class="sp"></span>';const d=await api('/api/govern/dsar_locate',{user_id:uid});if(!d.ok){el.innerHTML=`<div class="pill r">${d.error}</div>`;return;}const loc=d.location;if(loc.already_erased){el.innerHTML='<div class="card grey"><p>This subject was already erased; the loader will not land them again.</p></div>';return;}if(!loc.total){el.innerHTML='<div class="card grey"><p>No data is held for this ID.</p></div>';return;}const rows=Object.entries(loc.found||{}).filter(([,v])=>v).map(([wh,n])=>({where:wh,records:n}));el.innerHTML=`<div class="card a"><h3>Data held for ${uid}</h3>${tblHTML(rows,['where','records'])}<div class="brow" style="margin-top:14px"><button class="btn btn-out" onclick="dsarEr('${uid}')">🗑 Request erasure</button></div></div>`;}
+async function dsarEr(uid){const reason=prompt('Request reference (e.g. privacy ticket #123):');if(!reason)return;const d=await api('/api/govern/dsar_erase',{user_id:uid,reason,actor:'dashboard'});if(d.ok)toast('Erasure complete: '+d.message);else toast(d.error,'err');document.getElementById('dsar-res').innerHTML='';document.getElementById('dsar-uid').value='';}
+// ═══ AUDIENCES & INSIGHTS ═════════════════════════════════════════════
+const RECIPES={activated_no_purchase:{label:'Activated, no purchase',rule:'activated an offer, no order within the conversion window',why:'Win-back: intent without a purchase',ico:'🛒'},engaged_not_activated:{label:'Engaged, never activated',rule:'opened or clicked a campaign message, never activated an offer',why:'Nudge: interest the offer did not convert',ico:'💬'},lapsed_buyers:{label:'Lapsed buyers',rule:'at least one order, silent for 3+ days',why:'Re-engage customers who went quiet',ico:'💤'},loyal_buyers:{label:'Loyal buyers',rule:'two or more orders',why:'Reward and retain the best customers',ico:'⭐'}};
+async function loadDisc(){
+  const d=await api('/api/discover');if(!d.ok){console.error(d.error);return;}S.discD=d;
+  if(d.empty){document.getElementById('disc-skpis').innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ico">🔭</div><p>No validated customer events yet. Send traffic through the simulator, then refresh.</p></div>';return;}
   const ss=d.sessions;
-  document.getElementById('disc-session-kpis').innerHTML=[['Sessions',ss.sessions,'30-min gap rule',''],['Customers',ss.customers,'unique',''],['Events / session',ss.events_per_session,'average',''],['Median session',ss.median_minutes+' min','',''],['Sessions with order',ss.with_order_pct+'%','','']].map(([l,v,sub,tone])=>`<div class="kpi ${tone}"><div class="lbl">${l}</div><div class="val">${fmt(v)}</div><div class="sub">${sub}</div></div>`).join('');
-  const fc=d.funnel_customers,maxCount=Math.max(...fc.map(r=>r.count),1);
-  document.getElementById('disc-funnel-vis').innerHTML=fc.map(r=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="width:170px;font-size:.78rem;font-weight:600;text-align:right">${r.step}</div><div style="flex:1;height:28px;background:var(--surface2);border-radius:6px;overflow:hidden"><div style="height:100%;border-radius:6px;width:${100*r.count/maxCount}%;background:${r.count>0?GREEN:'#E5E7EB'};display:flex;align-items:center;padding-left:10px"><span style="font-size:.75rem;font-weight:700;color:#fff">${r.count>0?r.count:''}</span></div></div><div style="width:48px;font-size:.75rem;color:var(--muted);text-align:right">${r.pct_of_start!=null?r.pct_of_start+'%':''}</div></div>`).join('');
-  discFunnelChart.data.labels=fc.map(r=>r.step.substring(0,18));
-  discFunnelChart.data.datasets[0].data=fc.map(r=>r.count);
-  discFunnelChart.data.datasets[1].data=fc.map(r=>r.drop_off||0);
-  discFunnelChart.update();
-  document.getElementById('disc-distortion').innerHTML=tableHTML(d.distortion,['step','expected_events','landed_valid','invisible','invisible_pct']);
-  const segs=d.segments;
-  discSegChart.data.labels=segs.map(r=>r.segment);discSegChart.data.datasets[0].data=segs.map(r=>r.avg_spend_usd);discSegChart.update();
-  document.getElementById('disc-seg-cards').innerHTML=segs.map(r=>`<div class="card"><h3>${r.segment}</h3><div class="kpi-row" style="grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0"><div class="kpi"><div class="lbl">Customers</div><div class="val" style="font-size:1.3rem">${fmt(r.customers)}</div></div><div class="kpi"><div class="lbl">Avg spend</div><div class="val" style="font-size:1.3rem">$${r.avg_spend_usd}</div></div><div class="kpi"><div class="lbl">Avg orders</div><div class="val" style="font-size:1.3rem">${r.avg_orders}</div></div><div class="kpi"><div class="lbl">Recency</div><div class="val" style="font-size:1.3rem">${r.avg_recency_days}d</div></div></div></div>`).join('');
-  document.getElementById('disc-recipes').innerHTML=Object.entries(RECIPES).map(([key,r])=>`<div class="recipe-card ${S.selectedRecipe===key?'selected':''}" onclick="selectRecipe('${key}')"><h4>${r.ico} ${r.label}</h4><p><b>Rule:</b> ${r.rule}</p><p style="margin-top:4px"><b>Use:</b> ${r.why}</p></div>`).join('');
-  const rel=await api('/api/discover/released_audiences');
-  if(rel.ok)renderTable('disc-releases-table',rel.exports,['export_id','ts','audience','purpose','region']);
+  document.getElementById('disc-skpis').innerHTML=[['Sessions',ss.sessions,'30-min gap rule',''],['Customers',ss.customers,'unique people',''],['Events / session',ss.events_per_session,'average depth',''],['Median session',ss.median_minutes+' min','typical visit',''],['Sessions with order',ss.with_order_pct+'%','conversion proxy','B']].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${sb}</div></div>`).join('');
+  const fc=d.funnel_customers,mx=Math.max(...fc.map(r=>r.count),1);
+  document.getElementById('disc-fvis').innerHTML=fc.map(r=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="width:170px;font-size:.78rem;font-weight:600;text-align:right">${r.step}</div><div style="flex:1;height:26px;background:var(--surface2);border-radius:6px;overflow:hidden"><div style="height:100%;border-radius:6px;width:${100*r.count/mx}%;background:${r.count>0?GREEN:'#E5E7EB'};display:flex;align-items:center;padding-left:8px"><span style="font-size:.74rem;font-weight:700;color:#fff">${r.count>0?r.count:''}</span></div></div><div style="width:110px;font-size:.74rem;color:var(--muted);text-align:right">${r.pct_of_start!=null?r.pct_of_start+'% of start':''}${r.step_conversion!=null?' · '+r.step_conversion+'% step':''}</div></div>`).join('');
+  dFun.data.labels=fc.map(r=>r.step.substring(0,18));dFun.data.datasets[0].data=fc.map(r=>r.count);dFun.data.datasets[1].data=fc.map(r=>r.drop_off||0);dFun.update();
+  // Distortion with callout
+  const dist=d.distortion||[];const worst=dist.filter(r=>Number(r.invisible)>0).sort((a,b)=>b.invisible_pct-a.invisible_pct)[0];
+  document.getElementById('disc-dist').innerHTML=tblHTML(dist,['step','expected_events','landed_valid','invisible','invisible_pct'])+(worst?`<div class="vbadge" style="margin-top:10px;display:inline-flex">⚠️ ${worst.step}: ${worst.invisible} event(s) (${worst.invisible_pct}%) are invisible — every rate using this step is understated.</div>`:'');
+  // Segments
+  const segs=d.segments;dSeg.data.labels=segs.map(r=>r.segment);dSeg.data.datasets[0].data=segs.map(r=>r.avg_spend_usd);dSeg.update();
+  document.getElementById('disc-segs').innerHTML=segs.map(r=>`<div class="card"><h3>${r.segment}</h3><div class="kr" style="grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0"><div class="kpi"><div class="l">Customers</div><div class="v" style="font-size:1.3rem">${fmt(r.customers)}</div></div><div class="kpi gold"><div class="l">Avg spend</div><div class="v" style="font-size:1.3rem">$${r.avg_spend_usd}</div></div><div class="kpi"><div class="l">Avg orders</div><div class="v" style="font-size:1.3rem">${r.avg_orders}</div></div><div class="kpi"><div class="l">Recency</div><div class="v" style="font-size:1.3rem">${r.avg_recency_days}d</div></div></div><div class="sp2">▶ ${SEGPLAY[r.segment]||'Monitor for pattern changes.'}</div></div>`).join('');
+  // Recipes
+  document.getElementById('disc-recs').innerHTML=Object.entries(RECIPES).map(([k,r])=>`<div class="rc ${S.selRec===k?'sel':''}" onclick="selRec('${k}')"><h4>${r.ico} ${r.label}</h4><p><b>Rule:</b> ${r.rule}</p><p style="margin-top:4px"><b>Use:</b> ${r.why}</p></div>`).join('');
+  const rels=await api('/api/discover/released_audiences');if(rels.ok)rTbl('disc-rels',rels.exports,['export_id','ts','audience','purpose','region']);
 }
-function selectRecipe(key){S.selectedRecipe=key;document.getElementById('disc-aud-config').style.display='';document.getElementById('aud-preview-result').innerHTML='';document.getElementById('aud-action-row').style.display='none';}
-async function previewAudience(){
-  if(!S.selectedRecipe){toast('Select a recipe first','err');return;}
-  const el=document.getElementById('aud-preview-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/discover/audience_preview',{recipe:S.selectedRecipe,purpose:document.getElementById('aud-purpose').value,region:document.getElementById('aud-region').value});
-  if(!d.ok){el.innerHTML=`<div class="pill red">${d.error}</div>`;return;}
-  const r=d.preview,tone=toneOf(r.status);
-  el.innerHTML=`<div class="card ${tone}" style="margin-top:12px"><h3>${pill(r.status)} &nbsp; ${r.audience||S.selectedRecipe}</h3><p style="font-size:.84rem;margin-bottom:12px">${r.message}</p><div class="kpi-row"><div class="kpi"><div class="lbl">Match rule</div><div class="val">${fmt(r.requested)}</div></div><div class="kpi ${tone}"><div class="lbl">May release</div><div class="val">${fmt(r.eligible)}</div></div><div class="kpi"><div class="lbl">Erased</div><div class="val">${fmt(r.suppressed_erased)}</div></div><div class="kpi"><div class="lbl">Rules</div><div class="val" style="font-size:.9rem">${(r.rule_ids||[]).join(', ')}</div></div></div></div>`;
-  document.getElementById('aud-action-row').style.display=r.status==='READY'?'':'none';
-}
-async function releaseAudience(immediate){
-  if(!S.selectedRecipe){toast('Select a recipe first','err');return;}
-  const d=await api('/api/discover/release_audience',{recipe:S.selectedRecipe,purpose:document.getElementById('aud-purpose').value,region:document.getElementById('aud-region').value,immediate,actor:'dashboard'});
-  if(d.ok)toast(d.message);else toast(d.error,'err');loadDiscover();
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// PIPELINE & SOURCES
-// ════════════════════════════════════════════════════════════════════════
-async function loadPipeline(){
-  const d=await api('/api/pipeline');if(!d.ok){console.error(d.error);return;}
-  const sc=d.stage_counts;
-  document.getElementById('pipe-kpis').innerHTML=[
-    ['Manifest',sc.manifest,'expected','gold'],
-    ['Gateway attempts',sc.attempts,'requests',''],
-    ['Kafka log',sc.kafka_log,'read from topic','blue'],
-    ['Raw events',sc.raw_events,'landed','green'],
-    ['Dead letter',sc.dead_letter,'undecodable','red'],
-  ].map(([l,v,sub,tone])=>`<div class="kpi ${tone}"><div class="lbl">${l}</div><div class="val">${fmt(v)}</div><div class="sub">${sub}</div></div>`).join('');
-  const gw=d.gateway;
-  document.getElementById('gw-dot').className='dot '+(gw.connected?'green':'red');
-  document.getElementById('gw-label').textContent=gw.connected?`Gateway ${gw.url}`:'Gateway offline';
-  const gwEl=document.getElementById('pipe-gw-status');
-  if(gw.connected&&gw.stats){
-    const st=gw.stats;
-    gwEl.innerHTML=`<div class="card green"><h3>✅ Gateway connected — ${gw.url}</h3><div class="kpi-row" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px"><div class="kpi"><div class="lbl">200 OK</div><div class="val" style="font-size:1.3rem;color:var(--green)">${st.status_counts?.['200']||0}</div></div><div class="kpi"><div class="lbl">429 Rate-limit</div><div class="val" style="font-size:1.3rem;color:var(--amber)">${st.status_counts?.['429']||0}</div></div><div class="kpi"><div class="lbl">400 Bad payload</div><div class="val" style="font-size:1.3rem;color:var(--red)">${st.status_counts?.['400']||0}</div></div><div class="kpi"><div class="lbl">Total rows</div><div class="val" style="font-size:1.3rem">${fmt(st.rows)}</div></div></div></div>`;
-  } else {gwEl.innerHTML='<div class="card red"><h3>Gateway offline</h3><p style="font-size:.84rem">Start with: python gateway/server.py</p></div>';}
-  renderTable('pipe-src-table',d.sources,['source','expected','landed','customers','last_event']);
-}
-async function raiseQuota(){const source=document.getElementById('pipe-quota-src').value,quota=parseInt(document.getElementById('pipe-quota-val').value);const el=document.getElementById('pipe-op-result');el.innerHTML='<span class="spinner"></span>';const d=await api('/api/pipeline/raise_quota',{source,quota,actor:'dashboard'});el.innerHTML=d.ok?`<span class="pill green">${d.message}</span>`:`<span class="pill red">${d.error||d.message}</span>`;}
-async function replaySink(){const el=document.getElementById('pipe-op-result');el.innerHTML='<span class="spinner"></span>';const d=await api('/api/pipeline/replay_sink',{});el.innerHTML=d.ok?`<span class="pill green">Replay requested: ${JSON.stringify(d.result)}</span>`:`<span class="pill red">${d.error}</span>`;}
-async function resetGateway(){if(!confirm('Reset ALL gateway data?'))return;const el=document.getElementById('pipe-op-result');el.innerHTML='<span class="spinner"></span>';const d=await api('/api/pipeline/reset_gateway',{});el.innerHTML=d.ok?'<span class="pill green">Gateway reset</span>':`<span class="pill red">${d.error}</span>`;toast('Gateway data reset');}
-
-// ════════════════════════════════════════════════════════════════════════
-// ACTIONS & AUDIT
-// ════════════════════════════════════════════════════════════════════════
-async function loadActions(){
-  const d=await api('/api/actions');if(!d.ok){console.error(d.error);return;}
-  const pend=d.pending,openAlerts=d.alerts.filter(a=>a.status==='open');
-  document.getElementById('act-pend-cnt').textContent=pend.length;document.getElementById('act-pend-cnt').className='pill '+(pend.length?'amber':'grey');
-  document.getElementById('act-alert-cnt').textContent=openAlerts.length;document.getElementById('act-alert-cnt').className='pill '+(openAlerts.length?'red':'grey');
-  const pendEl=document.getElementById('act-pending-list');
-  if(!pend.length){pendEl.innerHTML='<div class="empty"><div class="ico">✅</div><p>Nothing waiting for approval</p></div>';}
-  else{pendEl.innerHTML=pend.map(a=>`<div class="card amber"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-weight:700;font-size:.9rem">${a.title} &nbsp;${pill(a.kind,'grey')}</div><div style="font-size:.76rem;color:var(--muted);margin-top:2px">${a.action_id} · ${a.proposed_by} · ${a.ts}</div><div style="font-size:.82rem;margin-top:4px">${a.rationale||''}</div></div><div class="btn-row" style="margin:0;flex-shrink:0"><button class="btn btn-green btn-sm" onclick="decide('${a.action_id}',true)">Approve</button><button class="btn btn-red btn-sm" onclick="decide('${a.action_id}',false)">Reject</button></div></div></div>`).join('');}
-  renderTable('act-decided-table',d.decided,['action_id','status','title','decided_by','decided_at']);
-  const alertEl=document.getElementById('act-alerts-list');
-  alertEl.innerHTML=openAlerts.length?openAlerts.map(a=>`<div class="alert-item"><span class="alert-icon">${a.severity==='HIGH'?'🔴':a.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="alert-body"><div class="alert-title">${a.title}</div><div class="alert-meta">${pill(a.severity)} ${pill(a.kind,'grey')}</div></div><button class="btn btn-outline btn-sm" onclick="ackAlert('${a.alert_id}')">Acknowledge</button></div>`).join(''):'<div class="empty"><div class="ico">✅</div><p>No open alerts</p></div>';
-  const audit=await api('/api/audit');
-  if(audit.ok)renderTable('act-audit-table',audit.trail,['action_ts','action','actor','subject_hash']);
-}
-async function decide(actionId,approve){const d=await api('/api/actions/decide',{action_id:actionId,approve,actor:'dashboard'});if(d.ok)toast((approve?'Approved: ':'Rejected: ')+(d.result?.message||''));else toast(d.error,'err');loadActions();loadCommand();}
-async function ackAlert(alertId){const d=await api('/api/actions/ack_alert',{alert_id:alertId,actor:'dashboard'});if(d.ok)toast('Alert acknowledged');else toast(d.error,'err');loadActions();}
-
-// ════════════════════════════════════════════════════════════════════════
-// PRODUCE EVENTS — async job polling
-// ════════════════════════════════════════════════════════════════════════
-async function fire(scenario,resultId){
-  const el=document.getElementById(resultId);
-  el.innerHTML=`<div class="job-card"><div class="job-title"><span class="spinner"></span> Starting ${scenario}…</div></div>`;
-  const d=await api('/api/produce',{scenario});
-  if(!d.ok){el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-  if(!d.async_){
-    // inline result
-    const parts=Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ');
-    el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${parts}</div>`;
-    toast(`${scenario} complete`);return;
-  }
-  // async: poll
-  pollJob(d.job_id,scenario,el);
-}
-async function pollJob(jid,label,el){
-  const start=Date.now();
-  const timer=setInterval(async()=>{
-    const d=await api(`/api/job/${jid}`);
-    const elapsed=Math.round((Date.now()-start)/1000);
-    if(!d.ok){clearInterval(timer);el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-    if(d.status==='running'){
-      el.innerHTML=`<div class="job-card"><div class="job-title"><span class="spinner"></span> ${label} running…</div><div class="progress-bar"><div class="progress-fill"></div></div><div class="job-meta">Elapsed: ${elapsed}s — heavy scenarios take 1–3 minutes while events flow through Confluent Kafka. The UI stays responsive.</div></div>`;
-    } else if(d.status==='done'){
-      clearInterval(timer);
-      const parts=Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ');
-      el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${label} complete in ${elapsed}s — ${parts}</div>`;
-      toast(`${label} complete`,'ok');
-    } else {
-      clearInterval(timer);
-      el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${label} failed: ${d.error}</div>`;
-      toast(`${label} failed: ${d.error}`,'err');
-    }
-  },3000);
-  // Show initial card immediately
-  el.innerHTML=`<div class="job-card"><div class="job-title"><span class="spinner"></span> ${label} started (job ${jid})</div><div class="progress-bar"><div class="progress-fill"></div></div><div class="job-meta">Running in background — polling every 3 seconds. You can navigate to other pages while it runs.</div></div>`;
-}
-
-async function fireMobile(){
-  const el=document.getElementById('prod-mobile-result');
-  el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/produce',{scenario:'mobile_journey',region:document.getElementById('m-region').value,app_version:document.getElementById('m-appver').value,offer_id:document.getElementById('m-offer').value,campaign_id:document.getElementById('m-campaign').value,channel:document.getElementById('m-channel').value,order_total:parseFloat(document.getElementById('m-total').value),store_id:document.getElementById('m-store').value,items_count:parseInt(document.getElementById('m-items').value),customers:parseInt(document.getElementById('m-customers').value)});
-  if(!d.ok){el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-  if(d.async_){pollJob(d.job_id,'Mobile journey',el);return;}
-  el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;
-}
-async function firePOS(){
-  const el=document.getElementById('prod-pos-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/produce',{scenario:'pos_order',region:document.getElementById('pos-region').value,store_id:document.getElementById('pos-store').value,order_total:parseFloat(document.getElementById('pos-total').value),currency:document.getElementById('pos-currency').value,items_count:parseInt(document.getElementById('pos-items').value),offer_id:document.getElementById('pos-offer').value||null,count:parseInt(document.getElementById('pos-count').value)});
-  if(!d.ok){el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-  if(d.async_){pollJob(d.job_id,'POS orders',el);return;}
-  el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;
-}
-async function fireLoyalty(){
-  const el=document.getElementById('prod-loyalty-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/produce',{scenario:'loyalty_credit',region:document.getElementById('loy-region').value,order_id:document.getElementById('loy-order').value,points:parseInt(document.getElementById('loy-points').value),ledger_id:document.getElementById('loy-ledger').value,tier:document.getElementById('loy-tier').value});
-  if(!d.ok){el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-  el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;
-}
-async function fireCampaign(){
-  const el=document.getElementById('prod-campaign-result');el.innerHTML='<span class="spinner"></span>';
-  const d=await api('/api/produce',{scenario:'campaign_wave',channel:document.getElementById('cmp-channel').value,customers:parseInt(document.getElementById('cmp-customers').value)});
-  if(!d.ok){el.innerHTML=`<div class="pill red" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}
-  if(d.async_){pollJob(d.job_id,'Campaign wave',el);return;}
-  el.innerHTML=`<div class="pill green" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// BOOT
-// ════════════════════════════════════════════════════════════════════════
-initCharts();
-loadCommand();
-document.getElementById('last-refresh').textContent='Loaded '+new Date().toLocaleTimeString();
-setInterval(()=>{if(document.getElementById('page-command').classList.contains('active'))loadCommand();},30000);
+function selRec(k){S.selRec=k;document.getElementById('disc-acfg').style.display='';document.getElementById('aud-prev').innerHTML='';document.getElementById('aud-acts').style.display='none';}
+async function prevAud(){if(!S.selRec){toast('Select a recipe first','err');return;}const el=document.getElementById('aud-prev');el.innerHTML='<span class="sp"></span>';const d=await api('/api/discover/audience_preview',{recipe:S.selRec,purpose:document.getElementById('aud-pu').value,region:document.getElementById('aud-rg').value});if(!d.ok){el.innerHTML=`<div class="pill r">${d.error}</div>`;return;}const r=d.preview;const reach=Math.round((r.eligible||0)*0.2);el.innerHTML=`<div class="card ${tc(r.status)}" style="margin-top:12px"><h3>${pill(r.status)} &nbsp; ${r.audience||S.selRec}</h3><p style="font-size:.84rem;margin-bottom:12px">${r.message}</p><div class="kr"><div class="kpi"><div class="l">Match rule</div><div class="v">${fmt(r.requested)}</div></div><div class="kpi ${tc(r.status)}"><div class="l">May be released</div><div class="v">${fmt(r.eligible)}</div><div class="s">consent + region</div></div><div class="kpi"><div class="l">Erased (excluded)</div><div class="v">${fmt(r.suppressed_erased)}</div></div><div class="kpi"><div class="l">Rules applied</div><div class="v" style="font-size:.9rem">${(r.rule_ids||[]).join(', ')}</div></div></div><div class="vbadge" style="margin-top:8px">📈 ~${fmt(reach)} customers reachable at 20% open rate</div></div>`;document.getElementById('aud-acts').style.display=r.status==='READY'?'':'none';}
+async function relAud(imm){if(!S.selRec){toast('Select a recipe','err');return;}const d=await api('/api/discover/release_audience',{recipe:S.selRec,purpose:document.getElementById('aud-pu').value,region:document.getElementById('aud-rg').value,immediate:imm,actor:'dashboard'});if(d.ok)toast(d.message);else toast(d.error,'err');loadDisc();}
+// ═══ PIPELINE & SOURCES ══════════════════════════════════════════════
+async function loadPipe(){const d=await api('/api/pipeline');if(!d.ok){console.error(d.error);return;}const sc=d.stage_counts;document.getElementById('pipe-kpis').innerHTML=[['Manifest',sc.manifest,'expected events','gold'],['Gateway attempts',sc.attempts,'requests',''],['Kafka log',sc.kafka_log,'read from topic','B'],['Raw events',sc.raw_events,'landed','G'],['Dead letter',sc.dead_letter,'undecodable','R']].map(([l,v,sb,tn])=>`<div class="kpi ${tn}"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${sb}</div></div>`).join('');const gw=d.gateway;document.getElementById('gw-dot').className='dot '+(gw.connected?'g':'r');document.getElementById('gw-lbl').textContent=gw.connected?`Gateway ${gw.url}`:'Gateway offline';const gwEl=document.getElementById('pipe-gw');if(gw.connected&&gw.stats){const st=gw.stats;gwEl.innerHTML=`<div class="card g"><h3>✅ Gateway connected — ${gw.url}</h3><div class="kr" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px"><div class="kpi"><div class="l">200 OK</div><div class="v" style="font-size:1.3rem;color:var(--green)">${st.status_counts?.['200']||0}</div></div><div class="kpi"><div class="l">429 Rate-limit</div><div class="v" style="font-size:1.3rem;color:var(--amber)">${st.status_counts?.['429']||0}</div></div><div class="kpi"><div class="l">400 Bad payload</div><div class="v" style="font-size:1.3rem;color:var(--red)">${st.status_counts?.['400']||0}</div></div><div class="kpi"><div class="l">Total rows</div><div class="v" style="font-size:1.3rem">${fmt(st.rows)}</div></div></div></div>`;}else gwEl.innerHTML='<div class="card r"><h3>Gateway offline</h3><p style="font-size:.84rem">Start with: python gateway/server.py</p></div>';rTbl('pipe-src',d.sources,['source','expected','landed','customers','last_event']);}
+async function raiseQ(){const src=document.getElementById('pq-src').value,q=parseInt(document.getElementById('pq-val').value),el=document.getElementById('pipe-res');el.innerHTML='<span class="sp"></span>';const d=await api('/api/pipeline/raise_quota',{source:src,quota:q,actor:'dashboard'});el.innerHTML=d.ok?`<span class="pill g">${d.message}</span>`:`<span class="pill r">${d.error||d.message}</span>`;}
+async function replaySink(){const el=document.getElementById('pipe-res');el.innerHTML='<span class="sp"></span>';const d=await api('/api/pipeline/replay_sink',{});el.innerHTML=d.ok?`<span class="pill g">Replay requested: ${JSON.stringify(d.result)}</span>`:`<span class="pill r">${d.error}</span>`;}
+async function resetGW(){if(!confirm('Reset ALL gateway data?'))return;const el=document.getElementById('pipe-res');el.innerHTML='<span class="sp"></span>';const d=await api('/api/pipeline/reset_gateway',{});el.innerHTML=d.ok?'<span class="pill g">Reset complete</span>':`<span class="pill r">${d.error}</span>`;toast('Gateway data reset');}
+// ═══ ACTIONS & AUDIT ══════════════════════════════════════════════════
+async function loadAct(){const d=await api('/api/actions');if(!d.ok){console.error(d.error);return;}const pend=d.pending,open=d.alerts.filter(a=>a.status==='open');document.getElementById('act-pc').textContent=pend.length;document.getElementById('act-pc').className='pill '+(pend.length?'a':'grey');document.getElementById('act-ac').textContent=open.length;document.getElementById('act-ac').className='pill '+(open.length?'r':'grey');document.getElementById('act-plist').innerHTML=pend.length?pend.map(a=>`<div class="card a"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-weight:700">${a.title} &nbsp;${pill(a.kind,'grey')}</div><div style="font-size:.76rem;color:var(--muted);margin-top:2px">${a.action_id} · ${a.proposed_by} · ${a.ts}</div><div style="font-size:.82rem;margin-top:4px">${a.rationale||''}</div></div><div class="brow" style="margin:0;flex-shrink:0"><button class="btn btn-grn btn-sm" onclick="decide('${a.action_id}',true)">Approve</button><button class="btn btn-red btn-sm" onclick="decide('${a.action_id}',false)">Reject</button></div></div></div>`).join(''):'<div class="empty"><div class="ico">✅</div><p>Nothing waiting for approval</p></div>';rTbl('act-dtbl',d.decided,['action_id','status','title','decided_by','decided_at']);document.getElementById('act-alist').innerHTML=open.length?open.map(a=>`<div class="ai"><span class="aico">${a.severity==='HIGH'?'🔴':a.severity==='MEDIUM'?'🟡':'🔵'}</span><div class="ab"><div class="at">${a.title}</div><div class="am">${pill(a.severity)} ${pill(a.kind,'grey')}</div></div><button class="btn btn-out btn-sm" onclick="ackAl('${a.alert_id}')">Ack</button></div>`).join(''):'<div class="empty"><div class="ico">✅</div><p>No open alerts</p></div>';const aud=await api('/api/audit');if(aud.ok)rTbl('act-audtbl',aud.trail,['action_ts','action','actor','subject_hash']);}
+async function decide(id,approve){const d=await api('/api/actions/decide',{action_id:id,approve,actor:'dashboard'});if(d.ok)toast((approve?'Approved: ':'Rejected: ')+(d.result?.message||''));else toast(d.error,'err');loadAct();loadCmd();}
+async function ackAl(id){const d=await api('/api/actions/ack_alert',{alert_id:id,actor:'dashboard'});if(d.ok)toast('Alert acknowledged');else toast(d.error,'err');loadAct();}
+// ═══ EVENT SIMULATOR ══════════════════════════════════════════════════
+async function fire(scenario,rid){const el=document.getElementById(rid);el.innerHTML=`<div class="jc"><div class="jt"><span class="sp"></span> Starting ${scenario}…</div></div>`;const d=await api('/api/produce',{scenario});if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}if(!d.async_){const pts=Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ');el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${pts}</div>`;toast(`${scenario} complete`);return;}pollJob(d.job_id,scenario,el);}
+async function pollJob(jid,lbl,el){el.innerHTML=`<div class="jc"><div class="jt"><span class="sp"></span> ${lbl} started (job ${jid})</div><div class="pb"><div class="pf"></div></div><div class="jm">Running in background — polling every 3 s. You can navigate while it finishes.</div></div>`;const start=Date.now();const timer=setInterval(async()=>{const d=await api(`/api/job/${jid}`);const el2=document.getElementById(el.id||(el._id||jid));const elapsed=Math.round((Date.now()-start)/1000);if(!d.ok){clearInterval(timer);el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}if(d.status==='running'){el.innerHTML=`<div class="jc"><div class="jt"><span class="sp"></span> ${lbl} running…</div><div class="pb"><div class="pf"></div></div><div class="jm">Elapsed ${elapsed}s — heavy scenarios take 1–3 minutes while events flow through Confluent Kafka.</div></div>`;}else if(d.status==='done'){clearInterval(timer);const pts=Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ');el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${lbl} complete in ${elapsed}s — ${pts}</div>`;toast(`${lbl} complete`);}else{clearInterval(timer);el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${lbl} failed: ${d.error}</div>`;toast(`${lbl} failed`,'err');}},3000);}
+// POS keypad
+let posBuffer='';
+function posK(k){if(k==='C'){posBuffer='';document.getElementById('p-ot').value='0';syncPOS();return;}posBuffer+=k;const v=parseFloat(posBuffer)||0;document.getElementById('p-ot').value=v;syncPOS();}
+function syncPOS(){const t=parseFloat(document.getElementById('p-ot').value||0);document.getElementById('pos-td').textContent=t.toFixed(2);document.getElementById('pos-id').textContent=document.getElementById('p-it').value||'0';}
+// Mobile
+async function fireMob(){const el=document.getElementById('prod-mob');el.innerHTML='<span class="sp"></span> Sending journey…';document.getElementById('ph-st').textContent='Sending events…';const d=await api('/api/produce',{scenario:'mobile_journey',region:document.getElementById('m-rg').value,app_version:document.getElementById('m-av').value,offer_id:document.getElementById('m-of').value,campaign_id:document.getElementById('m-ca').value,channel:document.getElementById('m-ch').value,order_total:parseFloat(document.getElementById('m-ot').value),store_id:document.getElementById('m-st').value,items_count:parseInt(document.getElementById('m-it').value),customers:parseInt(document.getElementById('m-cu').value)});if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;document.getElementById('ph-st').textContent='Send failed';return;}if(d.async_){pollJob(d.job_id,'Mobile journey',el);document.getElementById('ph-st').textContent='Journey in flight…';return;}const acc=(d.result&&d.result.accepted)||0;el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;document.getElementById('ph-st').textContent=`${acc} event(s) accepted ✓`;document.getElementById('ph-pts').textContent=(1240+acc*Math.round(parseFloat(document.getElementById('m-ot').value||0))).toLocaleString();}
+// POS single
+async function firePOS1(){document.getElementById('pos-st').textContent='Processing…';const d=await api('/api/produce',{scenario:'pos_order',region:document.getElementById('p-rg').value,store_id:document.getElementById('p-st').value,order_total:parseFloat(document.getElementById('p-ot').value),currency:document.getElementById('p-cy').value,items_count:parseInt(document.getElementById('p-it').value),offer_id:document.getElementById('p-of').value||null,count:1});const el=document.getElementById('prod-pos');if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;document.getElementById('pos-st').textContent='Failed';return;}if(d.async_){pollJob(d.job_id,'POS order',el);return;}el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;document.getElementById('pos-st').textContent='Order sent ✓';}
+// POS batch
+async function firePOSb(){const el=document.getElementById('prod-pos');el.innerHTML='<span class="sp"></span>';const d=await api('/api/produce',{scenario:'pos_order',region:document.getElementById('p-rg').value,store_id:document.getElementById('p-st').value,order_total:parseFloat(document.getElementById('p-ot').value),currency:document.getElementById('p-cy').value,items_count:parseInt(document.getElementById('p-it').value),offer_id:document.getElementById('p-of').value||null,count:parseInt(document.getElementById('p-cn').value)});if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}if(d.async_){pollJob(d.job_id,'POS batch',el);return;}el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;}
+// Loyalty
+async function fireLoy(){const el=document.getElementById('prod-loy');el.innerHTML='<span class="sp"></span>';const d=await api('/api/produce',{scenario:'loyalty_credit',region:document.getElementById('l-rg').value,order_id:document.getElementById('l-oi').value,points:parseInt(document.getElementById('l-pt').value),ledger_id:document.getElementById('l-li').value,tier:document.getElementById('l-ti').value});if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;document.getElementById('loy-last').textContent=`${document.getElementById('l-pt').value} pts · ${new Date().toLocaleTimeString()}`;}
+// Campaign
+async function fireCmp(){const el=document.getElementById('prod-cmp');el.innerHTML='<span class="sp"></span>';['wc-aud','wc-snt','wc-del','wc-opn','wc-clk'].forEach(c=>document.getElementById(c).classList.remove('on'));const d=await api('/api/produce',{scenario:'campaign_wave',channel:document.getElementById('c-ch').value,customers:parseInt(document.getElementById('c-cu').value)});if(!d.ok){el.innerHTML=`<div class="pill r" style="display:block;padding:8px 14px">✕ ${d.error}</div>`;return;}const done=()=>{['wc-aud','wc-snt','wc-del','wc-opn','wc-clk'].forEach((c,i)=>setTimeout(()=>document.getElementById(c).classList.add('on'),i*350));document.getElementById('wc-note').textContent='Wave landed — refresh Audiences & Insights to see the funnel move.';};if(d.async_){pollJob(d.job_id,'Campaign wave',el);setTimeout(done,4000);return;}el.innerHTML=`<div class="pill g" style="display:block;padding:8px 14px">✓ ${Object.entries(d.result||{}).map(([k,v])=>`${k}: <b>${v}</b>`).join(' · ')}</div>`;done();}
+// ═══ BOOT ════════════════════════════════════════════════════════════
+initCharts();loadCmd();document.getElementById('last-ref').textContent='Loaded '+new Date().toLocaleTimeString();
+setInterval(()=>{if(document.getElementById('page-cmd').classList.contains('active'))loadCmd();},30000);
+window.addEventListener('error',e=>{const t=document.getElementById('toast');if(t){t.className='err';t.textContent='Page error: '+(e.message||'unknown');t.style.display='block';}});
+window.addEventListener('unhandledrejection',e=>{const t=document.getElementById('toast');if(t){t.className='err';t.textContent='Request failed: '+((e.reason&&e.reason.message)||e.reason||'unknown');t.style.display='block';}});
 </script>
 </body>
 </html>
