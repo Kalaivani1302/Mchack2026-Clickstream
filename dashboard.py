@@ -94,7 +94,8 @@ def _safe(obj):
 def _df_records(df):
     if df is None or (hasattr(df, "__len__") and len(df) == 0):
         return []
-    return json.loads(json.dumps(_safe(df.to_dict("records"))))
+    # NaN is not valid JSON (browsers reject it): turn NaN/NaT into null first.
+    return json.loads(json.dumps(_safe(df.astype(object).where(df.notna(), None).to_dict("records")), allow_nan=False, default=str))
 
 
 def _ok(data):
@@ -178,104 +179,201 @@ def api_command():
         return _err(e)
 
 
+# ── 1b. Operations summary (one call for the renamed Dashboard page) ─────────
+
+@app.get("/api/ops")
+def api_ops():
+    """Everything the operations team reviews on one screen: trust, pipeline stage
+    totals, gateway health, data-quality counts, approvals and alerts."""
+    try:
+        snap = _snap()
+        rep = snap.report
+        s = rep["rec"]["summary"]
+        t = snap.trust
+        ov = t.get("overall", {})
+        kp = rep["kpi"]
+        rel = rep["release"]
+        q = snap.ls.quarantine
+        drift = snap.report["drift"]
+        alerts_open = monitor.list_alerts(_wh(), "open")
+        pending = actions.list_actions(_wh(), "PROPOSED")
+
+        gw_stats = gateway_get(GW_URL, "/v1/stats", timeout=2.0) or {}
+        sm = snap.summary or {}
+
+        stage_totals = {k: int(sm.get(k, 0)) for k in ("manifest", "attempts", "kafka_log", "raw_events", "dead_letter")}
+        quar_by_reason = q.groupby("reason_code").size().to_dict() if (len(q) and "reason_code" in q.columns) else {}
+
+        return _ok({
+            "trust": {
+                "overall_score": ov.get("score", 0),
+                "overall_status": ov.get("status", "RED"),
+                "by_source": {k: {"score": v["score"], "status": v["status"], "components": v["components"],
+                                    "open_issues": v["open_issues"][:3]} for k, v in t.items() if k != "overall"},
+            },
+            "flow": {"expected": int(s["expected"]), "landed": int(s["landed"]), "missing": int(s["missing"]),
+                     "delayed": int(s["delayed"]), "pending": int(s["pending"]), "duplicated": int(s["duplicated"])},
+            "stage_totals": stage_totals,
+            "quality": {"quarantined": int(len(q)), "quarantine_by_reason": quar_by_reason,
+                         "drift_findings": int(len(drift)), "bronze_valid": int(len(snap.ls.bronze)),
+                         "bronze_pct": round(100 * len(snap.ls.bronze) / max(len(snap.ls.raw), 1), 1)},
+            "kpi": {"reported": round(kp["reported"] * 100, 1) if kp.get("reported") is not None else None,
+                     "upper": round(kp["upper"] * 100, 1) if kp.get("upper") is not None else None,
+                     "target": round(kp["target"] * 100, 1), "status": kp["status"], "message": kp.get("message", "")},
+            "release": {"status": rel.get("status", ""), "members": rel.get("members", 0), "eligible": rel.get("eligible", 0)},
+            "gateway": {"connected": bool(gw_stats), "url": GW_URL,
+                         "status_counts": (gw_stats.get("status_counts") or {}) if gw_stats else {},
+                         "rows": int(gw_stats.get("rows", 0)) if gw_stats else 0},
+            "work": {"alerts_open": len(alerts_open), "pending_approvals": len(pending),
+                      "pending": [{"action_id": a["action_id"], "title": a["title"], "kind": a["kind"], "ts": a["ts"]} for a in pending[:5]],
+                      "top_alerts": [{"title": a["title"], "severity": a["severity"], "kind": a["kind"]} for a in
+                                      sorted(monitor.derive_alerts(snap), key=lambda x: {"HIGH": 0, "MEDIUM": 1, "LOW": 2}.get(x["severity"], 3))[:6]]},
+            "warehouse": _safe(sm),
+            "trust_history": [{"ts": str(r["ts"]), "source": r["source"], "score": r["score"]}
+                               for r in monitor.trust_history(_wh())[-120:]],
+        })
+    except Exception as e:
+        return _err(e)
+
+
 # ── 2. Collect & Verify ───────────────────────────────────────────────────────
 
 @app.get("/api/collect")
 def api_collect():
-    """Reconciliation ledger, incidents, missing events. Accepts ?date_from=YYYY-MM-DD&date_to=YYYY-MM-DD"""
+    """Reconciliation ledger, incidents, missing events.
+
+    Window rules:
+      - ?date_from=&date_to=  : explicit custom range, honoured exactly.
+      - ?window=all           : the full period, no default window.
+      - no params             : DEFAULT VIEW = the last 7 days ending at the newest event.
+    Stage-loss and funnel figures are recomputed from the events inside the active
+    window, so the diagram always matches the filter the user sees.
+    """
     try:
+        import pandas as pd
+
         snap = _snap()
         rec = snap.report["rec"]
-        s = rec["summary"]
+        s_all = rec["summary"]
         led = rec["ledger"]
         ev = rec["events"]
 
-        # ── date filter ───────────────────────────────────────────────────────
-        date_from = request.args.get("date_from", "")
-        date_to   = request.args.get("date_to", "")
+        # ── resolve the active window ──────────────────────────────────────────
+        date_from = request.args.get("date_from", "").strip()
+        date_to   = request.args.get("date_to", "").strip()
+        window_all = request.args.get("window", "").strip().lower() == "all"
 
-        import pandas as pd
-        ev_filtered = ev.copy()
-        if date_from:
-            ev_filtered = ev_filtered[ev_filtered["ts"] >= date_from]
-        if date_to:
-            ev_filtered = ev_filtered[ev_filtered["ts"] <= date_to + " 23:59:59"]
+        ts_parsed = pd.to_datetime(ev["ts"], errors="coerce") if ("ts" in ev.columns and len(ev)) else pd.Series(dtype="datetime64[ns]")
+        data_min = str(ts_parsed.min())[:10] if len(ts_parsed.dropna()) else ""
+        data_max = str(ts_parsed.max())[:10] if len(ts_parsed.dropna()) else ""
 
-        # Funnel by source (expected→gateway→kafka→landed)
-        by_src = (
-            led.groupby("source")[["expected", "gateway", "kafka", "landed"]]
-            .sum()
-            .reset_index()
-        )
+        default_applied = False
+        if not window_all and not date_from and not date_to and data_max:
+            date_to = data_max
+            try:
+                date_from = str(ts_parsed.max() - pd.Timedelta(days=6))[:10]
+            except Exception:
+                date_from = data_min or date_to
+            if data_min and date_from < data_min:
+                date_from = data_min
+            default_applied = True
 
-        # Stage-level loss per source (how many dropped at each hop)
-        stage_loss = []
-        for _, row in by_src.iterrows():
-            exp = int(row["expected"])
-            gw  = int(row["gateway"])
-            kaf = int(row["kafka"])
-            lan = int(row["landed"])
-            stage_loss.append({
-                "source":        row["source"],
-                "expected":      exp,
-                "gateway":       gw,
-                "kafka":         kaf,
-                "landed":        lan,
-                "lost_at_gateway":  max(exp - gw, 0),
-                "lost_at_kafka":    max(gw - kaf, 0),
-                "lost_at_sink":     max(kaf - lan, 0),
-                "total_lost":       max(exp - lan, 0),
-                "loss_pct":         round(100 * max(exp - lan, 0) / max(exp, 1), 1),
-            })
+        ev_filtered = ev
+        if (date_from or date_to) and len(ts_parsed):
+            mask = pd.Series(True, index=ev.index)
+            if date_from:
+                mask &= ts_parsed >= pd.Timestamp(date_from)
+            if date_to:
+                mask &= ts_parsed < pd.Timestamp(date_to) + pd.Timedelta(days=1)
+            ev_filtered = ev[mask.fillna(False)]
 
-        # Event-type breakdown of missing events
-        miss_all = ev_filtered[ev_filtered["state"] == "missing"]
-        miss_by_type = {}
-        if "event_type" in miss_all.columns:
-            miss_by_type = miss_all.groupby("event_type").size().to_dict()
-        miss_by_source = {}
-        if "source" in miss_all.columns:
-            miss_by_source = miss_all.groupby("source").size().to_dict()
+        # ── stage loss + funnel per source, from the ACTIVE window ─────────────
+        stage_loss, funnel_rows = [], []
+        if len(ev_filtered):
+            stage_val = ev_filtered["stage_lost"].fillna("none") if "stage_lost" in ev_filtered.columns else pd.Series(["none"] * len(ev_filtered), index=ev_filtered.index)
+            dup_states = {"delayed": "delayed", "pending": "pending"}
+            for src, g in ev_filtered.groupby("source"):
+                exp = len(g)
+                miss = int((g["state"] == "missing").sum()) if "state" in g.columns else 0
+                delayed = int(g["state"].map(lambda x: dup_states.get(x) == "delayed" and x == "delayed").sum()) if "state" in g.columns else 0
+                pending = int((g["state"] == "pending").sum()) if "state" in g.columns else 0
+                lost_gw = int((stage_val[g.index] == "gateway").sum())
+                lost_kafka = int((stage_val[g.index].isin(["kafka", "broker"])).sum())
+                lost_sink = int((stage_val[g.index].isin(["sink", "warehouse", "loader"])).sum())
+                # Any missing event whose stage is not one of the three hops is lost before the gateway saw it.
+                unattributed = miss - (lost_gw + lost_kafka + lost_sink)
+                if unattributed > 0:
+                    lost_gw += unattributed          # never landed anywhere past the client
+                landed = exp - miss
+                funnel_rows.append(dict(source=src, expected=exp, gateway=exp - lost_gw, kafka=exp - lost_gw - lost_kafka, landed=landed))
+                stage_loss.append(dict(source=src, expected=exp, gateway=exp - lost_gw, kafka=exp - lost_gw - lost_kafka, landed=landed,
+                                        lost_at_gateway=lost_gw, lost_at_kafka=lost_kafka, lost_at_sink=lost_sink,
+                                        total_lost=miss, loss_pct=round(100 * miss / max(exp, 1), 1),
+                                        delayed=delayed, pending=pending))
+        by_src = pd.DataFrame(funnel_rows)
 
-        # Timeline: missing events grouped by hour (for sparkline)
+        # ── window-scoped summary ──────────────────────────────────────────────
+        if len(ev_filtered):
+            n_all = len(ev_filtered)
+            n_missing = int((ev_filtered["state"] == "missing").sum()) if "state" in ev_filtered.columns else 0
+            n_delayed = int((ev_filtered["state"] == "delayed").sum()) if "state" in ev_filtered.columns else 0
+            n_pending = int((ev_filtered["state"] == "pending").sum()) if "state" in ev_filtered.columns else 0
+            landed_total = n_all - n_missing
+            summary = dict(expected=n_all, landed=landed_total, missing=n_missing,
+                           delayed=n_delayed, pending=n_pending,
+                           duplicated=s_all.get("duplicated", 0), duplicated_scope="all_time" if (date_from or date_to or default_applied) else "window")
+        else:
+            summary = {k: int(s_all[k]) for k in ("expected", "landed", "missing", "delayed", "pending", "duplicated")}
+            summary["duplicated_scope"] = "window"
+
+        # ── incidents inside the active window ─────────────────────────────────
+        incidents = rec["incidents"]
+        if (date_from or date_to) and incidents:
+            def _hit(i):
+                try:
+                    ws = pd.to_datetime(str(i.get("window_start", "")), errors="coerce")
+                    we = pd.to_datetime(str(i.get("window_end", "")), errors="coerce")
+                    lo = pd.Timestamp(date_from) if date_from else None
+                    hi = pd.Timestamp(date_to) + pd.Timedelta(days=1) if date_to else None
+                    if ws is pd.NaT and we is pd.NaT:
+                        return True
+                    if lo is not None and we is not pd.NaT and we < lo:
+                        return False
+                    if hi is not None and ws is not pd.NaT and ws >= hi:
+                        return False
+                    return True
+                except Exception:
+                    return True
+            incidents = [i for i in incidents if _hit(i)]
+
+        # ── missing-event breakdowns from the ACTIVE window ────────────────────
+        miss_all = ev_filtered[ev_filtered["state"] == "missing"] if ("state" in ev_filtered.columns and len(ev_filtered)) else ev_filtered.iloc[0:0]
+        miss_by_type = miss_all.groupby("event_type").size().to_dict() if ("event_type" in miss_all.columns and len(miss_all)) else {}
+        miss_by_source = miss_all.groupby("source").size().to_dict() if ("source" in miss_all.columns and len(miss_all)) else {}
+
         miss_timeline = []
         if "ts" in miss_all.columns and len(miss_all):
             try:
                 ts_series = pd.to_datetime(miss_all["ts"], errors="coerce").dropna()
                 hourly = ts_series.dt.floor("h").value_counts().sort_index()
-                miss_timeline = [
-                    {"hour": str(h)[:16], "count": int(c)}
-                    for h, c in hourly.items()
-                ]
-            except Exception:
-                pass
-
-        # Available date range for the picker
-        date_range = {"min": "", "max": ""}
-        if "ts" in ev.columns and len(ev):
-            try:
-                ts_all = pd.to_datetime(ev["ts"], errors="coerce").dropna()
-                date_range = {
-                    "min": str(ts_all.min())[:10],
-                    "max": str(ts_all.max())[:10],
-                }
+                miss_timeline = [{"hour": str(h)[:16], "count": int(c)} for h, c in hourly.items()]
             except Exception:
                 pass
 
         miss_cols = [c for c in ["event_id", "source", "event_type", "ts", "stage_lost", "cause", "channel", "amount", "currency"] if c in miss_all.columns]
 
         return _ok({
-            "summary": {k: int(s[k]) for k in ("expected", "landed", "missing", "delayed", "pending", "duplicated")},
+            "summary": summary,
             "funnel_by_source": _df_records(by_src),
             "stage_loss": stage_loss,
-            "incidents": rec["incidents"],
-            "missing_events": _df_records(miss_all[miss_cols].head(500)),
-            "total_missing": int((ev_filtered["state"] == "missing").sum()),
+            "incidents": incidents,
+            "missing_events": _df_records(miss_all[miss_cols].head(500)) if len(miss_all) else [],
+            "total_missing": int(len(miss_all)),
             "miss_by_type": miss_by_type,
             "miss_by_source": miss_by_source,
             "miss_timeline": miss_timeline,
-            "date_range": date_range,
-            "filter": {"date_from": date_from, "date_to": date_to},
+            "date_range": {"min": data_min, "max": data_max},
+            "filter": {"date_from": date_from, "date_to": date_to, "window_all": window_all, "default_applied": default_applied},
         })
     except Exception as e:
         return _err(e)
@@ -873,6 +971,12 @@ def produce():
 
 
 # ── Serve UI ──────────────────────────────────────────────────────────────────
+
+@app.after_request
+def _no_store_html(resp):
+    """Always serve fresh markup/JSON: the dashboard evolves during a demo and browsers must not cache an old page."""
+    resp.headers.setdefault("Cache-Control", "no-store, max-age=0")
+    return resp
 
 @app.get("/")
 @app.get("/<path:path>")
