@@ -890,8 +890,9 @@ def api_run_monitor():
     try:
         actor = (request.json or {}).get("actor", "dashboard")
         snap = _snap()
-        r = monitor.run_monitor(_wh(), snap, None, actor=actor)
+        r = monitor.run_monitor(_wh(), snap, monitor.notifier_from_env(), actor=actor)
         return _ok({
+            "notified": r["notified"],
             "new_alerts": len(r["new"]),
             "resolved": len(r["resolved"]),
             "open": r["open"],

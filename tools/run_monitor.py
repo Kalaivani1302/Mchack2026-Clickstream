@@ -16,8 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-from sentinel import envfile  # noqa: E402,F401
-from sentinel.monitor import WebhookNotifier, run_monitor  # noqa: E402
+from sentinel import envfile  # noqa: E402
+envfile.load_env_file()
+from sentinel.monitor import WebhookNotifier, notifier_from_env, run_monitor  # noqa: E402
 from sentinel.service import Params, SentinelService  # noqa: E402
 from sentinel.warehouse import DEFAULT_URL, Warehouse  # noqa: E402
 
@@ -31,7 +32,9 @@ def main(argv=None) -> int:
     ap.add_argument("--quota", type=int, default=58, help="the mobile quota to compare demand against (when the gateway is not queried)")
     a = ap.parse_args(argv)
     svc = SentinelService(Warehouse(a.db), Params(quotas={"mobile_app": a.quota}), actor="monitor-agent")
-    hook = WebhookNotifier(a.webhook) if a.webhook else None
+    hooks = [h for h in (WebhookNotifier(a.webhook) if a.webhook else None, notifier_from_env()) if h]   # webhook and/or PagerDuty (PAGERDUTY_ROUTING_KEY)
+    print('PagerDuty: ' + ('ON (HIGH and above)' if notifier_from_env() else 'OFF - set PAGERDUTY_ROUTING_KEY in local.env'), flush=True)
+    hook = (lambda al: any([h(al) for h in hooks])) if hooks else None
     while True:
         r = run_monitor(svc.wh, svc.load(), hook)
         print(f"{time.strftime('%H:%M:%S')} overall trust {r['trust'].get('overall')} · {len(r['new'])} new alert(s), {len(r['resolved'])} resolved, {r['open']} open" +

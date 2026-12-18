@@ -32,6 +32,47 @@ class WebhookNotifier:
             return False
 
 
+class PagerDutyNotifier:
+    """Triggers a PagerDuty incident (Events API v2) for new alerts at or above `min_severity`. Lower severities are skipped, not failed.
+
+    The alert signature is the dedup_key, so PagerDuty never opens a second incident for the same problem. Failures never break the monitor.
+    """
+    URL = "https://events.pagerduty.com/v2/enqueue"
+    RANK = {"LOW": 0, "MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
+    PD_SEVERITY = {"LOW": "info", "MEDIUM": "warning", "HIGH": "error", "CRITICAL": "critical"}
+
+    def __init__(self, routing_key: str, min_severity: str = "HIGH", url: str | None = None, timeout: float = 5.0, source: str = "sentinel"):
+        self.routing_key, self.url, self.timeout, self.source = routing_key, url or self.URL, timeout, source
+        self.min_rank = self.RANK.get(min_severity.upper(), 2)
+        self.sent, self.errors, self.skipped = 0, 0, 0
+
+    def __call__(self, alert: dict) -> bool:
+        sev = str(alert.get("severity", "")).upper()
+        if self.RANK.get(sev, 0) < self.min_rank:
+            self.skipped += 1
+            return False
+        body = json.dumps({
+            "routing_key": self.routing_key, "event_action": "trigger", "dedup_key": alert.get("signature") or alert["alert_id"],
+            "payload": {"summary": f"[{sev}] {alert['title']}"[:1024], "source": self.source, "severity": self.PD_SEVERITY.get(sev, "error"),
+                        "component": alert.get("kind"), "custom_details": {"alert_id": alert["alert_id"], "detail": alert.get("detail")}},
+        }, default=str).encode()
+        try:
+            req = urllib.request.Request(self.url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=self.timeout):
+                self.sent += 1
+                return True
+        except Exception:
+            self.errors += 1
+            return False
+
+
+def notifier_from_env():
+    """PagerDuty notifier if PAGERDUTY_ROUTING_KEY is set (PAGERDUTY_MIN_SEVERITY, default HIGH), else None."""
+    import os
+    key = os.getenv("PAGERDUTY_ROUTING_KEY")
+    return PagerDutyNotifier(key, os.getenv("PAGERDUTY_MIN_SEVERITY", "HIGH")) if key else None
+
+
 def derive_alerts(snap) -> list[dict]:
     """Every distinct problem in this snapshot, each with a stable signature."""
     out = []
